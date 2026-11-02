@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demostrativos, posesivos, numerales e indefinidos · 6.º Primaria</title>
+<style>
+:root{--azul:#2b7bb9;--verde:#3a9d5d;--naranja:#f0a030;--rojo:#d9534f;--fondo:#fdf8f0;--texto:#2d2d2d;--card:#fff}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;line-height:1.55;font-size:17px}
+header{background:linear-gradient(120deg,var(--azul),var(--verde));color:#fff;padding:28px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;opacity:.92}
+main{max-width:920px;margin:0 auto;padding:20px}
+.barra{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+#btn-nuevas{background:var(--naranja);color:#2d2d2d;border:0;border-radius:999px;padding:12px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #c97f12;font-family:inherit}
+#btn-nuevas:active{transform:translateY(2px);box-shadow:none}
+#ronda{font-weight:600;color:var(--azul)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
+.tab{background:#fff;border:2px solid var(--azul);color:var(--azul);border-radius:12px 12px 0 0;padding:10px 20px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--azul);color:#fff}
+.panel{display:none;background:var(--card);border-radius:0 14px 14px 14px;padding:10px 22px 22px;box-shadow:0 2px 8px rgba(0,0,0,.07);border:2px solid var(--azul);border-top:0}
+.panel.on{display:block}
+.panel>h2{font-size:1.35rem;color:var(--azul);border-bottom:3px solid var(--naranja);padding-bottom:6px;margin-top:22px}
+.bloque{margin-top:6px}
+.bloque h3{margin:14px 0 8px;font-size:1.15rem}
+.etiqueta{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;padding:3px 10px;border-radius:999px;margin-right:8px;vertical-align:middle}
+.e-estudio{background:var(--azul)}
+.e-refuerzo{background:var(--verde)}
+.e-prof{background:var(--rojo)}
+h4{margin:16px 0 6px;color:var(--azul)}
+.caja{background:#eef6fc;border-left:5px solid var(--azul);padding:12px 16px;border-radius:8px;margin:12px 0}
+.caja.ojo{background:#fff6e5;border-color:var(--naranja)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid #d7dde3;padding:6px 8px;text-align:center}
+th{background:#eaf2f8}
+td.lab{background:#fdf1d8;font-weight:600}
+.card-ej{border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin:10px 0;background:#fcfdff}
+.card-ej p{margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.opt{background:#fff;border:2px solid #c9d4df;border-radius:10px;padding:6px 14px;font-size:1rem;cursor:pointer;font-family:inherit}
+.opt.sel{border-color:var(--azul);background:#e8f2fb}
+.opt.ok{border-color:var(--verde);background:#e3f5ea}
+.opt.mal{border-color:var(--rojo);background:#fbe6e5}
+input[type=text],textarea{font-size:1rem;padding:6px 10px;border:2px solid #c9d4df;border-radius:8px;font-family:inherit;width:100%;max-width:420px}
+textarea{min-height:70px}
+.comp{background:var(--azul);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;font-family:inherit;font-weight:600}
+.fb{margin:8px 0 0;font-weight:600}
+.fb.ok{color:var(--verde)}
+.fb.mal{color:var(--rojo)}
+.expl{font-weight:400;color:#444;display:block;margin-top:4px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--azul);font-weight:600}
+.frase{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 8px;font-size:1.1rem;margin:6px 0;line-height:1.4}
+.tok{display:inline-flex;flex-direction:column;align-items:center;white-space:nowrap;margin-bottom:6px}
+.tok select{font-size:.85rem;margin-top:4px;padding:3px 4px;border:2px solid #c9d4df;border-radius:6px;font-family:inherit;background:#fff}
+.tok select.ok{border-color:var(--verde);background:#e3f5ea}
+.tok select.mal{border-color:var(--rojo);background:#fbe6e5}
+.tok .w.marcada{font-weight:700;color:var(--azul)}
+footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gramática en acción · 6.º de Primaria</h1>
+  <p>Demostrativos, posesivos, numerales e indefinidos</p>
+</header>
+
+<main>
+<div class="barra">
+  <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
+  <span id="ronda"></span>
+</div>
+
+<nav class="tabs" role="tablist">
+  <button class="tab on" type="button" data-tab="estudia" role="tab">1 · Estudia</button>
+  <button class="tab" type="button" data-tab="refuerza" role="tab">2 · Refuerza</button>
+  <button class="tab" type="button" data-tab="profundiza" role="tab">3 · Profundiza</button>
+</nav>
+
+<!-- PESTAÑA 1: ESTUDIA -->
+<section class="panel on" id="panel-estudia">
+  <div class="bloque">
+    <h2>Demostrativos y posesivos</h2>
+    <p>Los <b>posesivos</b> indican que un ser u objeto pertenece a alguien: <i>mis botas</i>, <i>tu vecindario</i>, <i>su abuela</i>. Pueden ser <b>determinantes</b> (van delante del sustantivo: <i>su cabaña</i>) o <b>complementos</b> (van detrás: <i>la cabaña suya</i>).</p>
+    <p>Los <b>demostrativos</b> señalan a los seres u objetos y expresan la distancia a la que están de quien habla: <i>este árbol</i>, <i>ese pino</i>, <i>aquel avión</i>.</p>
+
+    <h4>Posesivos</h4>
+    <table>
+      <tr><th colspan="2"></th><th>Masculino singular</th><th>Femenino singular</th><th>Masculino plural</th><th>Femenino plural</th></tr>
+      <tr><td class="lab" rowspan="3">Un poseedor</td><td>1.ª persona</td><td>mío</td><td>mía</td><td>míos</td><td>mías</td></tr>
+      <tr><td>2.ª persona</td><td>tuyo</td><td>tuya</td><td>tuyos</td><td>tuyas</td></tr>
+      <tr><td>3.ª persona</td><td>suyo</td><td>suya</td><td>suyos</td><td>suyas</td></tr>
+      <tr><td class="lab" rowspan="3">Varios poseedores</td><td>1.ª persona</td><td>nuestro</td><td>nuestra</td><td>nuestros</td><td>nuestras</td></tr>
+      <tr><td>2.ª persona</td><td>vuestro</td><td>vuestra</td><td>vuestros</td><td>vuestras</td></tr>
+      <tr><td>3.ª persona</td><td>suyo</td><td>suya</td><td>suyos</td><td>suyas</td></tr>
+    </table>
+    <p>Delante del sustantivo (determinantes) se usan las formas <b>mi, mis, tu, tus, su, sus</b>; <b>nuestro/a/os/as</b> y <b>vuestro/a/os/as</b> cambian igual que en la tabla.</p>
+
+    <h4>Demostrativos</h4>
+    <table>
+      <tr><th colspan="2"></th><th>Masculino singular</th><th>Femenino singular</th><th>Masculino plural</th><th>Femenino plural</th></tr>
+      <tr><td class="lab">Cercanía</td><td>(aquí, cerca)</td><td>este</td><td>esta</td><td>estos</td><td>estas</td></tr>
+      <tr><td class="lab">Distancia media</td><td>(ahí)</td><td>ese</td><td>esa</td><td>esos</td><td>esas</td></tr>
+      <tr><td class="lab">Lejanía</td><td>(allí, lejos)</td><td>aquel</td><td>aquella</td><td>aquellos</td><td>aquellas</td></tr>
+    </table>
+    <p>Sin sustantivo funcionan como núcleos y tienen forma neutra: <i>esto, eso, aquello</i> (<i>Eso es fantástico</i>).</p>
+    <div class="caja"><b>Recuerda:</b> el posesivo y el demostrativo concuerdan siempre en género y número con el sustantivo al que acompañan. Antes del sustantivo funcionan como determinantes; detrás, como complementos.</div>
+  </div>
+
+  <div class="bloque">
+    <h2>Numerales e indefinidos</h2>
+    <p>Los <b>numerales</b> expresan cantidades exactas o el lugar que ocupa un ser u objeto en un grupo ordenado. Los <b>cardinales</b> dicen cuántos (<i>tres amigas, cinco panecillos</i>); los <b>ordinales</b> dicen qué lugar ocupa (<i>segunda clase, cuarta posición</i>).</p>
+    <table>
+      <tr><th>Número</th><th>Cardinal</th><th>Ordinal</th><th>Número</th><th>Cardinal</th><th>Ordinal</th></tr>
+      <tr><td>1</td><td>uno</td><td>primero</td><td>6</td><td>seis</td><td>sexto</td></tr>
+      <tr><td>2</td><td>dos</td><td>segundo</td><td>7</td><td>siete</td><td>séptimo</td></tr>
+      <tr><td>3</td><td>tres</td><td>tercero</td><td>8</td><td>ocho</td><td>octavo</td></tr>
+      <tr><td>4</td><td>cuatro</td><td>cuarto</td><td>9</td><td>nueve</td><td>noveno</td></tr>
+      <tr><td>5</td><td>cinco</td><td>quinto</td><td>10</td><td>diez</td><td>décimo</td></tr>
+    </table>
+    <p>Del 11.º al 20.º: <i>undécimo, duodécimo, decimotercero, decimocuarto, decimoquinto, decimosexto, decimoséptimo, decimoctavo, decimonoveno, vigésimo</i>. Delante de un sustantivo masculino singular, <i>primero</i> y <i>tercero</i> pierden la -o: <b>primer piso</b>, <b>tercer puesto</b>.</p>
+
+    <h4>Indefinidos</h4>
+    <p>Los <b>indefinidos</b> expresan cantidad o existencia de manera imprecisa: <i>algún día, muchas fotografías</i>. Son determinantes cuando acompañan al sustantivo y pronombres cuando lo sustituyen.</p>
+    <table>
+      <tr><th>Indefinido</th><th>Masculino singular</th><th>Femenino singular</th><th>Masculino plural</th><th>Femenino plural</th></tr>
+      <tr><td class="lab">alguno</td><td>algún, alguno</td><td>alguna</td><td>algunos</td><td>algunas</td></tr>
+      <tr><td class="lab">ninguno</td><td>ningún, ninguno</td><td>ninguna</td><td>—</td><td>—</td></tr>
+      <tr><td class="lab">poco</td><td>poco</td><td>poca</td><td>pocos</td><td>pocas</td></tr>
+      <tr><td class="lab">mucho</td><td>mucho</td><td>mucha</td><td>muchos</td><td>muchas</td></tr>
+      <tr><td class="lab">demasiado</td><td>demasiado</td><td>demasiada</td><td>demasiados</td><td>demasiadas</td></tr>
+      <tr><td class="lab">todo</td><td>todo</td><td>toda</td><td>todos</td><td>todas</td></tr>
+    </table>
+    <div class="caja ojo"><b>Ojo:</b> <i>ningún</i> y <i>algún</i> solo se usan delante de un masculino singular. <i>Todo</i> va seguido de artículo: <b>todo el, toda la, todos los, todas las</b>.</div>
+  </div>
+</section>
+
+<!-- PESTAÑA 2: REFUERZA -->
+<section class="panel" id="panel-refuerza">
+  <div class="bloque">
+    <h2>Demostrativos y posesivos</h2>
+    <p>Lee con calma, elige una opción y pulsa <b>Comprobar</b>. Si fallas, la explicación te dirá por qué.</p>
+    <div id="ref-1"></div>
+  </div>
+  <div class="bloque">
+    <h2>Numerales e indefinidos</h2>
+    <p>Escribe el ordinal con letras, clasifica el numeral o elige el indefinido que concuerda.</p>
+    <div id="ref-2"></div>
+  </div>
+</section>
+
+<!-- PESTAÑA 3: PROFUNDIZA -->
+<section class="panel" id="panel-profundiza">
+  <div class="bloque">
+    <h2>Demostrativos y posesivos</h2>
+    <div id="prof-1"></div>
+  </div>
+  <div class="bloque">
+    <h2>Numerales e indefinidos</h2>
+    <div id="prof-2"></div>
+  </div>
+  <div class="bloque">
+    <h2>Reto: ¿qué clase de palabra es?</h2>
+    <p>Cada frase tiene entre 6 y 10 palabras. Debajo de cada demostrativo, posesivo, numeral o indefinido aparece un desplegable: elige la clase correcta y pulsa <b>Comprobar</b>.</p>
+    <div id="frases"></div>
+  </div>
+</section>
+</main>
+
+<footer>Actividades de repaso para 6.º de Primaria · Inspiradas en el libro de Lengua (págs. 32–33 y 46–47)</footer>
+
+<script>
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/[.,;:!?¿¡"]/g, '').trim().replace(/\s+/g, ' ');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* Índice de forma: 0 = masc. sing., 1 = fem. sing., 2 = masc. pl., 3 = fem. pl. */
+const gi = (g, n) => (g === 'm' ? 0 : 1) + (n === 'p' ? 2 : 0);
+const ART = ['el', 'la', 'los', 'las'];
+const GN = ['masculino singular', 'femenino singular', 'masculino plural', 'femenino plural'];
+
+/* ---------- Datos ---------- */
+const NOUNS = [
+  { s: 'cuaderno', p: 'cuadernos', g: 'm' },
+  { s: 'mochila', p: 'mochilas', g: 'f' },
+  { s: 'libro', p: 'libros', g: 'm' },
+  { s: 'bicicleta', p: 'bicicletas', g: 'f' },
+  { s: 'balón', p: 'balones', g: 'm' },
+  { s: 'casa', p: 'casas', g: 'f' },
+  { s: 'cartel', p: 'carteles', g: 'm' },
+  { s: 'planta', p: 'plantas', g: 'f' }
+];
+const NOUNS_ORD = [
+  { s: 'piso', g: 'm' }, { s: 'planta', g: 'f' }, { s: 'fila', g: 'f' },
+  { s: 'puesto', g: 'm' }, { s: 'lugar', g: 'm' }, { s: 'calle', g: 'f' }
+];
+
+/* Personas gramaticales: yo, tú, él, nosotros, vosotros, ellos */
+const PERS = ['yo', 'tú', 'él', 'nosotros', 'vosotros', 'ellos'];
+/* Determinantes (delante del sustantivo) */
+const PD = [
+  ['mi', 'mi', 'mis', 'mis'],
+  ['tu', 'tu', 'tus', 'tus'],
+  ['su', 'su', 'sus', 'sus'],
+  ['nuestro', 'nuestra', 'nuestros', 'nuestras'],
+  ['vuestro', 'vuestra', 'vuestros', 'vuestras'],
+  ['su', 'su', 'sus', 'sus']
+];
+/* Complementos (detrás del sustantivo) */
+const PC = [
+  ['mío', 'mía', 'míos', 'mías'],
+  ['tuyo', 'tuya', 'tuyos', 'tuyas'],
+  ['suyo', 'suya', 'suyos', 'suyas'],
+  ['nuestro', 'nuestra', 'nuestros', 'nuestras'],
+  ['vuestro', 'vuestra', 'vuestros', 'vuestras'],
+  ['suyo', 'suya', 'suyos', 'suyas']
+];
+const DEM = {
+  c: ['este', 'esta', 'estos', 'estas'],
+  m: ['ese', 'esa', 'esos', 'esas'],
+  l: ['aquel', 'aquella', 'aquellos', 'aquellas']
+};
+const DHINT = { c: '(cerca de quien habla)', m: '(a distancia media)', l: '(muy lejos)' };
+const DNAME = { c: 'cercanía', m: 'distancia media', l: 'lejanía' };
+
+const ORD = {
+  1: 'primero', 2: 'segundo', 3: 'tercero', 4: 'cuarto', 5: 'quinto', 6: 'sexto',
+  7: 'séptimo', 8: 'octavo', 9: 'noveno', 10: 'décimo', 11: 'undécimo', 12: 'duodécimo',
+  13: 'decimotercero', 14: 'decimocuarto', 15: 'decimoquinto', 16: 'decimosexto',
+  17: 'decimoséptimo', 18: 'decimoctavo', 19: 'decimonoveno', 20: 'vigésimo',
+  30: 'trigésimo', 40: 'cuadragésimo', 50: 'quincuagésimo'
+};
+const CARD = {
+  1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete',
+  8: 'ocho', 9: 'nueve', 10: 'diez', 11: 'once', 12: 'doce', 13: 'trece', 14: 'catorce',
+  15: 'quince', 16: 'dieciséis', 17: 'diecisiete', 18: 'dieciocho', 19: 'diecinueve', 20: 'veinte'
+};
+
+/* Familias de indefinidos. f = [ms, fs, mp, fp]; all = formas posibles para opciones */
+const FAMS = [
+  { n: 'alguno', f: ['algún', 'alguna', 'algunos', 'algunas'] },
+  { n: 'ninguno', f: ['ningún', 'ninguna', null, null], all: ['ningún', 'ninguna', 'ninguno', 'ningunas'], soloSing: true },
+  { n: 'poco', f: ['poco', 'poca', 'pocos', 'pocas'] },
+  { n: 'mucho', f: ['mucho', 'mucha', 'muchos', 'muchas'] },
+  { n: 'demasiado', f: ['demasiado', 'demasiada', 'demasiados', 'demasiadas'] },
+  { n: 'todo', f: ['todo', 'toda', 'todos', 'todas'], todo: true }
+];
+/* ---------- Constructores de ítems ---------- */
+/* Opción múltiple: la respuesta correcta se coloca en un índice aleatorio */
+function makeMC(prompt, correct, distract, expl) {
+  const d = [...new Set(distract.filter(x => x !== correct))].slice(0, 3);
+  const opts = shuffle([correct, ...d]);
+  return { type: 'mc', prompt, options: opts, answer: opts.indexOf(correct), expl };
+}
+function txt(prompt, answer, expl) { return { type: 'text', prompt, answer, expl }; }
+function open(prompt, expl) { return { type: 'open', prompt, expl }; }
+function ordWord(N, g, apo) {
+  if (apo) return N === 1 ? 'primer' : 'tercer';
+  let w = ORD[N];
+  if (g === 'f') w = w.slice(0, -1) + 'a';
+  return w;
+}
+
+/* ---------- TEMA 1: posesivos y demostrativos ---------- */
+function itemDetMC() {
+  const n = pick(NOUNS), num = pick(['s', 'p']), k = gi(n.g, num);
+  const nf = num === 's' ? n.s : n.p;
+  const p = randInt(0, 5);
+  const correct = PD[p][k];
+  const distract = PD.map(a => a[k]).filter((_, i) => i !== p);
+  return makeMC(
+    `<b>___ ${nf}</b> (${PERS[p]})`,
+    correct, distract,
+    `Va delante del sustantivo, así que es determinante. Como «${nf}» es ${GN[k]}, la forma es «${correct}».`
+  );
+}
+function itemCompMC() {
+  const n = pick(NOUNS), num = pick(['s', 'p']), k = gi(n.g, num);
+  const nf = num === 's' ? n.s : n.p;
+  const p = randInt(0, 5);
+  const correct = PC[p][k];
+  const distract = PC.map(a => a[k]).filter((_, i) => i !== p);
+  return makeMC(
+    `${ART[k]} ${nf} <b>___</b> (${PERS[p]})`,
+    correct, distract,
+    `Va detrás del sustantivo, así que es complemento. Debe concordar con «${nf}»: «${correct}».`
+  );
+}
+function itemDemMC() {
+  const n = pick(NOUNS), num = pick(['s', 'p']), k = gi(n.g, num);
+  const nf = num === 's' ? n.s : n.p;
+  const d = pick(['c', 'm', 'l']);
+  const correct = DEM[d][k];
+  const distract = ['c', 'm', 'l'].filter(x => x !== d).map(x => DEM[x][k]);
+  return makeMC(
+    `¿Me prestas <b>___ ${nf}</b>? ${DHINT[d]}`,
+    correct, distract,
+    `Según la distancia (${DNAME[d]}), se usa «${correct}». Concuerda con «${nf}» (${GN[k]}).`
+  );
+}
+function itemError() {
+  const n = pick(NOUNS), num = pick(['s', 'p']), k = gi(n.g, num);
+  const nf = num === 's' ? n.s : n.p;
+  const verb = num === 's' ? 'es' : 'son';
+  const d = pick(['c', 'm', 'l']);
+  const dem = DEM[d][k];
+  const p = randInt(0, 5);
+  const good = PC[p][k];
+  const wk = pick([0, 1, 2, 3].filter(x => x !== k && PC[p][x] !== good));
+  const bad = PC[p][wk];
+  const sGood = `${cap(dem)} ${nf} ${verb} ${good}.`;
+  const sBad = `${cap(dem)} ${nf} ${verb} ${bad}.`;
+  return makeMC(
+    '¿Cuál de estas dos frases está bien escrita?',
+    sGood, [sBad],
+    `El posesivo es complemento de «${nf}» y debe concordar con él: «${good}».`
+  );
+}
+function itemFuncion() {
+  const n = pick(NOUNS), num = pick(['s', 'p']), k = gi(n.g, num);
+  const nf = num === 's' ? n.s : n.p;
+  const p = randInt(0, 5);
+  const isDet = Math.random() < 0.5;
+  const phrase = isDet ? `${PD[p][k]} ${nf}` : `${ART[k]} ${nf} ${PC[p][k]}`;
+  const correct = isDet ? 'Determinante (va delante del sustantivo)' : 'Complemento (va detrás del sustantivo)';
+  const other = isDet ? 'Complemento (va detrás del sustantivo)' : 'Determinante (va delante del sustantivo)';
+  return makeMC(
+    `¿Qué función tiene el posesivo en «<b>${phrase}</b>»?`,
+    correct, [other],
+    isDet ? 'Va delante del sustantivo, así que es determinante.' : 'Va detrás del sustantivo, así que es complemento.'
+  );
+}
+function genPosRef() {
+  return [itemDetMC(), itemDetMC(), itemCompMC(), itemDemMC(), itemDemMC()];
+}
+function genPosProf() {
+  return [
+    itemError(), itemFuncion(), itemFuncion(),
+    open('Escribe dos sintagmas nominales: uno con un demostrativo de cercanía y otro con un posesivo de 3.ª persona del plural. Después indica si cada determinante va delante o detrás del sustantivo.',
+      'Ejemplo: «estos cuadernos» (demostrativo determinante) y «la casa suya» (posesivo complemento).')
+  ];
+}
+
+/* ---------- TEMA 2: numerales e indefinidos ---------- */
+function itemOrdRef() {
+  const N = randInt(1, 12);
+  const o = pick(NOUNS_ORD);
+  const masc = o.g === 'm';
+  const apo = masc && (N === 1 || N === 3);
+  const w = ordWord(N, o.g, apo);
+  const art = masc ? 'el' : 'la';
+  return txt(
+    `Escribe con letras el ordinal: <b>Vive en ${art} ___ ${o.s}</b> (${N}.${masc ? 'º' : 'ª'}).`,
+    w,
+    `${N}.${masc ? 'º' : 'ª'} se escribe «${w}».` +
+    (apo ? ' Delante de un sustantivo masculino singular, «primero» y «tercero» pierden la -o: primer, tercer.' : '')
+  );
+}
+function itemClasif() {
+  const isCard = Math.random() < 0.5;
+  const N = randInt(1, 20);
+  const w = isCard ? CARD[N] : ORD[N];
+  return makeMC(
+    `¿Es un numeral <b>cardinal</b> u <b>ordinal</b>? «${w}»`,
+    isCard ? 'Cardinal' : 'Ordinal',
+    [isCard ? 'Ordinal' : 'Cardinal'],
+    isCard ? `Los cardinales expresan cantidad: «${w}».` : `Los ordinales indican el lugar que ocupa: «${w}».`
+  );
+}
+function itemIndRef() {
+  const fam = pick(FAMS);
+  const num = fam.soloSing ? 's' : pick(['s', 'p']);
+  const n = pick(NOUNS), k = gi(n.g, num);
+  const nf = num === 's' ? n.s : n.p;
+  const correct = fam.f[k];
+  const all = fam.all || fam.f;
+  const frame = fam.soloSing ? 'No ha llegado' : pick(['Compré', 'Hoy han llegado']);
+  const art = fam.todo ? ART[k] + ' ' : '';
+  let expl = `Concuerda con «${nf}» (${GN[k]}).`;
+  if (fam.n === 'ninguno' && k === 0) expl +=' Delante de un masculino singular se usa la forma apocopada «ningún».';
+  if (fam.todo) expl += ' «Todo» va seguido de artículo: todo el, toda la, todos los, todas las.';
+  return makeMC(`${frame} <b>___</b> ${art}${nf}.`, correct, all, expl);
+}
+function itemIndCorrige() {
+  const fam = pick(FAMS.filter(f => !f.soloSing));
+  const num = pick(['s', 'p']), n = pick(NOUNS), k = gi(n.g, num);
+  const nf = num === 's' ? n.s : n.p;
+  const wk = pick([0, 1, 2, 3].filter(x => x !== k));
+  const art = fam.todo ? ART[k] + ' ' : '';
+  const phrase = form => `Compré ${form} ${art}${nf}.`;
+  return makeMC(
+    '¿Cuál de las dos frases es correcta?',
+    phrase(fam.f[k]), [phrase(fam.f[wk])],
+    `El indefinido debe concordar con «${nf}» (${GN[k]}).`
+  );
+}
+function itemPalabras() {
+  const total = randInt(8, 15), N = randInt(2, total);
+  return txt(
+    `En una fila hay ${total} personas. Ana ocupa la <b>${ORD[N].replace(/o$/, 'a')}</b> posición contando desde el principio. ¿Cuántas personas hay delante de ella?`,
+    String(N - 1),
+    `Si ocupa la posición ${N}, hay ${N - 1} personas delante de ella: se restan 1 a su posición.`
+  );
+}
+function itemDeletrea() {
+  const N = pick([13, 14, 15, 16, 17, 18, 19, 20, 30, 40, 50]);
+  return txt(
+    `Escribe con letras el ordinal <b>${N}.º</b> (masculino singular):`,
+    ORD[N],
+    `${N}.º se escribe «${ORD[N]}».`
+  );
+}
+function genNumRef() {
+  return [itemOrdRef(), itemOrdRef(), itemClasif(), itemIndRef(), itemIndRef()];
+}
+function genNumProf() {
+  return [
+    itemPalabras(), itemPalabras(), itemDeletrea(), itemIndCorrige(),
+    open('Explica con tus palabras por qué decimos «ningún perro» y no «ninguno perro», y qué ocurre con «todo» delante de un sustantivo.',
+      'Pista: los indefinidos concuerdan con el sustantivo. «Ningún» se apocopa delante de un masculino singular. «Todo» necesita artículo después: todo el, toda la, todos los, todas las.')
+  ];
+}
+
+/* ---------- Render ---------- */
+function renderItems(el, items) {
+  el.innerHTML = '';
+  items.forEach((it, i) => {
+    const card = document.createElement('div');
+    card.className = 'card-ej';
+    const p = document.createElement('p');
+    p.innerHTML = `<b>${i + 1}.</b> ${it.prompt}`;
+    card.appendChild(p);
+
+    let grp = null, input = null;
+    if (it.type === 'mc') {
+      grp = document.createElement('div');
+      grp.className = 'opts';
+      it.options.forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.textContent = o;
+        b.onclick = () => {
+          grp.querySelectorAll('.opt').forEach(x => x.classList.remove('sel', 'ok', 'mal'));
+          b.classList.add('sel');
+        };
+        grp.appendChild(b);
+      });
+      card.appendChild(grp);
+    } else if (it.type === 'text') {
+      input = document.createElement('input');
+      input.type = 'text';
+      input.placeholder = 'Escribe aquí';
+      input.autocomplete = 'off';
+      card.appendChild(input);
+    } else {
+      input = document.createElement('textarea');
+      card.appendChild(input);
+    }
+
+    if (it.type === 'open') {
+      const d = document.createElement('details');
+      d.innerHTML = `<summary>Ver pista</summary><p>${it.expl}</p>`;
+      card.appendChild(d);
+    } else {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'comp';
+      btn.textContent = 'Comprobar';
+      const fb = document.createElement('p');
+      fb.className = 'fb';
+      btn.onclick = () => {
+        if (it.type === 'mc') {
+          const sel = grp.querySelector('.opt.sel');
+          grp.querySelectorAll('.opt').forEach(x => x.classList.remove('ok', 'mal'));
+          if (!sel) { fb.textContent = 'Elige una opción primero.'; fb.className = 'fb mal'; return; }
+          const idx = [...grp.children].indexOf(sel);
+          const ok = idx === it.answer;
+          grp.children[it.answer].classList.add('ok');
+          if (!ok) sel.classList.add('mal');
+          fb.innerHTML = (ok ? '✅ ¡Muy bien!' : '❌ La correcta está marcada en verde.') + `<span class="expl">${it.expl}</span>`;
+          fb.className = 'fb ' + (ok ? 'ok' : 'mal');
+        } else {
+          const ok = [it.answer].flat().map(norm).includes(norm(input.value));
+          fb.innerHTML = (ok ? '✅ ¡Correcto!' : `❌ La respuesta es: <b>${it.answer}</b>`) + `<span class="expl">${it.expl}</span>`;
+          fb.className = 'fb ' + (ok ? 'ok' : 'mal');
+        }
+      };
+      card.appendChild(btn);
+      card.appendChild(fb);
+    }
+    el.appendChild(card);
+  });
+}
+
+
+/* ---------- Reto de frases: banco de 30 oraciones (6–10 palabras) ----------
+   m = [palabra, categoría, función (solo posesivos)] */
+const CATS = ['Demostrativo', 'Posesivo', 'Numeral', 'Indefinido'];
+const BANCO = [
+  { t: 'Mi tía vive en la segunda planta', m: [['Mi', 'Posesivo', 'determinante'], ['segunda', 'Numeral']] },
+  { t: 'Esta bicicleta es mía y aquella es tuya', m: [['Esta', 'Demostrativo'], ['mía', 'Posesivo', 'complemento'], ['aquella', 'Demostrativo'], ['tuya', 'Posesivo', 'complemento']] },
+  { t: 'Aquellos niños llegaron los primeros a la meta', m: [['Aquellos', 'Demostrativo'], ['primeros', 'Numeral']] },
+  { t: 'Ningún alumno olvidó su cuaderno en clase', m: [['Ningún', 'Indefinido'], ['su', 'Posesivo', 'determinante']] },
+  { t: 'El cuaderno suyo está encima de la mesa', m: [['suyo', 'Posesivo', 'complemento']] },
+  { t: 'Tengo tres hermanos y todos viven en Madrid', m: [['tres', 'Numeral'], ['todos', 'Indefinido']] },
+  { t: 'Nuestra profesora explicó esa lección ayer', m: [['Nuestra', 'Posesivo', 'determinante'], ['esa', 'Demostrativo']] },
+  { t: 'Quiero aquel balón que está en la estantería', m: [['aquel', 'Demostrativo']] },
+  { t: 'Algunas plantas necesitan poca agua y mucho sol', m: [['Algunas', 'Indefinido'], ['poca', 'Indefinido'], ['mucho', 'Indefinido']] },
+  { t: 'El primer premio es para vuestro equipo', m: [['primer', 'Numeral'], ['vuestro', 'Posesivo', 'determinante']] },
+  { t: 'Los libros de la estantería son míos', m: [['míos', 'Posesivo', 'complemento']] },
+  { t: 'Esos conejos corretean por el campo de atrás', m: [['Esos', 'Demostrativo']] },
+  { t: 'Hoy he comido tres manzanas y dos peras', m: [['tres', 'Numeral'], ['dos', 'Numeral']] },
+  { t: 'Su abuela cumple cincuenta años el próximo sábado', m: [['Su', 'Posesivo', 'determinante'], ['cincuenta', 'Numeral']] },
+  { t: 'La mochila suya es más grande que la mía', m: [['suya', 'Posesivo', 'complemento'], ['mía', 'Posesivo', 'complemento']] },
+  { t: 'Ninguna de mis amigas quiso venir al cine', m: [['Ninguna', 'Indefinido'], ['mis', 'Posesivo', 'determinante']] },
+  { t: 'Vuestros padres han venido a la reunión del colegio', m: [['Vuestros', 'Posesivo', 'determinante']] },
+  { t: 'Ese perro de tu vecino ladra muchísimo por la noche', m: [['Ese', 'Demostrativo'], ['tu', 'Posesivo', 'determinante']] },
+  { t: 'El quinto puesto del concurso fue para Lucía', m: [['quinto', 'Numeral']] },
+  { t: 'Demasiadas personas esperaban en la puerta', m: [['Demasiadas', 'Indefinido']] },
+  { t: 'Aquella casa con jardín es la nuestra', m: [['Aquella', 'Demostrativo'], ['nuestra', 'Posesivo', 'complemento']] },
+  { t: 'Todas las noches leo un capítulo del libro', m: [['Todas', 'Indefinido']] },
+  { t: 'Mis primos vinieron con sus perros a la fiesta', m: [['Mis', 'Posesivo', 'determinante'], ['sus', 'Posesivo', 'determinante']] },
+  { t: 'Dame esas tijeras que estas están rotas', m: [['esas', 'Demostrativo'], ['estas', 'Demostrativo']] },
+  { t: 'Vivo en el tercer piso de aquel edificio', m: [['tercer', 'Numeral'], ['aquel', 'Demostrativo']] },
+  { t: 'Muchos niños llevaron su merienda al parque', m: [['Muchos', 'Indefinido'], ['su', 'Posesivo', 'determinante']] },
+  { t: 'Nuestro equipo quedó en décimo lugar del torneo', m: [['Nuestro', 'Posesivo', 'determinante'], ['décimo', 'Numeral']] },
+  { t: 'Pocos alumnos conocen la historia de esa ciudad', m: [['Pocos', 'Indefinido'], ['esa', 'Demostrativo']] },
+  { t: 'Las zapatillas que compré son tuyas no mías', m: [['tuyas', 'Posesivo', 'complemento'], ['mías', 'Posesivo', 'complemento']] },
+  { t: 'Ese mismo día llegaron seis cajas con juguetes', m: [['Ese', 'Demostrativo'], ['seis', 'Numeral']] }
+];
+
+/* Clasifica cada frase según la función de sus posesivos */
+function clasifFrase(f) {
+  const pos = f.m.filter(x => x[1] === 'Posesivo');
+  const hasD = pos.some(x => x[2] === 'determinante');
+  const hasC = pos.some(x => x[2] === 'complemento');
+  return hasD && !hasC ? 'det' : (hasC && !hasD ? 'comp' : 'otro');
+}
+/* Elige 8 frases alternando posesivo determinante y complemento */
+function elegirFrases(n = 8) {
+  const dets = shuffle(BANCO.filter(f => clasifFrase(f) === 'det'));
+  const comps = shuffle(BANCO.filter(f => clasifFrase(f) === 'comp'));
+  const otros = shuffle(BANCO.filter(f => clasifFrase(f) === 'otro'));
+  let turnoDet = Math.random() < 0.5;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    let lista = turnoDet ? dets : comps;
+    if (!lista.length) lista = otros;
+    out.push(lista.shift());
+    turnoDet = !turnoDet;
+  }
+  return out;
+}
+function explicaMarca(s) {
+  const w = s.dataset.w, c = s.dataset.cat, fn = s.dataset.fn;
+  if (c === 'Posesivo') {
+    return `«${w}» es un posesivo ${fn}: ${fn === 'determinante' ? 'va delante' : 'va detrás'} del sustantivo.`;
+  }
+  return `«${w}» es un ${c.toLowerCase()}.`;
+}
+function renderFrases() {
+  const cont = $('frases');
+  cont.innerHTML = '';
+  elegirFrases().forEach((f, i) => {
+    const card = document.createElement('div');
+    card.className = 'card-ej';
+    card.innerHTML = `<p><b>${i + 1}.</b></p>`;
+    const line = document.createElement('div');
+    line.className = 'frase';
+    const selects = [];
+    f.t.split(' ').forEach(tok => {
+      const tk = document.createElement('div');
+      tk.className = 'tok';
+      const mk = f.m.find(x => x[0] === tok);
+      const w = document.createElement('span');
+      w.className = 'w' + (mk ? ' marcada' : '');
+      w.textContent = tok;
+      tk.appendChild(w);
+      if (mk) {
+        const s = document.createElement('select');
+        s.innerHTML = '<option value="">Elige…</option>' + CATS.map(c => `<option>${c}</option>`).join('');
+        s.dataset.w = tok;
+        s.dataset.cat = mk[1];
+        s.dataset.fn = mk[2] || '';
+        tk.appendChild(s);
+        selects.push(s);
+      }
+      line.appendChild(tk);
+    });
+    card.appendChild(line);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'comp';
+    btn.textContent = 'Comprobar';
+    const fb = document.createElement('p');
+    fb.className = 'fb';
+    btn.onclick = () => {
+      selects.forEach(s => s.classList.remove('ok', 'mal'));
+      if (selects.some(s => !s.value)) {
+        fb.textContent = 'Completa todos los desplegables.';
+        fb.className = 'fb mal';
+        return;
+      }
+      const fallos = [];
+      selects.forEach(s => {
+        if (s.value === s.dataset.cat) s.classList.add('ok');
+        else { s.classList.add('mal'); fallos.push(explicaMarca(s)); }
+      });
+      if (!fallos.length) {
+        fb.innerHTML = '✅ ¡Muy bien! Todas las palabras están bien clasificadas.';
+        fb.className = 'fb ok';
+      } else {
+        fb.innerHTML = '❌ Revisa las marcadas en rojo:<span class="expl">' + fallos.join('<br>') + '</span>';
+        fb.className = 'fb mal';
+      }
+    };
+    card.appendChild(btn);
+    card.appendChild(fb);
+    cont.appendChild(card);
+  });
+}
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll('.tab').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + b.dataset.tab));
+  };
+});
+
+/* ---------- Nuevas preguntas ---------- */
+let ronda = 0;
+function renderAll() {
+  ronda++;
+  $('ronda').textContent = `Ronda ${ronda}`;
+  renderItems($('ref-1'), genPosRef());
+  renderItems($('prof-1'), genPosProf());
+  renderItems($('ref-2'), genNumRef());
+  renderItems($('prof-2'), genNumProf());
+  renderFrases();
+}
+$('btn-nuevas').onclick = renderAll;
+renderAll();
+
+/* Avisa a la web que contiene esta página de su altura real,
+   para que no aparezca un segundo scroll dentro del marco. */
+(function () {
+  function avisar() {
+    if (window.parent === window) return;
+    /* Se mide el contenido (body), no el documento, para que también pueda encogerse */
+    window.parent.postMessage({ scbHeight: document.body.offsetHeight }, "*");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener("load", avisar);
+  avisar();
+})();
+</script>
+</body>
+</html>
