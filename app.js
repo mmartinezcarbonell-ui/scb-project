@@ -100,7 +100,21 @@ const ACTIVITIES = {
   },
 };
 
+/* Unidades con varias páginas de actividades (cada archivo está en actividades/).
+   Ruta de la unidad: #/5/science/2 · Ruta de cada página: #/5/science/2/01 */
+const UNIT_PAGES = {
+  "5/science/2": [
+    { file: "sciences_5_u2_01_how_do_you_interact_with_the_world_around_you.html", title: "How do you interact with the world around you?" },
+    { file: "sciences_5_u2_02_which_systems_make_up_the_locomotor_system.html", title: "Which systems make up the locomotor system?" },
+    { file: "sciences_5_u2_03_what_are_the_stages_in_human_reproduction.html", title: "What are the stages in human reproduction?" },
+    { file: "sciences_5_u2_04_what_changes_happen_during_puberty_and_adolescence.html", title: "What changes happen during puberty and adolescence?" },
+    { file: "sciences_5_u2_05_what_are_healthy_habits.html", title: "What are healthy habits?" },
+  ],
+};
+
 /* ---------- Utilidades ---------- */
+
+const pad2 = (n) => String(n).padStart(2, "0");
 
 const view = document.getElementById("view");
 const crumbs = document.getElementById("crumbs");
@@ -128,7 +142,13 @@ function isValid(p) {
   if (p.length === 1) return true;
   if (!has(SUBJECTS, p[1])) return false;
   if (p.length === 2) return true;
-  return p.length === 3 && has(ACTIVITIES, p.join("/"));
+  if (p.length === 3) return has(ACTIVITIES, p.join("/")) || has(UNIT_PAGES, p.join("/"));
+  if (p.length === 4) {
+    const key = p.slice(0, 3).join("/");
+    const n = Number(p[3]);
+    return has(UNIT_PAGES, key) && /^\d{2}$/.test(p[3]) && n >= 1 && n <= UNIT_PAGES[key].length;
+  }
+  return false;
 }
 
 /* Ruta válida más cercana, para redirigir sin bucles */
@@ -183,6 +203,7 @@ function renderCrumbs(p) {
     const label = /^\d+-/.test(p[2]) ? `Unidad ${p[2].split("-")[0]}` : `Unit ${p[2]}`;
     items.push({ label, href: "" });
   }
+  if (p[3]) items.push({ label: `Actividad ${Number(p[3])}`, href: "" });
 
   crumbs.innerHTML = items
     .map((it, i) =>
@@ -246,7 +267,7 @@ function viewSubject(course, subject) {
       <div class="grid units">
         ${units.map((u) => {
           const actKey = `${key}/${u.id}`;
-          const available = has(ACTIVITIES, actKey);
+          const available = has(ACTIVITIES, actKey) || has(UNIT_PAGES, actKey);
           return available
             ? `<a class="card unit s-${subject}" href="#/${actKey}">
                  <span class="unit-num">Unit ${u.id}</span>
@@ -395,6 +416,78 @@ function next() {
   drawQuiz();
 }
 
+/* Lista de páginas de una unidad (p. ej. Science 5º · Unit 2) */
+function viewUnitPages(key) {
+  const [course, subject, unit] = key.split("/");
+  const s = SUBJECTS[subject];
+  const info = (UNITS[`${course}/${subject}`] || []).find((u) => String(u.id) === unit);
+  const pages = UNIT_PAGES[key];
+  return `
+    <h1 class="title">${s.icon} Unit ${unit}${info ? " · " + esc(info.title) : ""}</h1>
+    <p class="lead">${pages.length} actividades · elige una para empezar</p>
+    <div class="grid pages">
+      ${pages.map((p, i) => `
+        <a class="card unit s-${subject}" href="#/${key}/${pad2(i + 1)}">
+          <span class="unit-num">Actividad ${i + 1}</span>
+          <span class="label">${esc(p.title)}</span>
+          <span class="badge">Jugar ▶</span>
+        </a>`).join("")}
+    </div>`;
+}
+
+/* Barra para pasar de una actividad a otra (se muestra arriba y abajo) */
+function pagerHtml(key, idx, total) {
+  const prev = idx > 1
+    ? `<a class="btn-link" href="#/${key}/${pad2(idx - 1)}">← Anterior</a>`
+    : `<span class="btn-link disabled" aria-disabled="true">← Anterior</span>`;
+  const next = idx < total
+    ? `<a class="btn-primary" href="#/${key}/${pad2(idx + 1)}">Siguiente →</a>`
+    : `<a class="btn-link" href="#/${key}">Volver a la unidad</a>`;
+  const dots = Array.from({ length: total }, (_, i) => {
+    const n = i + 1;
+    const current = n === idx ? ' aria-current="page"' : "";
+    return `<a class="page-link" href="#/${key}/${pad2(n)}"${current} aria-label="Actividad ${n}">${n}</a>`;
+  }).join("");
+  return `<nav class="pager" aria-label="Navegar entre actividades">${prev}<div class="pager-pages">${dots}</div>${next}</nav>`;
+}
+
+/* Una página de actividad dentro de la unidad */
+function viewUnitPage(key, idx) {
+  const [, subject] = key.split("/");
+  const pages = UNIT_PAGES[key];
+  const page = pages[idx - 1];
+  const pager = pagerHtml(key, idx, pages.length);
+  return `
+    <div class="activity s-${subject}">
+      <p class="lead">Actividad ${idx} de ${pages.length}</p>
+      ${pager}
+      <iframe class="activity-frame" src="${encodeURI("actividades/" + page.file)}" title="${esc(page.title)}" scrolling="no"></iframe>
+      ${pager}
+    </div>`;
+}
+
+/* Ajusta la altura del marco al contenido cuando la página es del mismo origen (en la web publicada) */
+function fitFrame(frame) {
+  if (!frame) return;
+  const measure = () => {
+    try {
+      const body = frame.contentDocument && frame.contentDocument.body;
+      if (body) frame.style.height = body.offsetHeight + "px";
+    } catch (e) {
+      /* otro origen (p. ej. abrir en file://): se queda la altura por defecto */
+    }
+  };
+  frame.addEventListener("load", () => {
+    measure();
+    try {
+      new ResizeObserver(measure).observe(frame.contentDocument.body);
+    } catch (e) {
+      /* sin acceso al contenido: no se ajusta */
+    }
+  });
+  window.addEventListener("resize", measure);
+}
+
 /* ---------- Enrutador ---------- */
 
 function render() {
@@ -409,14 +502,18 @@ function render() {
   renderCrumbs(parts);
 
   const [course, subject, unit] = parts;
+  const key = parts.join("/");
   if (parts.length === 0) view.innerHTML = viewHome();
   else if (parts.length === 1) view.innerHTML = viewCourse(course);
   else if (parts.length === 2) view.innerHTML = viewSubject(course, subject);
-  else view.innerHTML = viewActivity(course, subject, unit);
+  else if (parts.length === 3 && has(ACTIVITIES, key)) view.innerHTML = viewActivity(course, subject, unit);
+  else if (parts.length === 3) view.innerHTML = viewUnitPages(key);
+  else view.innerHTML = viewUnitPage(parts.slice(0, 3).join("/"), Number(parts[3]));
 
-  if (parts.length === 3 && ACTIVITIES[parts.join("/")].questions) {
-    startQuiz(parts.join("/"));
+  if (parts.length === 3 && has(ACTIVITIES, key) && ACTIVITIES[key].questions) {
+    startQuiz(key);
   }
+  if (parts.length === 4) fitFrame(document.querySelector(".activity-frame"));
 
   document.title = parts.length
     ? `SCB Project · ${parts.join(" · ")}`

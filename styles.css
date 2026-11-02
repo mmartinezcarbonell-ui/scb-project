@@ -242,6 +242,65 @@ main {
   background: var(--muted);
 }
 
+/* Navegación entre actividades de una unidad */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.pager-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 0.6rem;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+.page-link[aria-current="page"] {
+  color: #fff;
+  background: var(--accent, var(--matematicas));
+  border-color: var(--accent, var(--matematicas));
+}
+
+.btn-link.disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.grid.pages {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .grid.pages {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid.pages {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* Página de actividad externa (iframe) */
 .activity-frame {
   display: block;

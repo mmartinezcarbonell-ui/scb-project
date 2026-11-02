@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sciences 5º Primaria · Unit 2 · What changes happen during puberty and adolescence?</title>
+<style>
+:root{
+  --orange:#f7941d; --blue:#2f8fd8; --blue-dark:#1d5f8f; --blue-light:#e3f2fb;
+  --green:#2e9e4f; --green-light:#d9f5e2; --red:#d93838; --red-light:#fde0e0;
+  --text:#2b2b2b; --bg:#fff8ec;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--orange);color:#fff;padding:26px 20px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+header h1{margin:0 0 6px;font-size:1.8rem}
+header p{margin:0;font-weight:bold;opacity:.95}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+
+.block{background:#fff;border-radius:16px;padding:22px;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{color:var(--blue);margin:0 0 6px;font-size:1.35rem}
+.instruction{color:#555;margin:0 0 16px;font-weight:bold}
+.head{display:flex;align-items:center;gap:10px}
+.number{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#fff;border-radius:50%;width:32px;height:32px;font-weight:bold;flex-shrink:0}
+
+/* Buttons */
+.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:bold;cursor:pointer;transition:transform .1s,filter .1s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn.check{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.check-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:2px dashed #f3d7a6}
+.score{font-weight:bold;font-size:1.1rem;color:#555}
+.score.good{color:var(--green)}
+
+/* Vocabulary box */
+.vocab-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.word-card{background:var(--blue-light);border-left:6px solid var(--blue);border-radius:10px;padding:12px 14px}
+.word-card h3{margin:0 0 4px;color:var(--blue-dark);font-size:1.1rem}
+.word-card .def{margin:0;font-size:.97rem}
+.word-card .es-word{display:none;font-weight:normal;color:#7a4b00}
+.word-card .es-def{display:none;margin:8px 0 0;padding-top:6px;border-top:1px dashed #9cc9e8;color:#7a4b00;font-style:italic}
+.show-es .word-card .es-word{display:inline}
+.show-es .word-card .es-def{display:block}
+
+/* Items */
+.item{padding:10px 12px;border-radius:10px;margin:8px 0;border:2px solid transparent;background:#fafafa;transition:background .2s,border-color .2s}
+.item.correct,.zone.correct{background:var(--green-light);border-color:var(--green)}
+.item.incorrect,.zone.incorrect{background:var(--red-light);border-color:var(--red)}
+.q{margin:0 0 8px}
+.feedback{font-size:.93rem;font-weight:bold;margin-top:6px;min-height:0}
+.item.correct .feedback,.zone.correct .feedback{color:#1e7a3c}
+.item.incorrect .feedback,.zone.incorrect .feedback{color:#b42323}
+.match-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.match-row .word{font-weight:bold;min-width:150px}
+.match-row select{flex:1;min-width:240px;max-width:100%;font:inherit;padding:6px 8px;border:2px solid #b7d7ec;border-radius:8px;background:#fff}
+.match-row .word-wide{flex:1;min-width:260px}
+.match-row .feedback{width:100%}
+select.pos{flex:0 0 auto!important;min-width:70px!important;width:auto}
+.sentence{font-size:1.05rem}
+input.gap{font:inherit;width:11em;padding:4px 8px;border:none;border-bottom:3px solid var(--blue);background:#eef7fc;text-align:center;border-radius:4px 4px 0 0}
+input.answer-input{font:inherit;width:100%;max-width:440px;padding:8px 10px;border:2px solid #b7d7ec;border-radius:8px}
+input:focus,select:focus{outline:3px solid #9cd0f2}
+
+/* Word bank */
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding:10px;background:#fff7ea;border:2px solid #f5c27a;border-radius:12px}
+.bank-label{margin:0 0 6px;font-weight:bold;color:#8a5a00}
+.chip{display:inline-block;background:var(--orange);color:#fff;padding:5px 14px;border-radius:999px;font-weight:bold;user-select:none}
+.chip.draggable{cursor:grab}
+.chip.picked{outline:3px solid var(--blue);outline-offset:2px;transform:scale(1.06)}
+.chip.dragging{opacity:.5}
+.chip.correct{background:var(--green)}
+.chip.incorrect{background:var(--red)}
+
+/* Options */
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.opt-label,.opt{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #cfe6f5;border-radius:10px;padding:6px 12px;cursor:pointer;font:inherit}
+.opt{transition:background .15s}
+.opt:hover{border-color:var(--blue)}
+.opt.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Drag and drop (sorting) */
+.bank{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px solid #f5c27a;border-radius:12px;background:#fff7ea}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.zone{border:3px dashed #9cc9e8;border-radius:12px;padding:10px;min-height:130px;background:#f7fbfe;transition:background .15s,border-color .15s}
+.zone.over{background:var(--blue-light);border-color:var(--blue)}
+.zone-label{font-weight:bold;color:var(--blue-dark);text-align:center}
+.slot{min-height:80px;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
+
+/* Read and answer */
+.passage{background:#fff8e1;border-left:6px solid var(--orange);padding:14px 16px;border-radius:10px;margin-bottom:12px;font-size:1.02rem}
+
+@media (max-width:600px){
+  header h1{font-size:1.4rem}
+  .block{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>What changes happen during puberty and adolescence?</h1>
+  <p>Sciences · 5º Primaria · Unit 2: Human interaction and reproduction</p>
+</header>
+
+<main>
+
+  <!-- VOCABULARY BOX -->
+  <section class="block" id="vocab">
+    <div class="vocab-head">
+      <div>
+        <h2>📦 Vocabulary Box</h2>
+        <p class="instruction" style="margin-bottom:0">Read each word and its explanation. Then use these words in the exercises below.</p>
+      </div>
+      <button type="button" class="btn" id="toggle-es" aria-pressed="false">🇪🇸 Ver explicaciones en español</button>
+    </div>
+    <div class="vocab-grid" id="vocab-grid"></div>
+  </section>
+
+  <div id="ex1"></div>
+  <div id="ex2"></div>
+  <div id="ex3"></div>
+  <div id="ex4"></div>
+  <div id="ex5"></div>
+  <div id="ex6"></div>
+  <div id="ex7"></div>
+  <div id="ex8"></div>
+
+</main>
+
+<script>
+/* ---------- Helpers ---------- */
+const norm = s => String(s).trim().toLowerCase()
+  .normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[.!?]+$/, '');
+
+const shuffle = arr => {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+function mark(el, ok) {
+  el.classList.add(ok ? 'correct' : 'incorrect');
+}
+
+function feedback(el, ok, correctText) {
+  const f = el.querySelector('.feedback');
+  if (f) f.textContent = ok ? '✔ Correct!' : '✘ Correct answer: ' + correctText;
+}
+
+function clearMarks(body) {
+  body.querySelectorAll('.item, .zone, .chip').forEach(el => {
+    el.classList.remove('correct', 'incorrect');
+    const f = el.querySelector('.feedback');
+    if (f) f.textContent = '';
+  });
+}
+
+/* ---------- Vocabulary Box ---------- */
+const vocab = [
+  { en: 'puberty', es: 'pubertad',
+    def: 'When your body begins to develop.',
+    esDef: 'Cuando tu cuerpo empieza a desarrollarse.' },
+  { en: 'adolescence', es: 'adolescencia',
+    def: 'When you change from a child into an adult.',
+    esDef: 'Cuando pasas de ser niño a ser adulto.' },
+  { en: 'adolescent', es: 'adolescente',
+    def: 'The World Health Organization defines an adolescent as any person between the ages of 10 and 19.',
+    esDef: 'La Organización Mundial de la Salud define al adolescente como cualquier persona entre 10 y 19 años.' },
+  { en: 'physical changes', es: 'cambios físicos',
+    def: 'Changes in the way your body looks and works during puberty.',
+    esDef: 'Cambios en la forma en que se ve y funciona tu cuerpo durante la pubertad.' },
+  { en: 'facial hair', es: 'vello facial',
+    def: 'Hair that begins to grow on the face of boys during puberty.',
+    esDef: 'Pelo que empieza a crecer en la cara de los chicos durante la pubertad.' },
+  { en: 'hormones', es: 'hormonas',
+    def: 'Substances in the body that cause many of the changes in puberty.',
+    esDef: 'Sustancias del cuerpo que causan muchos de los cambios de la pubertad.' },
+  { en: 'sweat glands', es: 'glándulas sudoríparas',
+    def: 'Glands that produce sweat. They become more active during puberty.',
+    esDef: 'Glándulas que producen sudor. Se vuelven más activas durante la pubertad.' },
+  { en: 'oil glands', es: 'glándulas sebáceas',
+    def: 'Glands that produce oil. They become more active during puberty.',
+    esDef: 'Glándulas que producen grasa. Se vuelven más activas durante la pubertad.' },
+  { en: 'sperm cells', es: 'espermatozoides',
+    def: 'The male cells that can fertilise an egg. The male reproductive system starts to produce them.',
+    esDef: 'Las células sexuales masculinas que pueden fecundar un óvulo. El aparato reproductor masculino empieza a producirlas.' },
+  { en: 'egg cells', es: 'óvulos',
+    def: 'The female cells released from the ovaries.',
+    esDef: 'Las células sexuales femeninas que salen de los ovarios.' },
+  { en: 'menstrual cycle', es: 'ciclo menstrual',
+    def: 'The monthly series of changes in a girl\'s body, from day 1 to day 28.',
+    esDef: 'La serie de cambios mensuales en el cuerpo de una niña, desde el día 1 hasta el día 28.' },
+  { en: 'menstruation', es: 'menstruación',
+    def: 'The part of the menstrual cycle when the lining of the uterus breaks down.',
+    esDef: 'La parte del ciclo menstrual en la que se desprende el revestimiento del útero.' },
+  { en: 'ovulation', es: 'ovulación',
+    def: 'When hormones cause an egg to leave the ovaries. It happens on day 14.',
+    esDef: 'Cuando las hormonas hacen que un óvulo salga de los ovarios. Ocurre el día 14.' },
+  { en: 'ovaries', es: 'ovarios',
+    def: 'The female organs where the egg cells mature and are released.',
+    esDef: 'Órganos femeninos donde los óvulos maduran y se liberan.' },
+  { en: 'uterus', es: 'útero',
+    def: 'The organ where a fertilised egg can develop.',
+    esDef: 'Órgano donde puede desarrollarse un óvulo fecundado.' },
+  { en: 'lining (of the uterus)', es: 'revestimiento (del útero)',
+    def: 'The inside layer of the uterus. It thickens and then breaks down in the cycle.',
+    esDef: 'La capa interna del útero. Se engrosa y luego se desprende durante el ciclo.' },
+  { en: 'mature', es: 'madurar',
+    def: 'To become fully developed and ready to be used.',
+    esDef: 'Desarrollarse por completo y estar listo para cumplir su función.' },
+  { en: 'fertilised', es: 'fecundado',
+    def: 'When a sperm cell has joined with an egg cell.',
+    esDef: 'Cuando un espermatozoide se ha unido a un óvulo.' },
+  { en: 'identity', es: 'identidad',
+    def: 'The qualities that make a person who they are.',
+    esDef: 'Las cualidades que hacen que una persona sea quien es.' },
+  { en: 'independent', es: 'independiente',
+    def: 'Able to do things by yourself, without needing help all the time.',
+    esDef: 'Capaz de hacer cosas por uno mismo, sin necesitar ayuda todo el tiempo.' },
+  { en: 'responsibility', es: 'responsabilidad',
+    def: 'A task or duty that you are expected to do.',
+    esDef: 'Una tarea o deber que se espera que cumplas.' },
+  { en: 'normal', es: 'normal',
+    def: 'Usual and expected. The changes in your body are normal.',
+    esDef: 'Habitual y esperado. Los cambios de tu cuerpo son normales.' }
+];
+
+function renderVocab() {
+  document.getElementById('vocab-grid').innerHTML = vocab.map(v => `
+    <article class="word-card">
+      <h3>${v.en} <span class="es-word">(${v.es})</span></h3>
+      <p class="def">${v.def}</p>
+      <p class="es-def">🇪🇸 ${v.esDef}</p>
+    </article>`).join('');
+}
+
+const toggleBtn = document.getElementById('toggle-es');
+const vocabSec = document.getElementById('vocab');
+toggleBtn.addEventListener('click', () => {
+  const on = vocabSec.classList.toggle('show-es');
+  toggleBtn.textContent = on ? '🇬🇧 Ocultar español' : '🇪🇸 Ver explicaciones en español';
+  toggleBtn.setAttribute('aria-pressed', String(on));
+});
+
+/* ---------- Exercise mount (shared Check / Try again logic) ---------- */
+function mountExercise(cfg) {
+  const host = document.getElementById(cfg.id);
+  host.innerHTML = `
+    <section class="block">
+      <div class="head"><span class="number">${cfg.num}</span><h2>${cfg.title}</h2></div>
+      <p class="instruction">${cfg.instruction}</p>
+      <div class="body"></div>
+      <div class="check-row">
+        <button type="button" class="btn check">✔ Check</button>
+        <button type="button" class="btn ghost reset">↺ Try again</button>
+        <span class="score" aria-live="polite"></span>
+      </div>
+    </section>`;
+
+  const body = host.querySelector('.body');
+  const score = host.querySelector('.score');
+
+  const render = () => {
+    body.innerHTML = cfg.render();
+    if (cfg.setup) cfg.setup(body);
+    score.textContent = '';
+    score.className = 'score';
+  };
+
+  // Any change or click inside the exercise removes the old colours
+  body.addEventListener('click', () => clearMarks(body));
+  body.addEventListener('input', () => clearMarks(body));
+  body.addEventListener('change', () => clearMarks(body));
+
+  host.querySelector('.check').addEventListener('click', () => {
+    clearMarks(body);
+    const { ok, total } = cfg.check(body);
+    const perfect = ok === total;
+    score.textContent = `Score: ${ok} / ${total} ${perfect ? '🎉 Perfect!' : '💪 Keep practising!'}`;
+    score.className = 'score' + (perfect ? ' good' : '');
+  });
+
+  host.querySelector('.reset').addEventListener('click', render);
+  render();
+}
+
+/* ---------- Exercise 1: Complete the sentences with words from the box ---------- */
+const fillData = [
+  { t: 'Puberty is when your ___ begins to develop.', a: ['body'] },
+  { t: 'Adolescence is when you change from a child into an ___.', a: ['adult'] },
+  { t: 'In girls, puberty starts between the ages of 8 and ___.', a: ['13', 'thirteen'] },
+  { t: 'For boys, ___ hair begins to grow.', a: ['facial'] },
+  { t: 'The menstrual ___ is another important physical change in girls.', a: ['cycle'] },
+  { t: 'During adolescence, you start to find your ___.', a: ['identity'] }
+];
+const fillBank = ['body', 'adult', '13', 'facial', 'cycle', 'identity', 'hormones', 'responsibility'];
+
+mountExercise({
+  id: 'ex1', num: 1,
+  title: 'Complete the sentences with words from the box',
+  instruction: 'Type the missing word in each gap. Use the words from the Word Bank to help you.',
+  render: () => `
+    <div class="word-bank">${shuffle(fillBank).map(w => `<span class="chip">${w}</span>`).join('')}</div>
+    ${fillData.map(d => {
+      const [before, after] = d.t.split('___');
+      return `<div class="item">
+        <div class="sentence">${before}<input type="text" class="gap" autocomplete="off" aria-label="missing word">${after}</div>
+        <div class="feedback"></div>
+      </div>`;
+    }).join('')}`,
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const good = fillData[i].a.map(norm).includes(norm(item.querySelector('input').value));
+      mark(item, good);
+      feedback(item, good, fillData[i].a[0]);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 2: Match the word with the correct definition ---------- */
+const matchData = [
+  { w: 'Puberty', d: 'When your body begins to develop' },
+  { w: 'Adolescence', d: 'When you change from a child into an adult' },
+  { w: 'Hormones', d: 'Substances that cause many of the changes in puberty' },
+  { w: 'Ovulation', d: 'When an egg leaves the ovaries' },
+  { w: 'Menstruation', d: 'When the lining of the uterus breaks down' },
+  { w: 'Facial hair', d: 'Hair that grows on the face of boys' }
+];
+
+mountExercise({
+  id: 'ex2', num: 2,
+  title: 'Match the word with the correct definition',
+  instruction: 'For each word, choose the definition that matches it.',
+  render: () => matchData.map(d => `
+    <div class="item match-row">
+      <span class="word">${d.w}</span>
+      <select aria-label="definition of ${d.w}">
+        <option value="">— choose a definition —</option>
+        ${shuffle(matchData).map(x => `<option value="${x.d}">${x.d}</option>`).join('')}
+      </select>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const good = item.querySelector('select').value === matchData[i].d;
+      mark(item, good);
+      feedback(item, good, matchData[i].d);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 3: Choose the best answer ---------- */
+const mcqData = [
+  { q: 'Which age range does the World Health Organization use to define an adolescent?', o: ['8 to 13', '10 to 19', '9 to 15'], a: 1 },
+  { q: 'What does the male reproductive system start to produce during puberty?', o: ['Egg cells', 'Sperm cells', 'Hormones'], a: 1 },
+  { q: 'On which day of the menstrual cycle does ovulation happen?', o: ['Day 1', 'Day 14', 'Day 28'], a: 1 },
+  { q: 'Which physical change happens only to girls?', o: ['Facial hair', 'A deeper voice', 'Breasts develop'], a: 2 }
+];
+
+mountExercise({
+  id: 'ex3', num: 3,
+  title: 'Choose the best answer',
+  instruction: 'Read each question and tick the best answer.',
+  render: () => mcqData.map((d, i) => `
+    <div class="item">
+      <p class="q"><b>${i + 1}.</b> ${d.q}</p>
+      <div class="options">
+        ${d.o.map((o, j) => `<label class="opt-label"><input type="radio" name="mcq${i}" value="${j}"> ${o}</label>`).join('')}
+      </div>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const sel = item.querySelector('input:checked');
+      const good = !!sel && Number(sel.value) === mcqData[i].a;
+      mark(item, good);
+      feedback(item, good, mcqData[i].o[mcqData[i].a]);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 4: True or False ---------- */
+const tfData = [
+  { s: 'The word "puberty" refers to emotional changes.', a: false },
+  { s: 'The word "adolescence" describes the change from a child into an adult.', a: true },
+  { s: 'Adolescence begins at about the age of 8.', a: false },
+  { s: 'The World Health Organization defines an adolescent as any person between 10 and 19 years old.', a: true },
+  { s: 'Boys\' voices become deeper during puberty.', a: true },
+  { s: 'The menstrual cycle lasts 14 days.', a: false }
+];
+
+mountExercise({
+  id: 'ex4', num: 4,
+  title: 'True or False',
+  instruction: 'Read each sentence. Is it True or False?',
+  render: () => tfData.map((d, i) => `
+    <div class="item">
+      <p class="q"><b>${i + 1}.</b> ${d.s}</p>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="tf${i}" value="true"> True</label>
+        <label class="opt-label"><input type="radio" name="tf${i}" value="false"> False</label>
+      </div>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const sel = item.querySelector('input:checked');
+      const good = !!sel && sel.value === String(tfData[i].a);
+      mark(item, good);
+      feedback(item, good, tfData[i].a ? 'True' : 'False');
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 5: Select the correct word ---------- */
+const chooseData = [
+  { s: 'Sweat glands and oil glands become more ___.', o: ['active', 'silent', 'broken'], a: 'active' },
+  { s: 'Hair grows under the ___ during puberty.', o: ['arms', 'knees', 'ears'], a: 'arms' },
+  { s: 'If the egg isn\'t fertilised, the lining of the uterus ___.', o: ['thickens', 'breaks down', 'disappears'], a: 'breaks down' },
+  { s: 'Hormones cause an egg to leave the ___.', o: ['ovaries', 'urethra', 'stomach'], a: 'ovaries' }
+];
+
+mountExercise({
+  id: 'ex5', num: 5,
+  title: 'Select the correct word',
+  instruction: 'Click on the word that completes each sentence.',
+  render: () => chooseData.map((d, i) => `
+    <div class="item choose">
+      <p class="q"><b>${i + 1}.</b> ${d.s}</p>
+      <div class="options">
+        ${shuffle(d.o).map(o => `<button type="button" class="opt" data-v="${o}">${o}</button>`).join('')}
+      </div>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  setup: body => {
+    body.querySelectorAll('.choose .opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.item');
+        item.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        item.dataset.value = btn.dataset.v;
+      });
+    });
+  },
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const good = item.dataset.value === chooseData[i].a;
+      mark(item, good);
+      feedback(item, good, chooseData[i].a);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 6: Drag and drop (sorting the changes) ---------- */
+const changes6 = [
+  { v: 'Facial hair', zone: 'Only boys' },
+  { v: 'Deeper voice', zone: 'Only boys' },
+  { v: 'Breasts develop', zone: 'Only girls' },
+  { v: 'Hair under the arms', zone: 'Boys and girls' },
+  { v: 'Sweat and oil glands more active', zone: 'Boys and girls' }
+];
+const zones6 = ['Only boys', 'Only girls', 'Boys and girls'];
+
+mountExercise({
+  id: 'ex6', num: 6,
+  title: 'Drag and drop: sort the physical changes',
+  instruction: 'Drag each change into the box that shows who it happens to: only boys, only girls, or both. (On a tablet or phone, tap a change and then tap a box.)',
+  render: () => `
+    <p class="bank-label">Changes:</p>
+    <div class="bank">
+      ${shuffle(changes6).map(c => `<span class="chip draggable" draggable="true" data-value="${c.v}" data-zone="${c.zone}">${c.v}</span>`).join('')}
+    </div>
+    <div class="zones">
+      ${zones6.map(z => `
+        <div class="zone" data-answer="${z}">
+          <div class="zone-label">${z}</div>
+          <div class="slot"></div>
+        </div>`).join('')}
+    </div>`,
+  setup: body => {
+    const bank = body.querySelector('.bank');
+    let picked = null;
+
+    const refreshPicked = () =>
+      body.querySelectorAll('.chip').forEach(c => c.classList.toggle('picked', c === picked));
+
+    // Each box can hold several chips, so chips are simply appended
+    const moveTo = (chip, target) => target.appendChild(chip);
+
+    body.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', chip.dataset.value);
+        chip.classList.add('dragging');
+      });
+      chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+      chip.addEventListener('click', () => {
+        picked = picked === chip ? null : chip;
+        refreshPicked();
+      });
+    });
+
+    bank.addEventListener('click', e => {
+      if (e.target.closest('.chip')) return;
+      if (picked) { moveTo(picked, bank); picked = null; refreshPicked(); }
+    });
+
+    body.querySelectorAll('.zone').forEach(zone => {
+      const slot = zone.querySelector('.slot');
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('over');
+        const value = e.dataTransfer.getData('text/plain');
+        const chip = body.querySelector(`.chip[data-value="${value}"]`);
+        if (chip) moveTo(chip, slot);
+      });
+      zone.addEventListener('click', e => {
+        if (e.target.closest('.chip')) return;
+        if (picked) { moveTo(picked, slot); picked = null; refreshPicked(); }
+      });
+    });
+  },
+  check: body => {
+    const chips = body.querySelectorAll('.chip');
+    let ok = 0;
+    chips.forEach(chip => {
+      const zone = chip.closest('.zone');
+      const good = !!zone && chip.dataset.zone === zone.dataset.answer;
+      mark(chip, good);
+      if (good) ok++;
+    });
+    return { ok, total: chips.length };
+  }
+});
+
+/* ---------- Exercise 7: Put the steps in order ---------- */
+const steps7 = [
+  'Day 1: menstruation begins.',
+  'An egg starts maturing in the ovary.',
+  'Hormones cause the egg to leave the ovary. This is ovulation, on day 14.',
+  'If the egg is fertilised, it attaches to the wall of the uterus.'
+];
+
+mountExercise({
+  id: 'ex7', num: 7,
+  title: 'Put the steps of the menstrual cycle in order',
+  instruction: 'Look at the cycle diagram. Write the number 1 to 4 next to each step, in the right order.',
+  render: () => shuffle(steps7.map((s, i) => ({ s, pos: i + 1 }))).map(x => `
+    <div class="item match-row">
+      <select class="pos" data-pos="${x.pos}" aria-label="step number">
+        <option value="">Nº</option>
+        ${[1, 2, 3, 4].map(n => `<option value="${n}">${n}</option>`).join('')}
+      </select>
+      <span class="word-wide">${x.s}</span>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach(item => {
+      const sel = item.querySelector('select');
+      const good = sel.value === sel.dataset.pos;
+      mark(item, good);
+      feedback(item, good, 'step ' + sel.dataset.pos);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 8: Read and answer ---------- */
+const readQ = [
+  { q: 'What is the name of the time when your body begins to develop?', a: ['puberty'] },
+  { q: 'What does Lucas\'s voice become?', a: ['deeper'] },
+  { q: 'Are Lucas\'s changes normal?', a: ['yes'] },
+  { q: 'What is Lucas finding as he grows up?', a: ['identity', 'his identity'] },
+  { q: 'Where does Lucas take more responsibility?', a: ['home and school', 'at home and at school'] }
+];
+
+mountExercise({
+  id: 'ex8', num: 8,
+  title: 'Read and answer',
+  instruction: 'Read the text carefully. Then write the answer to each question.',
+  render: () => `
+    <div class="passage">
+      Lucas is 12 years old. His voice is becoming deeper and facial hair is starting to grow. Lucas knows that these changes
+      are normal, because puberty is when your body begins to develop. He is also finding his identity and becoming more
+      independent. He takes more responsibility at home and at school.
+    </div>
+    ${readQ.map((d, i) => `
+      <div class="item">
+        <p class="q"><b>${i + 1}.</b> ${d.q}</p>
+        <input type="text" class="answer-input" autocomplete="off" placeholder="Write your answer here">
+        <div class="feedback"></div>
+      </div>`).join('')}`,
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const good = readQ[i].a.map(norm).includes(norm(item.querySelector('input').value));
+      mark(item, good);
+      feedback(item, good, readQ[i].a[0]);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Start ---------- */
+renderVocab();
+</script>
+</body>
+</html>

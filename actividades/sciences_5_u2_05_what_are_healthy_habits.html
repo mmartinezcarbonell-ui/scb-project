@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sciences 5º Primaria · Unit 2 · What are healthy habits?</title>
+<style>
+:root{
+  --orange:#f7941d; --blue:#2f8fd8; --blue-dark:#1d5f8f; --blue-light:#e3f2fb;
+  --green:#2e9e4f; --green-light:#d9f5e2; --red:#d93838; --red-light:#fde0e0;
+  --text:#2b2b2b; --bg:#fff8ec;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--orange);color:#fff;padding:26px 20px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+header h1{margin:0 0 6px;font-size:1.8rem}
+header p{margin:0;font-weight:bold;opacity:.95}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+
+.block{background:#fff;border-radius:16px;padding:22px;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{color:var(--blue);margin:0 0 6px;font-size:1.35rem}
+.instruction{color:#555;margin:0 0 16px;font-weight:bold}
+.head{display:flex;align-items:center;gap:10px}
+.number{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#fff;border-radius:50%;width:32px;height:32px;font-weight:bold;flex-shrink:0}
+
+/* Buttons */
+.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:bold;cursor:pointer;transition:transform .1s,filter .1s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn.check{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.check-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:2px dashed #f3d7a6}
+.score{font-weight:bold;font-size:1.1rem;color:#555}
+.score.good{color:var(--green)}
+
+/* Info table */
+.info-table{width:100%;border-collapse:collapse;margin:0 0 16px;background:#fff}
+.info-table th,.info-table td{border:2px solid #f3d7a6;padding:8px 6px;text-align:center}
+.info-table th{background:#fff1d6;color:#8a5a00}
+
+/* Vocabulary box */
+.vocab-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.word-card{background:var(--blue-light);border-left:6px solid var(--blue);border-radius:10px;padding:12px 14px}
+.word-card h3{margin:0 0 4px;color:var(--blue-dark);font-size:1.1rem}
+.word-card .def{margin:0;font-size:.97rem}
+.word-card .es-word{display:none;font-weight:normal;color:#7a4b00}
+.word-card .es-def{display:none;margin:8px 0 0;padding-top:6px;border-top:1px dashed #9cc9e8;color:#7a4b00;font-style:italic}
+.show-es .word-card .es-word{display:inline}
+.show-es .word-card .es-def{display:block}
+
+/* Items */
+.item{padding:10px 12px;border-radius:10px;margin:8px 0;border:2px solid transparent;background:#fafafa;transition:background .2s,border-color .2s}
+.item.correct,.zone.correct{background:var(--green-light);border-color:var(--green)}
+.item.incorrect,.zone.incorrect{background:var(--red-light);border-color:var(--red)}
+.q{margin:0 0 8px}
+.feedback{font-size:.93rem;font-weight:bold;margin-top:6px;min-height:0}
+.item.correct .feedback,.zone.correct .feedback{color:#1e7a3c}
+.item.incorrect .feedback,.zone.incorrect .feedback{color:#b42323}
+.match-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.match-row .word{font-weight:bold;min-width:150px}
+.match-row select{flex:1;min-width:240px;max-width:100%;font:inherit;padding:6px 8px;border:2px solid #b7d7ec;border-radius:8px;background:#fff}
+.match-row .word-wide{flex:1;min-width:260px}
+.match-row .feedback{width:100%}
+select.pos{flex:0 0 auto!important;min-width:70px!important;width:auto}
+.sentence{font-size:1.05rem}
+input.gap{font:inherit;width:11em;padding:4px 8px;border:none;border-bottom:3px solid var(--blue);background:#eef7fc;text-align:center;border-radius:4px 4px 0 0}
+input.answer-input{font:inherit;width:100%;max-width:440px;padding:8px 10px;border:2px solid #b7d7ec;border-radius:8px}
+input:focus,select:focus{outline:3px solid #9cd0f2}
+
+/* Word bank */
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding:10px;background:#fff7ea;border:2px solid #f5c27a;border-radius:12px}
+.bank-label{margin:0 0 6px;font-weight:bold;color:#8a5a00}
+.chip{display:inline-block;background:var(--orange);color:#fff;padding:5px 14px;border-radius:999px;font-weight:bold;user-select:none}
+.chip.draggable{cursor:grab}
+.chip.picked{outline:3px solid var(--blue);outline-offset:2px;transform:scale(1.06)}
+.chip.dragging{opacity:.5}
+.chip.correct{background:var(--green)}
+.chip.incorrect{background:var(--red)}
+
+/* Options */
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.opt-label,.opt{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #cfe6f5;border-radius:10px;padding:6px 12px;cursor:pointer;font:inherit}
+.opt{transition:background .15s}
+.opt:hover{border-color:var(--blue)}
+.opt.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Drag and drop (sorting) */
+.bank{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px solid #f5c27a;border-radius:12px;background:#fff7ea}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.zone{border:3px dashed #9cc9e8;border-radius:12px;padding:10px;min-height:130px;background:#f7fbfe;transition:background .15s,border-color .15s}
+.zone.over{background:var(--blue-light);border-color:var(--blue)}
+.zone-label{font-weight:bold;color:var(--blue-dark);text-align:center}
+.slot{min-height:80px;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
+
+/* Read and answer */
+.passage{background:#fff8e1;border-left:6px solid var(--orange);padding:14px 16px;border-radius:10px;margin-bottom:12px;font-size:1.02rem}
+
+@media (max-width:600px){
+  header h1{font-size:1.4rem}
+  .block{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>What are healthy habits?</h1>
+  <p>Sciences · 5º Primaria · Unit 2: Human interaction and reproduction</p>
+</header>
+
+<main>
+
+  <!-- VOCABULARY BOX -->
+  <section class="block" id="vocab">
+    <div class="vocab-head">
+      <div>
+        <h2>📦 Vocabulary Box</h2>
+        <p class="instruction" style="margin-bottom:0">Read each word and its explanation. Then use these words in the exercises below.</p>
+      </div>
+      <button type="button" class="btn" id="toggle-es" aria-pressed="false">🇪🇸 Ver explicaciones en español</button>
+    </div>
+    <div class="vocab-grid" id="vocab-grid"></div>
+  </section>
+
+  <div id="ex1"></div>
+  <div id="ex2"></div>
+  <div id="ex3"></div>
+  <div id="ex4"></div>
+  <div id="ex5"></div>
+  <div id="ex6"></div>
+  <div id="ex7"></div>
+  <div id="ex8"></div>
+
+</main>
+
+<script>
+/* ---------- Helpers ---------- */
+const norm = s => String(s).trim().toLowerCase()
+  .normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[.!?]+$/, '');
+
+const shuffle = arr => {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+function mark(el, ok) {
+  el.classList.add(ok ? 'correct' : 'incorrect');
+}
+
+function feedback(el, ok, correctText) {
+  const f = el.querySelector('.feedback');
+  if (f) f.textContent = ok ? '✔ Correct!' : '✘ Correct answer: ' + correctText;
+}
+
+function clearMarks(body) {
+  body.querySelectorAll('.item, .zone, .chip').forEach(el => {
+    el.classList.remove('correct', 'incorrect');
+    const f = el.querySelector('.feedback');
+    if (f) f.textContent = '';
+  });
+}
+
+/* ---------- Vocabulary Box ---------- */
+const vocab = [
+  { en: 'healthy habits', es: 'hábitos saludables',
+    def: 'Daily actions that help you feel better and stronger, such as sleeping well and exercising.',
+    esDef: 'Acciones diarias que te ayudan a sentirte mejor y más fuerte, como dormir bien y hacer ejercicio.' },
+  { en: 'relationships', es: 'relaciones',
+    def: 'The way you get on with your friends and family.',
+    esDef: 'La forma en que te llevas con tus amigos y tu familia.' },
+  { en: 'exercise', es: 'ejercicio físico',
+    def: 'Physical activity that keeps your body healthy and strong.',
+    esDef: 'Actividad física que mantiene tu cuerpo sano y fuerte.' },
+  { en: 'flexibility', es: 'flexibilidad',
+    def: 'How easily your body can bend and move.',
+    esDef: 'Lo fácil que tu cuerpo puede doblarse y moverse.' },
+  { en: 'energy', es: 'energía',
+    def: 'The strength you need to do things.',
+    esDef: 'La fuerza que necesitas para hacer cosas.' },
+  { en: 'mood', es: 'ánimo',
+    def: 'How you feel inside, for example happy or sad.',
+    esDef: 'Cómo te sientes por dentro, por ejemplo contento o triste.' },
+  { en: 'emotions', es: 'emociones',
+    def: 'Feelings such as happiness, anger or fear.',
+    esDef: 'Sentimientos como la alegría, el enfado o el miedo.' },
+  { en: 'sleep', es: 'dormir, sueño',
+    def: 'The time when your body and brain rest and recover.',
+    esDef: 'El tiempo en el que tu cuerpo y tu cerebro descansan y se recuperan.' },
+  { en: 'recover', es: 'recuperarse',
+    def: 'To get your strength back after using energy.',
+    esDef: 'Recuperar las fuerzas después de haberlas gastado.' },
+  { en: 'in moderation', es: 'con moderación',
+    def: 'In small amounts, not too much.',
+    esDef: 'En pequeñas cantidades, sin exceso.' },
+  { en: 'occasionally', es: 'de vez en cuando',
+    def: 'Sometimes, but not often.',
+    esDef: 'A veces, pero no con frecuencia.' },
+  { en: 'legal drugs', es: 'drogas legales',
+    def: 'Drugs that are allowed by the law, such as caffeine, alcohol and cigarettes.',
+    esDef: 'Sustancias permitidas por la ley, como la cafeína, el alcohol y los cigarrillos.' },
+  { en: 'illegal drugs', es: 'drogas ilegales',
+    def: 'Drugs that are against the law.',
+    esDef: 'Sustancias prohibidas por la ley.' },
+  { en: 'caffeine', es: 'cafeína',
+    def: 'A legal drug found in some drinks, such as coffee or cola.',
+    esDef: 'Droga legal que se encuentra en algunas bebidas, como el café o la cola.' },
+  { en: 'alcohol', es: 'alcohol',
+    def: 'A legal drug found in drinks such as wine.',
+    esDef: 'Droga legal que se encuentra en bebidas como el vino.' },
+  { en: 'cigarettes', es: 'cigarrillos',
+    def: 'A legal drug that people smoke. It affects the lungs.',
+    esDef: 'Droga legal que se fuma. Afecta a los pulmones.' },
+  { en: 'medicine', es: 'medicina',
+    def: 'Something given by a doctor to make you feel better.',
+    esDef: 'Algo que te da el médico para que te encuentres mejor.' },
+  { en: 'addictive', es: 'adictivo',
+    def: 'A drug that makes it difficult to stop taking it.',
+    esDef: 'Droga que hace difícil dejar de tomarla.' },
+  { en: 'against the law', es: 'contra la ley',
+    def: 'Not allowed by the law.',
+    esDef: 'No permitido por la ley.' },
+  { en: 'lungs', es: 'pulmones',
+    def: 'The organs you use to breathe.',
+    esDef: 'Los órganos con los que respiras.' },
+  { en: 'liver', es: 'hígado',
+    def: 'An organ that helps clean the blood.',
+    esDef: 'Órgano que ayuda a limpiar la sangre.' },
+  { en: 'heart', es: 'corazón',
+    def: 'The organ that pumps blood around the body.',
+    esDef: 'Órgano que bombea la sangre por el cuerpo.' }
+];
+
+function renderVocab() {
+  document.getElementById('vocab-grid').innerHTML = vocab.map(v => `
+    <article class="word-card">
+      <h3>${v.en} <span class="es-word">(${v.es})</span></h3>
+      <p class="def">${v.def}</p>
+      <p class="es-def">🇪🇸 ${v.esDef}</p>
+    </article>`).join('');
+}
+
+const toggleBtn = document.getElementById('toggle-es');
+const vocabSec = document.getElementById('vocab');
+toggleBtn.addEventListener('click', () => {
+  const on = vocabSec.classList.toggle('show-es');
+  toggleBtn.textContent = on ? '🇬🇧 Ocultar español' : '🇪🇸 Ver explicaciones en español';
+  toggleBtn.setAttribute('aria-pressed', String(on));
+});
+
+/* ---------- Exercise mount (shared Check / Try again logic) ---------- */
+function mountExercise(cfg) {
+  const host = document.getElementById(cfg.id);
+  host.innerHTML = `
+    <section class="block">
+      <div class="head"><span class="number">${cfg.num}</span><h2>${cfg.title}</h2></div>
+      <p class="instruction">${cfg.instruction}</p>
+      <div class="body"></div>
+      <div class="check-row">
+        <button type="button" class="btn check">✔ Check</button>
+        <button type="button" class="btn ghost reset">↺ Try again</button>
+        <span class="score" aria-live="polite"></span>
+      </div>
+    </section>`;
+
+  const body = host.querySelector('.body');
+  const score = host.querySelector('.score');
+
+  const render = () => {
+    body.innerHTML = cfg.render();
+    if (cfg.setup) cfg.setup(body);
+    score.textContent = '';
+    score.className = 'score';
+  };
+
+  // Any change or click inside the exercise removes the old colours
+  body.addEventListener('click', () => clearMarks(body));
+  body.addEventListener('input', () => clearMarks(body));
+  body.addEventListener('change', () => clearMarks(body));
+
+  host.querySelector('.check').addEventListener('click', () => {
+    clearMarks(body);
+    const { ok, total } = cfg.check(body);
+    const perfect = ok === total;
+    score.textContent = `Score: ${ok} / ${total} ${perfect ? '🎉 Perfect!' : '💪 Keep practising!'}`;
+    score.className = 'score' + (perfect ? ' good' : '');
+  });
+
+  host.querySelector('.reset').addEventListener('click', render);
+  render();
+}
+
+/* ---------- Exercise 1: Complete the sentences with words from the box ---------- */
+const fillData = [
+  { t: 'Healthy habits help you feel ___ and stronger.', a: ['better'] },
+  { t: 'Exercise helps your body stay ___.', a: ['healthy'] },
+  { t: 'Exercise gives you more ___ and makes you sleep better.', a: ['energy'] },
+  { t: 'When you ___, your body and brain rest and recover.', a: ['sleep'] },
+  { t: 'Drugs can be ___, which means it is difficult to stop.', a: ['addictive'] },
+  { t: 'Taking illegal drugs is against the ___.', a: ['law'] }
+];
+const fillBank = ['better', 'healthy', 'energy', 'sleep', 'addictive', 'law', 'moderation', 'alcohol'];
+
+mountExercise({
+  id: 'ex1', num: 1,
+  title: 'Complete the sentences with words from the box',
+  instruction: 'Type the missing word in each gap. Use the words from the Word Bank to help you.',
+  render: () => `
+    <div class="word-bank">${shuffle(fillBank).map(w => `<span class="chip">${w}</span>`).join('')}</div>
+    ${fillData.map(d => {
+      const [before, after] = d.t.split('___');
+      return `<div class="item">
+        <div class="sentence">${before}<input type="text" class="gap" autocomplete="off" aria-label="missing word">${after}</div>
+        <div class="feedback"></div>
+      </div>`;
+    }).join('')}`,
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const good = fillData[i].a.map(norm).includes(norm(item.querySelector('input').value));
+      mark(item, good);
+      feedback(item, good, fillData[i].a[0]);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 2: Choose the correct word to complete the advice ---------- */
+const adviceData = [
+  { s: 'You should exercise ___.', o: ['every day', 'occasionally', 'in moderation'], a: 'every day' },
+  { s: 'Babies need ___ sleep than adults.', o: ['more', 'less'], a: 'more' },
+  { s: 'You should drink alcohol ___.', o: ['often', 'every day', 'in moderation'], a: 'in moderation' },
+  { s: 'Caffeine is a ___ drug.', o: ['legal', 'illegal'], a: 'legal' }
+];
+
+mountExercise({
+  id: 'ex2', num: 2,
+  title: 'Give good advice: choose the correct option',
+  instruction: 'Look at the advice on page 38. Choose the best option for each sentence.',
+  render: () => adviceData.map((d, i) => `
+    <div class="item match-row">
+      <span class="word-wide">${d.s}</span>
+      <select aria-label="option for sentence ${i + 1}">
+        <option value="">— choose —</option>
+        ${d.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+      </select>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const good = item.querySelector('select').value === adviceData[i].a;
+      mark(item, good);
+      feedback(item, good, adviceData[i].a);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 3: Choose the best answer ---------- */
+const mcqData = [
+  { q: 'Which of these is a legal drug?', o: ['Exercise', 'Cigarettes', 'Video games'], a: 1 },
+  { q: 'How many hours of sleep does an adult (19+ years old) need?', o: ['7 to 9 hours', '11 to 17 hours', '8 to 10 hours'], a: 0 },
+  { q: 'How many hours of sleep does a baby (0 to 3 years) need?', o: ['9 to 12 hours', '11 to 17 hours', '10 to 13 hours'], a: 1 },
+  { q: 'How long should you be active each day?', o: ['At least 60 minutes', 'At least 10 minutes', 'At least 5 hours'], a: 0 }
+];
+
+mountExercise({
+  id: 'ex3', num: 3,
+  title: 'Choose the best answer',
+  instruction: 'Use the sleep table and the text to answer each question.',
+  render: () => `
+    <table class="info-table">
+      <tr><th>baby<br>(0–3 years)</th><th>young child<br>(3–5 years)</th><th>child<br>(6–12 years)</th><th>teenager<br>(13–18 years)</th><th>adult<br>(19+ years old)</th></tr>
+      <tr><td>11–17 hours</td><td>10–13 hours</td><td>9–12 hours</td><td>8–10 hours</td><td>7–9 hours</td></tr>
+    </table>
+    ${mcqData.map((d, i) => `
+      <div class="item">
+        <p class="q"><b>${i + 1}.</b> ${d.q}</p>
+        <div class="options">
+          ${d.o.map((o, j) => `<label class="opt-label"><input type="radio" name="mcq${i}" value="${j}"> ${o}</label>`).join('')}
+        </div>
+        <div class="feedback"></div>
+      </div>`).join('')}`,
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const sel = item.querySelector('input:checked');
+      const good = !!sel && Number(sel.value) === mcqData[i].a;
+      mark(item, good);
+      feedback(item, good, mcqData[i].o[mcqData[i].a]);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 4: True or False ---------- */
+const tfData = [
+  { s: 'Healthy habits only means eating healthily.', a: false },
+  { s: 'Exercise helps to build and maintain healthy bones and muscles.', a: true },
+  { s: 'Babies need more sleep than adults.', a: true },
+  { s: 'Legal drugs include caffeine, alcohol and cigarettes.', a: true },
+  { s: 'Drugs do not affect your emotions or mood.', a: false },
+  { s: 'A teenager needs 8 to 10 hours of sleep.', a: true }
+];
+
+mountExercise({
+  id: 'ex4', num: 4,
+  title: 'True or False',
+  instruction: 'Read each sentence. Is it True or False?',
+  render: () => tfData.map((d, i) => `
+    <div class="item">
+      <p class="q"><b>${i + 1}.</b> ${d.s}</p>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="tf${i}" value="true"> True</label>
+        <label class="opt-label"><input type="radio" name="tf${i}" value="false"> False</label>
+      </div>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const sel = item.querySelector('input:checked');
+      const good = !!sel && sel.value === String(tfData[i].a);
+      mark(item, good);
+      feedback(item, good, tfData[i].a ? 'True' : 'False');
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 5: Select the correct word ---------- */
+const chooseData = [
+  { s: 'Exercise helps you to have more ___.', o: ['energy', 'problems', 'fear'], a: 'energy' },
+  { s: 'Medicine given by a ___ is a legal drug.', o: ['doctor', 'teacher', 'friend'], a: 'doctor' },
+  { s: 'Sleep helps your body and brain to ___.', o: ['rest', 'run', 'shout'], a: 'rest' },
+  { s: 'Alcohol can affect your ___.', o: ['liver', 'hair', 'knees'], a: 'liver' }
+];
+
+mountExercise({
+  id: 'ex5', num: 5,
+  title: 'Select the correct word',
+  instruction: 'Click on the word that completes each sentence.',
+  render: () => chooseData.map((d, i) => `
+    <div class="item choose">
+      <p class="q"><b>${i + 1}.</b> ${d.s}</p>
+      <div class="options">
+        ${shuffle(d.o).map(o => `<button type="button" class="opt" data-v="${o}">${o}</button>`).join('')}
+      </div>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  setup: body => {
+    body.querySelectorAll('.choose .opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.item');
+        item.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        item.dataset.value = btn.dataset.v;
+      });
+    });
+  },
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const good = item.dataset.value === chooseData[i].a;
+      mark(item, good);
+      feedback(item, good, chooseData[i].a);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 6: Drag and drop (sorting the habits) ---------- */
+const habits6 = [
+  { v: 'Sleeping well', zone: 'Healthy habits' },
+  { v: 'Swimming', zone: 'Healthy habits' },
+  { v: 'Cycling outdoors', zone: 'Healthy habits' },
+  { v: 'Spending time with family and friends', zone: 'Healthy habits' },
+  { v: 'Drinking wine', zone: 'Unhealthy habits' },
+  { v: 'Smoking cigarettes', zone: 'Unhealthy habits' },
+  { v: 'Taking illegal drugs', zone: 'Unhealthy habits' }
+];
+const zones6 = ['Healthy habits', 'Unhealthy habits'];
+
+mountExercise({
+  id: 'ex6', num: 6,
+  title: 'Drag and drop: sort the healthy and unhealthy habits',
+  instruction: 'Drag each habit into the correct box. (On a tablet or phone, tap a habit and then tap a box.)',
+  render: () => `
+    <p class="bank-label">Habits:</p>
+    <div class="bank">
+      ${shuffle(habits6).map(h => `<span class="chip draggable" draggable="true" data-value="${h.v}" data-zone="${h.zone}">${h.v}</span>`).join('')}
+    </div>
+    <div class="zones">
+      ${zones6.map(z => `
+        <div class="zone" data-answer="${z}">
+          <div class="zone-label">${z}</div>
+          <div class="slot"></div>
+        </div>`).join('')}
+    </div>`,
+  setup: body => {
+    const bank = body.querySelector('.bank');
+    let picked = null;
+
+    const refreshPicked = () =>
+      body.querySelectorAll('.chip').forEach(c => c.classList.toggle('picked', c === picked));
+
+    // Each box can hold several chips, so chips are simply appended
+    const moveTo = (chip, target) => target.appendChild(chip);
+
+    body.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', chip.dataset.value);
+        chip.classList.add('dragging');
+      });
+      chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+      chip.addEventListener('click', () => {
+        picked = picked === chip ? null : chip;
+        refreshPicked();
+      });
+    });
+
+    bank.addEventListener('click', e => {
+      if (e.target.closest('.chip')) return;
+      if (picked) { moveTo(picked, bank); picked = null; refreshPicked(); }
+    });
+
+    body.querySelectorAll('.zone').forEach(zone => {
+      const slot = zone.querySelector('.slot');
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('over');
+        const value = e.dataTransfer.getData('text/plain');
+        const chip = body.querySelector(`.chip[data-value="${value}"]`);
+        if (chip) moveTo(chip, slot);
+      });
+      zone.addEventListener('click', e => {
+        if (e.target.closest('.chip')) return;
+        if (picked) { moveTo(picked, slot); picked = null; refreshPicked(); }
+      });
+    });
+  },
+  check: body => {
+    const chips = body.querySelectorAll('.chip');
+    let ok = 0;
+    chips.forEach(chip => {
+      const zone = chip.closest('.zone');
+      const good = !!zone && chip.dataset.zone === zone.dataset.answer;
+      mark(chip, good);
+      if (good) ok++;
+    });
+    return { ok, total: chips.length };
+  }
+});
+
+/* ---------- Exercise 7: Put Malika's Saturday in order ---------- */
+const steps7 = [
+  'At 7 a.m., Malika wakes up.',
+  'From 9:00 to 9:30 a.m., she goes cycling.',
+  'From 11:30 a.m. to 12:30 p.m., she goes swimming.',
+  'From 5:30 to 6:00 p.m., she goes dancing.',
+  'At 9:00 p.m., she goes to bed.'
+];
+
+mountExercise({
+  id: 'ex7', num: 7,
+  title: 'Put Malika\'s Saturday in order',
+  instruction: 'Look at the timetable of Malika\'s Saturday. Write the number 1 to 5 next to each event, in the right order.',
+  render: () => shuffle(steps7.map((s, i) => ({ s, pos: i + 1 }))).map(x => `
+    <div class="item match-row">
+      <select class="pos" data-pos="${x.pos}" aria-label="order number">
+        <option value="">Nº</option>
+        ${steps7.map((_, k) => `<option value="${k + 1}">${k + 1}</option>`).join('')}
+      </select>
+      <span class="word-wide">${x.s}</span>
+      <div class="feedback"></div>
+    </div>`).join(''),
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach(item => {
+      const sel = item.querySelector('select');
+      const good = sel.value === sel.dataset.pos;
+      mark(item, good);
+      feedback(item, good, 'step ' + sel.dataset.pos);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Exercise 8: Read and answer ---------- */
+const readQ = [
+  { q: 'At what time does Malika go to bed?', a: ['9 p.m.', '9:00 p.m.', '9 pm', '9:00 pm'] },
+  { q: 'How long does Malika go cycling?', a: ['30 minutes', 'half an hour', '30 min'] },
+  { q: 'How long does she go swimming?', a: ['1 hour', 'one hour', 'an hour'] },
+  { q: 'According to the table, how many hours of sleep does a teenager need?', a: ['8 to 10 hours', '8 to 10', '8-10 hours', '8-10'] },
+  { q: 'What does exercise help your body to build?', a: ['healthy bones and muscles', 'bones and muscles', 'bones'] }
+];
+
+mountExercise({
+  id: 'ex8', num: 8,
+  title: 'Read and answer',
+  instruction: 'Read the text carefully. Then write the answer to each question.',
+  render: () => `
+    <div class="passage">
+      On Saturday, Malika goes to bed at 9:00 p.m. and wakes up at 7 a.m. At 9:00 a.m. she goes cycling for 30 minutes.
+      Later she goes swimming for one hour. In the afternoon she goes dancing. Exercise helps her body to build healthy bones and muscles.
+    </div>
+    ${readQ.map((d, i) => `
+      <div class="item">
+        <p class="q"><b>${i + 1}.</b> ${d.q}</p>
+        <input type="text" class="answer-input" autocomplete="off" placeholder="Write your answer here">
+        <div class="feedback"></div>
+      </div>`).join('')}`,
+  check: body => {
+    const items = body.querySelectorAll('.item');
+    let ok = 0;
+    items.forEach((item, i) => {
+      const good = readQ[i].a.map(norm).includes(norm(item.querySelector('input').value));
+      mark(item, good);
+      feedback(item, good, readQ[i].a[0]);
+      if (good) ok++;
+    });
+    return { ok, total: items.length };
+  }
+});
+
+/* ---------- Start ---------- */
+renderVocab();
+</script>
+</body>
+</html>
