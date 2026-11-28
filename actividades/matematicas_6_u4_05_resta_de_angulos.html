@@ -58,7 +58,7 @@ table.t td,table.t th{border:1px solid #d7dde3;padding:4px 12px;text-align:cente
 table.t th{background:#eaf2f8}
 
 /* ===== Barra de las esferas del dragón ===== */
-.dbar{position:sticky;top:0;z-index:20;background:#1d2340;color:#fff;border-radius:20px;padding:10px 14px;margin:16px 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dbar{z-index:20;background:#1d2340;color:#fff;border-radius:20px;padding:10px 14px;margin:16px 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .dtitle{font-weight:700;font-size:17px}
 .dstats{font-size:15px;opacity:.9}
@@ -111,6 +111,14 @@ table.t th{background:#eaf2f8}
 .rbtn{display:block;width:100%;max-width:620px;margin:12px auto;border:0;border-radius:16px;padding:16px;font-size:1.15rem;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
 .rbtn.otra{background:#f08c00}.rbtn.menu{background:#868e96}
 footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
+/* Barra de esferas siempre visible: se desplaza con el scroll (también dentro del marco de SCB Project) */
+.dbar-wrap{position:relative;z-index:30}
+.dbar{position:relative;top:auto;will-change:transform;transition:padding .2s}
+.dbar.flota{padding:6px 12px;border-radius:0 0 16px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.dbar.flota .dhelp,.dbar.flota .kitxt,.dbar.flota .dstats{display:none}
+.dbar.flota .spheres{margin:4px 0}
+.dbar.flota .sph{width:30px;height:30px}
+.dbar.flota .dtitle,.dbar.flota .dstats{font-size:14px}
 @media (max-width:560px){.sph{width:32px;height:32px}.rstats b{font-size:1.8rem}}
 @media (prefers-reduced-motion:reduce){.sph.pop,.summon .drag,.kifloat,.bolt,.confetti{animation:none}}
 </style>
@@ -421,6 +429,35 @@ function reto(id, items){
   };
 }
 
+/* ---------- Barra de esferas siempre visible al bajar ---------- */
+function barraFlotante(){
+  const bar = document.querySelector('.dbar'); if (!bar) return;
+  const wrap = document.createElement('div'); wrap.className = 'dbar-wrap';
+  bar.parentNode.insertBefore(wrap, bar); wrap.appendChild(bar);
+  const fijaAlto = () => { if (!bar.classList.contains('flota')) wrap.style.height = bar.offsetHeight + 'px'; };
+  function colocar(){
+    let tope;
+    if (EMB){
+      try {
+        const fr = window.frameElement.getBoundingClientRect();
+        const tb = window.parent.document.querySelector('.topbar');
+        tope = (tb ? tb.getBoundingClientRect().bottom : 0) - fr.top;
+      } catch (e){ return; }
+    } else tope = window.scrollY;
+    const base = wrap.getBoundingClientRect().top + window.scrollY;
+    const fin = (document.querySelector('main') || document.body).getBoundingClientRect().bottom + window.scrollY;
+    const flota = tope > base;
+    bar.classList.toggle('flota', flota);
+    const d = flota ? Math.min(tope - base, fin - base - bar.offsetHeight) : 0;
+    bar.style.transform = d > 0 ? `translateY(${d}px)` : '';
+  }
+  fijaAlto();
+  window.addEventListener('scroll', colocar, { passive: true });
+  window.addEventListener('resize', () => { fijaAlto(); colocar(); });
+  if (EMB){ try { window.parent.addEventListener('scroll', colocar, { passive: true }); window.parent.addEventListener('resize', colocar); } catch (e){} }
+  colocar();
+}
+
 /* ---------- Pestañas, rondas y arranque ---------- */
 document.querySelectorAll('.tab').forEach(b => {
   b.onclick = () => {
@@ -438,7 +475,7 @@ function arrancar(){
     try { if (EMB){ window.parent.location.hash = MENU_HASH; return; } } catch (x) {}
     location.href = '../index.html' + MENU_HASH;
   };
-  dsLoad(); dsRender(); pintaReset(); pintaResultados(); nuevaRonda();
+  dsLoad(); dsRender(); pintaReset(); pintaResultados(); nuevaRonda(); barraFlotante();
   /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
   function avisar(){ if (!EMB) return; window.parent.postMessage({ scbHeight: document.body.offsetHeight }, '*'); }
   if ('ResizeObserver' in window) new ResizeObserver(avisar).observe(document.body);
