@@ -64,6 +64,27 @@ const UNITS = {
     },
   ],
 
+  /* Matemáticas 4º: cada unidad se divide en fichas por sesión (papel e interactiva) */
+  "4/matematicas": [
+    {
+      id: 4,
+      topics: [
+        { type: "s1-papel", label: "Ficha para imprimir", detail: "Sesión 1 · Los ángulos y sus tipos", icon: "🖨️" },
+        { type: "s1-web", label: "Ficha interactiva", detail: "Sesión 1 · Los ángulos y sus tipos", icon: "🐉" },
+        { type: "s2-papel", label: "Ficha para imprimir", detail: "Sesión 2 · Los polígonos", icon: "🖨️" },
+        { type: "s2-web", label: "Ficha interactiva", detail: "Sesión 2 · Los polígonos", icon: "🐉" },
+        { type: "s3-papel", label: "Ficha para imprimir", detail: "Sesión 3 · El perímetro", icon: "🖨️" },
+        { type: "s3-web", label: "Ficha interactiva", detail: "Sesión 3 · El perímetro", icon: "🐉" },
+        { type: "s4-papel", label: "Ficha para imprimir", detail: "Sesión 4 · Área con un cuadrado unidad", icon: "🖨️" },
+        { type: "s4-web", label: "Ficha interactiva", detail: "Sesión 4 · Área con un cuadrado unidad", icon: "🐉" },
+        { type: "s5-papel", label: "Ficha para imprimir", detail: "Sesión 5 · Clasificación de triángulos", icon: "🖨️" },
+        { type: "s5-web", label: "Ficha interactiva", detail: "Sesión 5 · Clasificación de triángulos", icon: "🐉" },
+        { type: "s6-papel", label: "Ficha para imprimir", detail: "Sesión 6 · Cuadriláteros y paralelogramos", icon: "🖨️" },
+        { type: "s6-web", label: "Ficha interactiva", detail: "Sesión 6 · Cuadriláteros y paralelogramos", icon: "🐉" },
+      ],
+    },
+  ],
+
   /* Matemáticas 6º: cada unidad se divide en fichas por sesión (papel e interactiva) */
   "6/matematicas": [
     {
@@ -101,6 +122,55 @@ const ACTIVITIES = {
   "6/lengua/3-gramatica": {
     title: "Unidad 3 · Numerales e indefinidos",
     page: "actividades/demostrativos-posesivos-numerales-6p.html",
+  },
+
+  "4/matematicas/4-s1-papel": {
+    title: "Unidad 4 · Sesión 1 · Ficha para imprimir",
+    page: "actividades/matematicas_4_u4_01_angulos_imprimible.html",
+  },
+  "4/matematicas/4-s1-web": {
+    title: "Unidad 4 · Sesión 1 · Los ángulos y sus tipos",
+    page: "actividades/matematicas_4_u4_01_angulos.html",
+  },
+  "4/matematicas/4-s2-papel": {
+    title: "Unidad 4 · Sesión 2 · Ficha para imprimir",
+    page: "actividades/matematicas_4_u4_02_poligonos_imprimible.html",
+  },
+  "4/matematicas/4-s2-web": {
+    title: "Unidad 4 · Sesión 2 · Los polígonos",
+    page: "actividades/matematicas_4_u4_02_poligonos.html",
+  },
+  "4/matematicas/4-s3-papel": {
+    title: "Unidad 4 · Sesión 3 · Ficha para imprimir",
+    page: "actividades/matematicas_4_u4_03_perimetro_imprimible.html",
+  },
+  "4/matematicas/4-s3-web": {
+    title: "Unidad 4 · Sesión 3 · El perímetro",
+    page: "actividades/matematicas_4_u4_03_perimetro.html",
+  },
+  "4/matematicas/4-s4-papel": {
+    title: "Unidad 4 · Sesión 4 · Ficha para imprimir",
+    page: "actividades/matematicas_4_u4_04_area_cuadrado_unidad_imprimible.html",
+  },
+  "4/matematicas/4-s4-web": {
+    title: "Unidad 4 · Sesión 4 · Área con un cuadrado unidad",
+    page: "actividades/matematicas_4_u4_04_area_cuadrado_unidad.html",
+  },
+  "4/matematicas/4-s5-papel": {
+    title: "Unidad 4 · Sesión 5 · Ficha para imprimir",
+    page: "actividades/matematicas_4_u4_05_triangulos_imprimible.html",
+  },
+  "4/matematicas/4-s5-web": {
+    title: "Unidad 4 · Sesión 5 · Clasificación de triángulos",
+    page: "actividades/matematicas_4_u4_05_triangulos.html",
+  },
+  "4/matematicas/4-s6-papel": {
+    title: "Unidad 4 · Sesión 6 · Ficha para imprimir",
+    page: "actividades/matematicas_4_u4_06_cuadrilateros_paralelogramos_imprimible.html",
+  },
+  "4/matematicas/4-s6-web": {
+    title: "Unidad 4 · Sesión 6 · Cuadriláteros y paralelogramos",
+    page: "actividades/matematicas_4_u4_06_cuadrilateros_paralelogramos.html",
   },
 
   "6/matematicas/4-s1-papel": {

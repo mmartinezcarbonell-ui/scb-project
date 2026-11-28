@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 3 para imprimir · El perímetro · 4.º Primaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e6f2f0;font-family:'Nunito',system-ui,sans-serif;color:#1f2333}
+.barra{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:16px}
+.barra p{margin:0;width:100%;text-align:center;font-size:15px;color:#4a4f63}
+.barra button{font-family:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;color:#fff;background:#2a9d8f;box-shadow:0 4px 0 #1d6f65}
+.barra button.sec{background:#5b4b9a;box-shadow:0 4px 0 #3e3270}
+.barra button:active{transform:translateY(3px);box-shadow:none}
+.hojas{overflow-x:auto;padding:0 12px 24px}
+.page{width:794px;height:1123px;box-sizing:border-box;padding:40px 46px;background:#fff;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;margin:0 auto 24px;box-shadow:0 6px 20px rgba(0,0,0,.15);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:16px;line-height:1.45}
+.page::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#2a9d8f}
+.page.sol::before{background:#5b4b9a}
+.cab{display:flex;align-items:center;gap:18px;margin-top:6px}
+.cab .u{width:72px;height:72px;border-radius:50%;background:#2a9d8f;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:42px;flex:none}
+.cab .k{font-size:13px;font-weight:800;color:#2a9d8f}
+.cab h1{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:33px;line-height:1.05}
+.esferas{display:flex;gap:5px;flex:none}
+.esferas span{width:18px;height:18px;border-radius:50%;border:2px dashed #f0a030}
+.nombre{display:flex;gap:24px;font-size:15px;font-weight:600}
+.nombre div{display:flex;align-items:flex-end;gap:8px}
+.nombre span{flex:1;border-bottom:1.5px solid #1f2333;height:20px}
+.recuerda{background:#e8f6f4;border:2px solid #2a9d8f;border-radius:18px;padding:12px 18px;display:flex;flex-direction:column;gap:8px}
+.recuerda .t{display:flex;align-items:center;gap:10px;font-size:15px}
+.pill{background:#2a9d8f;color:#fff;border-radius:999px;padding:2px 14px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;flex:none}
+.blanco{background:#fff;border-radius:12px;padding:6px 10px;font-size:14.5px}
+.fila{display:flex;gap:14px}
+.fila>*{flex:1;min-width:0}
+.ej{display:flex;flex-direction:column;gap:7px}
+.ej-t{display:flex;align-items:center;gap:10px}
+.ej-t .b{width:32px;height:32px;border-radius:50%;background:#f0a030;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;flex:none}
+.ej-t h2{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px}
+.peq{font-size:14px;color:#4a4f63}
+.hueco{display:inline-block;width:70px;border-bottom:1.5px solid #1f2333;height:1.1em;vertical-align:bottom}
+.hueco.c{width:44px}.hueco.l{width:130px}.hueco.xl{width:200px}
+.caja{border:2px dashed #a7d8d1;border-radius:12px;padding:8px 10px;font-size:15px;font-weight:600}
+.caja.m{border-color:#c9c0ea}
+.fig{text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig b{font-family:'Baloo 2',sans-serif;font-size:19px}
+table.tb{border-collapse:collapse;width:100%;font-size:16px}
+table.tb th{background:#2a9d8f;color:#fff;padding:5px;border:1.5px solid #2a9d8f}
+table.tb td{border:1.5px solid #a7d8d1;height:var(--h,36px);padding:0 8px;font-weight:800}
+.nota{background:#fff4e0;border-radius:12px;padding:8px 12px;font-size:15px}
+.estrellas{background:#2a9d8f;color:#fff;border-radius:18px;padding:8px 18px;display:flex;gap:18px;align-items:center;margin-top:auto}
+.estrellas .tt{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;line-height:1.1}
+.pie{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #cfe9e5;padding-top:8px;font-size:13px;color:#4a4f63}
+.pie b{color:#2a9d8f}
+.sol .k{color:#5b4b9a}
+.sol .s{border-bottom:1.5px solid #e2e5ee;padding-bottom:9px}
+.sol .s>b:first-child{color:#2a9d8f}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  .hojas{padding:0;overflow:visible}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  body.solo-ficha .sol,body.solo-sol .ficha{display:none}
+}
+</style>
+</head>
+<body>
+<div class="barra">
+  <button type="button" id="imp-ficha">🖨️ Imprimir ficha (1 página)</button>
+  <button type="button" class="sec" id="imp-sol">🖨️ Imprimir soluciones</button>
+  <p>Hoja A4. En la ventana de impresión, elige escala 100 % y activa «Gráficos de fondo» para que salgan los colores.</p>
+</div>
+<div class="hojas">
+<div class="page ficha">
+<div class="cab"><div class="u">4</div><div style="flex:1"><div class="k">Matemáticas · 4.º de Primaria · Sesión 3</div><h1>El perímetro</h1></div></div>
+<div class="nombre"><div style="flex:2">Nombre:<span></span></div><div style="flex:1">Fecha:<span></span></div><div class="esferas" title="Colorea una esfera por cada ejercicio bien hecho"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="recuerda"><div class="t"><span class="pill">Recuerda</span><span>El <b>perímetro (P)</b> de un polígono es la <b>suma de las longitudes de sus lados</b>.</span></div><div class="fila" style="gap:10px;align-items:center"><div class="blanco fig" style="display:flex;align-items:center;gap:10px;justify-content:center"><svg width="154.0" height="128.0" viewBox="0 0 154.0 128.0" aria-hidden="true"><polygon points="56.0,92.0 98.0,92.0 56.0,36.0" fill="#ffe28a" stroke="#1f2333" stroke-width="2.4" stroke-linejoin="round"/><text x="77.0" y="112.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">3 cm</text><text x="96.7" y="60.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">5 cm</text><text x="29.0" y="69.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">4 cm</text></svg><div>3 + 4 + 5 = 12<br><b>P = 12 cm</b></div></div><div class="blanco fig" style="display:flex;align-items:center;gap:10px;justify-content:center"><svg width="144.0" height="104.0" viewBox="0 0 144.0 104.0" aria-hidden="true"><polygon points="46.0,78.0 98.0,78.0 98.0,26.0 46.0,26.0" fill="#ffe28a" stroke="#1f2333" stroke-width="2.4" stroke-linejoin="round"/><text x="72.0" y="98.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">6 cm</text></svg><div style="white-space:nowrap">Lados iguales:<br>6 × 4 = 24 · <b>P = 24 cm</b></div></div></div></div>
+<div class="ej"><div class="ej-t"><div class="b">1</div><h2>Calcula el perímetro</h2></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch"><div class="caja fig" style="padding:6px;display:flex;flex-direction:column;justify-content:space-between"><svg width="248.0" height="124.0" viewBox="0 0 248.0 124.0" aria-hidden="true"><polygon points="54.0,90.0 194.0,90.0 194.0,34.0 54.0,34.0" fill="#ffe28a" stroke="#1f2333" stroke-width="2.4" stroke-linejoin="round"/><text x="124.0" y="110.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">5 cm</text><text x="221.0" y="67.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text><text x="124.0" y="24.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">5 cm</text><text x="27.0" y="67.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text></svg><div style="font-size:16px;margin-top:4px"><b>A</b> · P = <span class="hueco"></span> cm</div></div><div class="caja fig" style="padding:6px;display:flex;flex-direction:column;justify-content:space-between"><svg width="240.0" height="178.0" viewBox="0 0 240.0 178.0" aria-hidden="true"><polygon points="54.0,144.0 186.0,144.0 186.0,100.0 98.0,100.0 98.0,34.0 54.0,34.0" fill="#ffe28a" stroke="#1f2333" stroke-width="2.4" stroke-linejoin="round"/><text x="120.0" y="164.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">6 cm</text><text x="213.0" y="127.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text><text x="142.0" y="90.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">4 cm</text><text x="125.0" y="72.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">3 cm</text><text x="76.0" y="24.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text><text x="27.0" y="94.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">5 cm</text></svg><div style="font-size:16px;margin-top:4px"><b>B</b> · P = <span class="hueco"></span> cm</div></div><div class="caja fig" style="padding:6px;display:flex;flex-direction:column;justify-content:space-between"><svg width="191.1" height="164.0" viewBox="0 0 191.1 164.0" aria-hidden="true"><polygon points="95.6,34.0 54.0,58.0 54.0,106.0 95.6,130.0 137.1,106.0 137.1,58.0" fill="#ffe28a" stroke="#1f2333" stroke-width="2.4" stroke-linejoin="round"/><text x="64.3" y="38.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text><text x="27.0" y="87.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text><text x="64.3" y="136.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text><text x="126.9" y="136.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text><text x="164.1" y="87.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text><text x="126.9" y="38.0" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#2b7bb9">2 cm</text></svg><div style="font-size:16px;margin-top:4px"><b>C</b> · P = <span class="hueco"></span> cm</div></div></div></div><div class="ej"><div class="ej-t"><div class="b">2</div><h2>Piensa y resuelve</h2></div><div class="fila"><div class="caja" style="height:130px;font-size:15px">María quiere caminar <b>al menos 3.500 m</b>. El parque al que va es rectangular y mide <b>300 m de largo</b> y <b>100 m menos de ancho</b>. ¿Cuántas vueltas tiene que dar como mínimo?</div><div class="caja" style="height:130px;font-size:15px">El perímetro de un cuadrado es <b>28 cm</b>. ¿Cuánto mide cada uno de sus lados?</div></div></div><div class="ej"><div class="ej-t"><div class="b">3</div><h2>Dibuja dos figuras distintas con un perímetro de 12 cuadritos</h2></div><div class="fig"><svg width="662" height="68" viewBox="0 0 662 68" aria-hidden="true"><rect x="1" y="1" width="660" height="66" fill="#fff"/><line x1="1" y1="1" x2="1" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="23" y1="1" x2="23" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="45" y1="1" x2="45" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="67" y1="1" x2="67" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="89" y1="1" x2="89" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="111" y1="1" x2="111" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="133" y1="1" x2="133" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="155" y1="1" x2="155" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="177" y1="1" x2="177" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="199" y1="1" x2="199" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="221" y1="1" x2="221" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="243" y1="1" x2="243" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="265" y1="1" x2="265" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="287" y1="1" x2="287" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="309" y1="1" x2="309" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="331" y1="1" x2="331" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="353" y1="1" x2="353" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="375" y1="1" x2="375" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="397" y1="1" x2="397" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="419" y1="1" x2="419" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="441" y1="1" x2="441" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="463" y1="1" x2="463" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="485" y1="1" x2="485" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="507" y1="1" x2="507" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="529" y1="1" x2="529" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="551" y1="1" x2="551" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="573" y1="1" x2="573" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="595" y1="1" x2="595" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="617" y1="1" x2="617" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="639" y1="1" x2="639" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="661" y1="1" x2="661" y2="67" stroke="#9ccbe8" stroke-width="1"/><line x1="1" y1="1" x2="661" y2="1" stroke="#9ccbe8" stroke-width="1"/><line x1="1" y1="23" x2="661" y2="23" stroke="#9ccbe8" stroke-width="1"/><line x1="1" y1="45" x2="661" y2="45" stroke="#9ccbe8" stroke-width="1"/><line x1="1" y1="67" x2="661" y2="67" stroke="#9ccbe8" stroke-width="1"/></svg></div></div>
+<div class="estrellas"><div style="flex:1"><div class="tt">¿Cómo me ha salido?</div><div style="font-size:14px;margin-top:2px">Colorea las estrellas y explica a un adulto qué es el perímetro.</div></div><svg width="140" height="42" viewBox="0 0 190 56" aria-hidden="true" style="flex:none"><g fill="none" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round"><path d="M30 4 L37 20 L54 21 L41 32 L45 49 L30 40 L15 49 L19 32 L6 21 L23 20 Z"/><path d="M95 4 L102 20 L119 21 L106 32 L110 49 L95 40 L80 49 L84 32 L71 21 L88 20 Z"/><path d="M160 4 L167 20 L184 21 L171 32 L175 49 L160 40 L145 49 L149 32 L136 21 L153 20 Z"/></g></svg></div>
+<div class="pie"><div>Perímetro = suma de todos los lados</div><b>Sesión 3</b></div>
+</div>
+<div class="page sol">
+<div style="margin-top:6px"><div class="k" style="font-size:13px;font-weight:800">Para el adulto · imprimir aparte</div><h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px">Soluciones · Ficha 3</h1></div>
+<div style="display:flex;flex-direction:column;gap:9px"><div class="s"><b>1.</b> A: 5 + 2 + 5 + 2 = <b>14 cm</b> · B: 6 + 2 + 4 + 3 + 2 + 5 = <b>22 cm</b> · C: 2 × 6 = <b>12 cm</b></div><div class="s"><b>2.</b> Ancho: 300 − 100 = 200 m. Una vuelta: 300 + 200 + 300 + 200 = 1.000 m. 3 vueltas = 3.000 m (no llega); 4 vueltas = 4.000 m. <b>Como mínimo, 4 vueltas.</b><br>Cuadrado: 28 : 4 = <b>7 cm</b> cada lado (7 + 7 + 7 + 7 = 28).</div><div class="s"><b>3.</b> Respuesta libre. Por ejemplo: un rectángulo de 4 × 2 cuadritos, un cuadrado de 3 × 3, un rectángulo de 5 × 1 o una figura en forma de L. Comprobar contando los bordes de uno en uno.</div></div>
+<div class="nota"><b style="font-family:'Baloo 2',sans-serif;font-size:19px">Qué vigilar</b><br>Que no se deje ningún lado (en la figura B hay 6). En el problema de María, que entienda que «100 m menos de ancho» significa 300 − 100, y que «como mínimo» obliga a pasar de 3.500 m aunque sobre. En el ejercicio 3, que cuente bordes y no cuadritos de dentro.</div>
+<div class="nota" style="background:#e8f6f4"><b style="font-family:'Baloo 2',sans-serif;font-size:19px">Las esferas del dragón en papel</b><br>Arriba a la derecha hay 7 esferas: que coloree una por cada ejercicio bien hecho (y las que falten, al repasar los errores). Después, puede seguir con la ficha interactiva de la sesión 3 en el ordenador.</div>
+</div>
+</div>
+<script>
+(function () {
+  function imprimir(modo) { document.body.className = modo; window.print(); }
+  document.getElementById("imp-ficha").addEventListener("click", function () { imprimir("solo-ficha"); });
+  document.getElementById("imp-sol").addEventListener("click", function () { imprimir("solo-sol"); });
+  window.addEventListener("afterprint", function () { document.body.className = ""; });
+  /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+  function avisar() {
+    if (window.parent === window) return;
+    window.parent.postMessage({ scbHeight: document.body.offsetHeight }, "*");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener("load", avisar);
+  avisar();
+})();
+</script>
+</body>
+</html>
