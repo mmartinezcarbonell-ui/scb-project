@@ -134,7 +134,7 @@ footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
   <div class="spheres" id="spheres"></div>
   <div class="kibar"><div id="kibarIn"></div></div>
   <div class="kitxt" id="kitxt"></div>
-  <div class="dhelp">Respuestas correctas = Ki ⚡ · 60 Ki = 1 esfera · 7 esferas = ¡aparece el dragón! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+  <div class="dhelp">Respuestas correctas = Ki ⚡ · <span id="kiPor">60</span> Ki = 1 esfera · ¡Todo bien a la primera = 7 esferas y aparece el dragón! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
 </div>
 <div class="barra">
   <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
@@ -211,7 +211,9 @@ const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Perfecto!', '¡Bravo!', '¡Así s
 /* ---------- Esferas del dragón ----------
    Cada acierto da Ki. 60 Ki = 1 esfera. 7 esferas = aparece el dragón y pides un deseo.
    El progreso se guarda en este navegador. */
-const KI_PER_SPHERE = 60;
+/* El Ki de cada esfera se calcula para que una ronda perfecta (todo bien a la primera) dé las 7 esferas.
+   Cada pregunta suma a KI_MAX los puntos que puede dar. */
+let KI_PER_SPHERE = 60, KI_MAX = 0;
 let DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 };
 const EMB = window.parent !== window;
 function zonaVisible(){
@@ -241,7 +243,8 @@ function dsRender(nueva){
     e.textContent = '★'.repeat(i); e.title = i + (i === 1 ? ' estrella' : ' estrellas');
     box.appendChild(e);
   }
-  $('kibarIn').style.width = (DS.ki / KI_PER_SPHERE * 100) + '%';
+  $('kibarIn').style.width = Math.min(100, DS.ki / KI_PER_SPHERE * 100) + '%';
+  if ($('kiPor')) $('kiPor').textContent = KI_PER_SPHERE;
   $('kitxt').textContent = `⚡ Ki: ${DS.ki} / ${KI_PER_SPHERE} para la siguiente esfera` + (DS.boost > 0 ? ' · 🔥 ¡KI DOBLE!' : '');
   $('dstats').textContent = `🐉 Dragones invocados: ${DS.dragons}`;
 }
@@ -333,6 +336,7 @@ function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.c
 /* Pregunta con uno o varios huecos numéricos.
    it = { q, svg?, campos: [{ r, pre?, suf?, w?, cero?, fila? }], expl, pista?(vals), sol? } */
 function numCard(cont, it, i){
+  if (i >= 0) KI_MAX += 10;
   const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
   if (it.svg) card.appendChild(el('div', 'figura', it.svg));
   let row = el('div', 'paso'); card.appendChild(row);
@@ -370,6 +374,7 @@ function numCard(cont, it, i){
 }
 /* Pregunta de elegir. it = { q, svg?, opts: [html], ok: índice, expl } */
 function mcCard(cont, it, i){
+  if (i >= 0) KI_MAX += 10;
   const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
   if (it.svg) card.appendChild(el('div', 'figura', it.svg));
   const orden = it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k));
@@ -395,6 +400,7 @@ function mcCard(cont, it, i){
 function pinta(id, items, fn){ const c = $(id); c.innerHTML = ''; items.forEach((it, i) => (fn || (it.opts ? mcCard : numCard))(c, it, i)); }
 /* Reto de 10 con una sola corrección. items = [{ q, campos, expl, nivel }] */
 function reto(id, items){
+  KI_MAX += items.length * 5 + 20;
   const c = $(id); c.innerHTML = '';
   const filas = items.map((it, i) => {
     const row = el('div', 'reto-item', `<span class="nivel n${it.nivel}">${['', 'fácil', 'medio', 'difícil'][it.nivel]}</span><span><b>${i + 1}.</b> ${it.q}</span>`);
@@ -467,7 +473,11 @@ document.querySelectorAll('.tab').forEach(b => {
   };
 });
 let ronda = 0;
-function nuevaRonda(){ ronda++; $('ronda').textContent = `Ronda ${ronda}`; renderAll(); }
+function nuevaRonda(){
+  ronda++; $('ronda').textContent = `Ronda ${ronda}`;
+  KI_MAX = 0; renderAll();
+  KI_PER_SPHERE = Math.max(10, Math.floor(KI_MAX / 7)); dsRender();
+}
 function arrancar(){
   $('btn-nuevas').onclick = () => { nuevaRonda(); toast('🎲 ¡Preguntas nuevas!'); };
   $('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados(); nuevaRonda(); window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} toast('🎲 ¡A por otra ronda!'); };

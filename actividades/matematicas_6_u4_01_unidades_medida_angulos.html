@@ -137,7 +137,7 @@ footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
   <div class="spheres" id="spheres"></div>
   <div class="kibar"><div id="kibarIn"></div></div>
   <div class="kitxt" id="kitxt"></div>
-  <div class="dhelp">Respuestas correctas = Ki ⚡ · 60 Ki = 1 esfera · 7 esferas = ¡aparece el dragón! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+  <div class="dhelp">Respuestas correctas = Ki ⚡ · <span id="kiPor">22</span> Ki = 1 esfera · ¡Todo bien a la primera = 7 esferas y aparece el dragón! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
 </div>
 <div class="barra">
   <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
@@ -270,7 +270,9 @@ function pista(tipo, val, correcto, piezas){
    Cada acierto da Ki. 60 Ki = 1 esfera. 7 esferas = aparece el dragón y pides un deseo.
    El progreso se guarda en este navegador. */
 const DS_KEY = 'dragonSpheres_angulos1_6p';
-const KI_PER_SPHERE = 60;
+/* Una ronda perfecta da 155 Ki: máquinas 3 × 10, reto 10 × 5 + 20, parejas 6 × 5 + 15 y pizza 10.
+   155 : 7 = 22 Ki por esfera, así que todo bien a la primera = 7 esferas. */
+const KI_PER_SPHERE = 22;
 let DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 };
 let tt;
 /* Dentro de SCB Project la actividad va en un marco tan alto como su contenido:
@@ -300,7 +302,7 @@ function dsRender(nueva){
     e.textContent = '★'.repeat(i); e.title = i + (i === 1 ? ' estrella' : ' estrellas');
     box.appendChild(e);
   }
-  $('kibarIn').style.width = (DS.ki / KI_PER_SPHERE * 100) + '%';
+  $('kibarIn').style.width = Math.min(100, DS.ki / KI_PER_SPHERE * 100) + '%';
   $('kitxt').textContent = `⚡ Ki: ${DS.ki} / ${KI_PER_SPHERE} para la siguiente esfera` + (DS.boost > 0 ? ' · 🔥 ¡KI DOBLE!' : '');
   $('dstats').textContent = `🐉 Dragones invocados: ${DS.dragons}`;
 }
