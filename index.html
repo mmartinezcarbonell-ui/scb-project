@@ -274,7 +274,7 @@
       border-radius: 26px;
       text-align: center;
       color: #23392D;
-      background: rgba(246, 249, 241, 0.9);
+      background: rgba(246, 249, 241, var(--glass-soft, 0.8));
       border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 14px 40px rgba(15, 40, 25, 0.22);
       backdrop-filter: blur(10px);
@@ -354,19 +354,52 @@
 
     /* Menús: pradera en calma, contenido sobre cristal esmerilado */
     body.mode-calma #meadow-veil { opacity: 1; }
+    /* Opacidad del cristal: algo más alta de noche para que no se vea gris */
+    body { --glass-a: 0.86; --glass-soft: 0.80; }
+    body.is-night { --glass-a: 0.95; --glass-soft: 0.92; }
+
+    /* El panel grande es casi invisible: la pradera se ve como a través de una ventana */
     body.mode-calma #app-shell main {
       flex: 0 0 auto;
       width: calc(100% - 1.5rem);
       margin: 1rem auto;
       padding: 1.25rem;
       border-radius: 28px;
-      background: rgba(246, 249, 241, 0.9);
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 16px 44px rgba(10, 30, 20, 0.25);
+      background: rgba(246, 249, 241, 0.16);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 16px 44px rgba(10, 30, 20, 0.12);
+    }
+    /* Un solo nivel de cristal esmerilado: títulos y tarjetas */
+    body.mode-calma #view > .title,
+    body.mode-calma #view > .lead,
+    body.mode-calma .v-head > div:first-child,
+    body.mode-calma .card,
+    body.mode-calma .unit-card,
+    body.mode-calma .continue {
+      background: rgba(255, 255, 255, var(--glass-a));
+      backdrop-filter: blur(12px) saturate(1.15);
+      -webkit-backdrop-filter: blur(12px) saturate(1.15);
+      transition: background-color 0.6s ease;
+    }
+    body.mode-calma #view > .title,
+    body.mode-calma #view > .lead {
+      width: fit-content;
+      max-width: 100%;
+      padding: 0.35rem 1rem;
+      border-radius: 16px;
+    }
+    body.mode-calma .v-head > div:first-child {
+      flex: 0 1 auto;
+      padding: 0.8rem 1.2rem;
+      border-radius: 20px;
+    }
+    body.mode-calma .footer {
+      margin-top: auto;
+      border-top: 0;
+      background: rgba(246, 249, 241, var(--glass-soft));
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
-    body.mode-calma .footer { margin-top: auto; background: rgba(246, 249, 241, 0.88); border-top: 0; }
 
     /* Dentro de una unidad: la pradera se desvanece y queda el fondo de trabajo */
     body.mode-trabajo #meadow-canvas { opacity: 0; pointer-events: none; }
@@ -1467,6 +1500,7 @@
 
         const phase = phaseDisplayName(state.sky, solar.azimuth);
         hud.phase.textContent = `${phase} · ${state.timeMode === 'realtime' ? 'Hora real España' : 'Simulación 24 h'}`;
+        document.body.classList.toggle('is-night', state.sky.nightFactor > 0.5);
       }
 
       function pickFollower(px, py) {
