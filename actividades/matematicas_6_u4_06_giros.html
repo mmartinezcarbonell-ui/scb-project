@@ -505,7 +505,7 @@ function arrancar(){
   $('r-menu').onclick = e => {
     e.preventDefault();
     try { if (EMB){ window.parent.location.hash = MENU_HASH; return; } } catch (x) {}
-    location.href = '../index.html' + MENU_HASH;
+    location.href = '../cursos.html' + MENU_HASH;
   };
   dsLoad(); dsRender(); pintaReset(); pintaResultados(); nuevaRonda(); barraFlotante();
   /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */

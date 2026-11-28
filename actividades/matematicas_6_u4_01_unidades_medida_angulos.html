@@ -707,7 +707,7 @@ $('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados()
 $('r-menu').onclick = e => {
   e.preventDefault();
   try { if (EMB){ window.parent.location.hash = MENU_HASH; return; } } catch (x) {}
-  location.href = '../index.html' + MENU_HASH;
+  location.href = '../cursos.html' + MENU_HASH;
 };
 dsLoad(); dsRender(); pintaReset(); pintaResultados();
 renderAll(); barraFlotante();
