@@ -1,12 +1,20 @@
 "use strict";
 
 /* ==========================================================
-   SCB Project · Prototipo
-   Navegación: #/ → #/curso → #/curso/asignatura → #/curso/asignatura/unidad
+   SCB Project
+   Navegación: Inicio → Curso → Asignatura (unidades) → Unidad (actividades)
+     #/                         cursos
+     #/4                        asignaturas del curso
+     #/4/matematicas            unidades de la asignatura
+     #/4/matematicas/4          unidad: actividades para el alumno
+     #/4/matematicas/4/adultos  unidad: zona de adultos (fichas y soluciones)
+     #/4/matematicas/4/s3       una actividad
+     #/4/matematicas/4/s3/ficha la ficha para imprimir de esa actividad
+   Solo se muestran los cursos, asignaturas y unidades que tienen actividades.
    ========================================================== */
 
 const COURSES = ["4", "5", "6"];
-const COURSE_ICONS = ["🌱", "🌿", "🌳"];
+const COURSE_ICONS = { 4: "🌱", 5: "🌿", 6: "🌳" };
 
 const SUBJECTS = {
   science: { name: "Science", icon: "🔬" },
@@ -15,281 +23,162 @@ const SUBJECTS = {
   ingles: { name: "Inglés", icon: "🌍" },
 };
 
-/* Unidades de 5º Science (títulos corregidos de erratas) */
-const UNITS = {
-  "5/science": [
-    { id: 0, title: "What is STEAM?" },
-    { id: 1, title: "Human nutrition" },
-    { id: 2, title: "Human interaction and reproduction" },
-    { id: 3, title: "Energy" },
-    { id: 4, title: "Spain in the Middle Ages" },
-    { id: 5, title: "Early Modern Spain" },
-    { id: 6, title: "Design and technology" },
-    { id: 7, title: "Population" },
-    { id: 8, title: "Spain and Europe" },
-    { id: 9, title: "The economy" },
-  ],
+/* Niveles saiyan, en el mismo orden que en las fichas interactivas */
+const NIVELES = ["Humano normal", "Guerrero Z", "Super Saiyan", "Super Saiyan 2", "Super Saiyan 3",
+  "Super Saiyan Full Power", "Super Saiyan Dios", "Super Saiyan Blue"];
 
-  /* Lengua castellana 6º: cada unidad se divide en temas */
-  "6/lengua": [
-    {
-      id: 1,
-      topics: [
-        { type: "vocabulario", label: "Vocabulario", detail: "Derivación y composición", icon: "📚" },
-        { type: "ortografia", label: "Ortografía", detail: "Principios de acentuación", icon: "✏️" },
-        { type: "gramatica", label: "Gramática", detail: "El sintagma nominal", icon: "🔤" },
-      ],
-    },
-    {
-      id: 2,
-      topics: [
-        { type: "ortografia", label: "Ortografía", detail: "Acentuación de diptongos e hiatos", icon: "✏️" },
-        { type: "gramatica", label: "Gramática", detail: "Demostrativos y posesivos", icon: "🔤" },
-      ],
-    },
-    {
-      id: 3,
-      topics: [
-        { type: "vocabulario", label: "Vocabulario", detail: "Formación de palabras con sufijos", icon: "📚" },
-        { type: "ortografia", label: "Ortografía", detail: "Acentuación de monosílabos", icon: "✏️" },
-        { type: "gramatica", label: "Gramática", detail: "Numerales e indefinidos", icon: "🔤" },
-      ],
-    },
-    {
-      id: 4,
-      topics: [
-        { type: "ortografia", label: "Ortografía", detail: "Acentuación de interrogativos y exclamativos", icon: "✏️" },
-        { type: "gramatica", label: "Gramática", detail: "Los pronombres personales", icon: "🔤" },
-      ],
-    },
-  ],
+/* Sesión con ficha interactiva (web), ficha para imprimir (print) y esferas del dragón (ds) */
+const ses = (n, title, temas, web, print, ds) => ({ id: `s${n}`, n, title, temas, web, print, ds });
 
-  /* Matemáticas 4º: cada unidad se divide en fichas por sesión (papel e interactiva) */
+/* ---------- Catálogo: curso/asignatura → unidades → actividades ---------- */
+const CATALOG = {
   "4/matematicas": [
     {
-      id: 4,
-      topics: [
-        { type: "s1-papel", label: "Ficha para imprimir", detail: "Sesión 1 · Los ángulos y sus tipos", icon: "🖨️" },
-        { type: "s1-web", label: "Ficha interactiva", detail: "Sesión 1 · Los ángulos y sus tipos", icon: "🐉" },
-        { type: "s2-papel", label: "Ficha para imprimir", detail: "Sesión 2 · Los polígonos", icon: "🖨️" },
-        { type: "s2-web", label: "Ficha interactiva", detail: "Sesión 2 · Los polígonos", icon: "🐉" },
-        { type: "s3-papel", label: "Ficha para imprimir", detail: "Sesión 3 · El perímetro", icon: "🖨️" },
-        { type: "s3-web", label: "Ficha interactiva", detail: "Sesión 3 · El perímetro", icon: "🐉" },
-        { type: "s4-papel", label: "Ficha para imprimir", detail: "Sesión 4 · Área con un cuadrado unidad", icon: "🖨️" },
-        { type: "s4-web", label: "Ficha interactiva", detail: "Sesión 4 · Área con un cuadrado unidad", icon: "🐉" },
-        { type: "s5-papel", label: "Ficha para imprimir", detail: "Sesión 5 · Clasificación de triángulos", icon: "🖨️" },
-        { type: "s5-web", label: "Ficha interactiva", detail: "Sesión 5 · Clasificación de triángulos", icon: "🐉" },
-        { type: "s6-papel", label: "Ficha para imprimir", detail: "Sesión 6 · Cuadriláteros y paralelogramos", icon: "🖨️" },
-        { type: "s6-web", label: "Ficha interactiva", detail: "Sesión 6 · Cuadriláteros y paralelogramos", icon: "🐉" },
+      id: "4",
+      title: "Geometría: ángulos, polígonos y cuadriláteros",
+      store: "scbUnidad_mates4_u4",
+      items: [
+        ses(1, "Los ángulos y sus tipos", "Vértice y lados · Transportador · Agudo, recto, obtuso y llano",
+          "matematicas_4_u4_01_angulos.html", "matematicas_4_u4_01_angulos_imprimible.html", "dragonSpheres_mates4_u4_s1"),
+        ses(2, "Los polígonos", "Elementos · Clasificación por lados · Polígonos regulares",
+          "matematicas_4_u4_02_poligonos.html", "matematicas_4_u4_02_poligonos_imprimible.html", "dragonSpheres_mates4_u4_s2"),
+        ses(3, "El perímetro", "Suma de los lados · Problemas",
+          "matematicas_4_u4_03_perimetro.html", "matematicas_4_u4_03_perimetro_imprimible.html", "dragonSpheres_mates4_u4_s3"),
+        ses(4, "Área con un cuadrado unidad", "Cuadritos y medios cuadritos",
+          "matematicas_4_u4_04_area_cuadrado_unidad.html", "matematicas_4_u4_04_area_cuadrado_unidad_imprimible.html", "dragonSpheres_mates4_u4_s4"),
+        ses(5, "Clasificación de triángulos", "Según sus lados · Según sus ángulos",
+          "matematicas_4_u4_05_triangulos.html", "matematicas_4_u4_05_triangulos_imprimible.html", "dragonSpheres_mates4_u4_s5"),
+        ses(6, "Cuadriláteros y paralelogramos", "Trapezoides y trapecios · Cuadrado, rectángulo, rombo y romboide",
+          "matematicas_4_u4_06_cuadrilateros_paralelogramos.html", "matematicas_4_u4_06_cuadrilateros_paralelogramos_imprimible.html", "dragonSpheres_mates4_u4_s6"),
       ],
     },
   ],
 
-  /* Matemáticas 6º: cada unidad se divide en fichas por sesión (papel e interactiva) */
+  "5/science": [
+    {
+      id: "1",
+      title: "Human nutrition",
+      items: [
+        {
+          id: "quiz",
+          title: "Quiz: human nutrition",
+          temas: "Nutrients · Food groups · Healthy snacks",
+          quiz: [
+            { q: "Which nutrient gives your body most of its energy?", options: ["Carbohydrates", "Vitamins", "Water", "Fibre"], answer: 0 },
+            { q: "Which food group is best for strong bones and teeth?", options: ["Dairy products", "Sweets", "Fizzy drinks", "Crisps"], answer: 0 },
+            { q: "Which of these is the healthiest snack?", options: ["Crisps", "Fruit", "Sweets", "Fizzy drink"], answer: 1 },
+          ],
+        },
+      ],
+    },
+    {
+      id: "2",
+      title: "Human interaction and reproduction",
+      items: [
+        { id: "1", title: "How do you interact with the world around you?", web: "sciences_5_u2_01_how_do_you_interact_with_the_world_around_you.html" },
+        { id: "2", title: "Which systems make up the locomotor system?", web: "sciences_5_u2_02_which_systems_make_up_the_locomotor_system.html" },
+        { id: "3", title: "What are the stages in human reproduction?", web: "sciences_5_u2_03_what_are_the_stages_in_human_reproduction.html" },
+        { id: "4", title: "What changes happen during puberty and adolescence?", web: "sciences_5_u2_04_what_changes_happen_during_puberty_and_adolescence.html" },
+        { id: "5", title: "What are healthy habits?", web: "sciences_5_u2_05_what_are_healthy_habits.html" },
+      ],
+    },
+  ],
+
+  "6/lengua": [
+    {
+      id: "2",
+      title: "Demostrativos y posesivos",
+      items: [
+        { id: "gramatica", title: "Gramática: demostrativos y posesivos", temas: "También repasa numerales e indefinidos", web: "demostrativos-posesivos-numerales-6p.html" },
+      ],
+    },
+    {
+      id: "3",
+      title: "Numerales e indefinidos",
+      items: [
+        { id: "gramatica", title: "Gramática: numerales e indefinidos", temas: "También repasa demostrativos y posesivos", web: "demostrativos-posesivos-numerales-6p.html" },
+      ],
+    },
+  ],
+
   "6/matematicas": [
     {
-      id: 4,
-      topics: [
-        { type: "s1-papel", label: "Ficha para imprimir", detail: "Sesión 1 · Unidades de medida de ángulos", icon: "🖨️" },
-        { type: "s1-web", label: "Ficha interactiva", detail: "Sesión 1 · Unidades de medida de ángulos", icon: "🐉" },
-        { type: "s2-papel", label: "Ficha para imprimir", detail: "Sesión 2 · Unidades de medida de ángulos (II)", icon: "🖨️" },
-        { type: "s2-web", label: "Ficha interactiva", detail: "Sesión 2 · Unidades de medida de ángulos (II)", icon: "🐉" },
-        { type: "s3-papel", label: "Ficha para imprimir", detail: "Sesión 3 · Tipos de ángulos", icon: "🖨️" },
-        { type: "s3-web", label: "Ficha interactiva", detail: "Sesión 3 · Tipos de ángulos", icon: "🐉" },
-        { type: "s4-papel", label: "Ficha para imprimir", detail: "Sesión 4 · Suma de ángulos", icon: "🖨️" },
-        { type: "s4-web", label: "Ficha interactiva", detail: "Sesión 4 · Suma de ángulos", icon: "🐉" },
-        { type: "s5-papel", label: "Ficha para imprimir", detail: "Sesión 5 · Resta de ángulos", icon: "🖨️" },
-        { type: "s5-web", label: "Ficha interactiva", detail: "Sesión 5 · Resta de ángulos", icon: "🐉" },
-        { type: "s6-papel", label: "Ficha para imprimir", detail: "Sesión 6 · Giros", icon: "🖨️" },
-        { type: "s6-web", label: "Ficha interactiva", detail: "Sesión 6 · Giros", icon: "🐉" },
-        { type: "s7-papel", label: "Ficha para imprimir", detail: "Sesión 7 · Simetrías y traslaciones", icon: "🖨️" },
-        { type: "s7-web", label: "Ficha interactiva", detail: "Sesión 7 · Simetrías y traslaciones", icon: "🐉" },
-        { type: "s8-papel", label: "Ficha para imprimir", detail: "Sesión 8 · Semejanzas y repaso final", icon: "🖨️" },
-        { type: "s8-web", label: "Ficha interactiva", detail: "Sesión 8 · Semejanzas y repaso final", icon: "🐉" },
+      id: "4",
+      title: "Ángulos, giros, simetrías y semejanzas",
+      store: "scbUnidad_mates6_u4",
+      items: [
+        ses(1, "Unidades de medida de ángulos", "De grados a minutos y de minutos a segundos (× 60)",
+          "matematicas_6_u4_01_unidades_medida_angulos.html", "matematicas_6_u4_01_ficha_imprimible.html", "dragonSpheres_angulos1_6p"),
+        ses(2, "Unidades de medida de ángulos (II)", "Forma compleja (÷ 60) y ángulos en el reloj",
+          "matematicas_6_u4_02_unidades_medida_angulos_2.html", "matematicas_6_u4_02_unidades_medida_angulos_2_imprimible.html", "dragonSpheres_angulos2_6p"),
+        ses(3, "Tipos de ángulos", "Complementarios, suplementarios, consecutivos y adyacentes",
+          "matematicas_6_u4_03_tipos_de_angulos.html", "matematicas_6_u4_03_tipos_de_angulos_imprimible.html", "dragonSpheres_angulos3_6p"),
+        ses(4, "Suma de ángulos", "Sumar grados, minutos y segundos",
+          "matematicas_6_u4_04_suma_de_angulos.html", "matematicas_6_u4_04_suma_de_angulos_imprimible.html", "dragonSpheres_angulos4_6p"),
+        ses(5, "Resta de ángulos", "Restar grados, minutos y segundos pidiendo prestado",
+          "matematicas_6_u4_05_resta_de_angulos.html", "matematicas_6_u4_05_resta_de_angulos_imprimible.html", "dragonSpheres_angulos5_6p"),
+        ses(6, "Giros", "Ángulo de giro, brújula, reloj y mandos",
+          "matematicas_6_u4_06_giros.html", "matematicas_6_u4_06_giros_imprimible.html", "dragonSpheres_angulos6_6p"),
+        ses(7, "Simetrías y traslaciones", "Figuras simétricas, ejes de simetría y traslaciones",
+          "matematicas_6_u4_07_simetrias_y_traslaciones.html", "matematicas_6_u4_07_simetrias_y_traslaciones_imprimible.html", "dragonSpheres_angulos7_6p"),
+        ses(8, "Semejanzas y repaso final", "Figuras semejantes, maquetas y repaso de toda la unidad",
+          "matematicas_6_u4_08_semejanzas_y_repaso.html", "matematicas_6_u4_08_semejanzas_y_repaso_imprimible.html", "dragonSpheres_angulos8_6p"),
       ],
     },
   ],
 };
 
-/* Actividades. Pueden ser un cuestionario (questions) o una página propia (page).
-   Las de Lengua 6º apuntan a la misma página: cubre demostrativos/posesivos (U2)
-   y numerales/indefinidos (U3). */
-const ACTIVITIES = {
-  "6/lengua/2-gramatica": {
-    title: "Unidad 2 · Demostrativos y posesivos",
-    page: "actividades/demostrativos-posesivos-numerales-6p.html",
-  },
-  "6/lengua/3-gramatica": {
-    title: "Unidad 3 · Numerales e indefinidos",
-    page: "actividades/demostrativos-posesivos-numerales-6p.html",
-  },
-
-  "4/matematicas/4-s1-papel": {
-    title: "Unidad 4 · Sesión 1 · Ficha para imprimir",
-    page: "actividades/matematicas_4_u4_01_angulos_imprimible.html",
-  },
-  "4/matematicas/4-s1-web": {
-    title: "Unidad 4 · Sesión 1 · Los ángulos y sus tipos",
-    page: "actividades/matematicas_4_u4_01_angulos.html",
-  },
-  "4/matematicas/4-s2-papel": {
-    title: "Unidad 4 · Sesión 2 · Ficha para imprimir",
-    page: "actividades/matematicas_4_u4_02_poligonos_imprimible.html",
-  },
-  "4/matematicas/4-s2-web": {
-    title: "Unidad 4 · Sesión 2 · Los polígonos",
-    page: "actividades/matematicas_4_u4_02_poligonos.html",
-  },
-  "4/matematicas/4-s3-papel": {
-    title: "Unidad 4 · Sesión 3 · Ficha para imprimir",
-    page: "actividades/matematicas_4_u4_03_perimetro_imprimible.html",
-  },
-  "4/matematicas/4-s3-web": {
-    title: "Unidad 4 · Sesión 3 · El perímetro",
-    page: "actividades/matematicas_4_u4_03_perimetro.html",
-  },
-  "4/matematicas/4-s4-papel": {
-    title: "Unidad 4 · Sesión 4 · Ficha para imprimir",
-    page: "actividades/matematicas_4_u4_04_area_cuadrado_unidad_imprimible.html",
-  },
-  "4/matematicas/4-s4-web": {
-    title: "Unidad 4 · Sesión 4 · Área con un cuadrado unidad",
-    page: "actividades/matematicas_4_u4_04_area_cuadrado_unidad.html",
-  },
-  "4/matematicas/4-s5-papel": {
-    title: "Unidad 4 · Sesión 5 · Ficha para imprimir",
-    page: "actividades/matematicas_4_u4_05_triangulos_imprimible.html",
-  },
-  "4/matematicas/4-s5-web": {
-    title: "Unidad 4 · Sesión 5 · Clasificación de triángulos",
-    page: "actividades/matematicas_4_u4_05_triangulos.html",
-  },
-  "4/matematicas/4-s6-papel": {
-    title: "Unidad 4 · Sesión 6 · Ficha para imprimir",
-    page: "actividades/matematicas_4_u4_06_cuadrilateros_paralelogramos_imprimible.html",
-  },
-  "4/matematicas/4-s6-web": {
-    title: "Unidad 4 · Sesión 6 · Cuadriláteros y paralelogramos",
-    page: "actividades/matematicas_4_u4_06_cuadrilateros_paralelogramos.html",
-  },
-
-  "6/matematicas/4-s1-papel": {
-    title: "Unidad 4 · Sesión 1 · Ficha para imprimir",
-    page: "actividades/matematicas_6_u4_01_ficha_imprimible.html",
-  },
-  "6/matematicas/4-s1-web": {
-    title: "Unidad 4 · Sesión 1 · Unidades de medida de ángulos",
-    page: "actividades/matematicas_6_u4_01_unidades_medida_angulos.html",
-  },
-  "6/matematicas/4-s2-papel": {
-    title: "Unidad 4 · Sesión 2 · Ficha para imprimir",
-    page: "actividades/matematicas_6_u4_02_unidades_medida_angulos_2_imprimible.html",
-  },
-  "6/matematicas/4-s2-web": {
-    title: "Unidad 4 · Sesión 2 · Unidades de medida de ángulos (II)",
-    page: "actividades/matematicas_6_u4_02_unidades_medida_angulos_2.html",
-  },
-  "6/matematicas/4-s3-papel": {
-    title: "Unidad 4 · Sesión 3 · Ficha para imprimir",
-    page: "actividades/matematicas_6_u4_03_tipos_de_angulos_imprimible.html",
-  },
-  "6/matematicas/4-s3-web": {
-    title: "Unidad 4 · Sesión 3 · Tipos de ángulos",
-    page: "actividades/matematicas_6_u4_03_tipos_de_angulos.html",
-  },
-  "6/matematicas/4-s4-papel": {
-    title: "Unidad 4 · Sesión 4 · Ficha para imprimir",
-    page: "actividades/matematicas_6_u4_04_suma_de_angulos_imprimible.html",
-  },
-  "6/matematicas/4-s4-web": {
-    title: "Unidad 4 · Sesión 4 · Suma de ángulos",
-    page: "actividades/matematicas_6_u4_04_suma_de_angulos.html",
-  },
-  "6/matematicas/4-s5-papel": {
-    title: "Unidad 4 · Sesión 5 · Ficha para imprimir",
-    page: "actividades/matematicas_6_u4_05_resta_de_angulos_imprimible.html",
-  },
-  "6/matematicas/4-s5-web": {
-    title: "Unidad 4 · Sesión 5 · Resta de ángulos",
-    page: "actividades/matematicas_6_u4_05_resta_de_angulos.html",
-  },
-  "6/matematicas/4-s6-papel": {
-    title: "Unidad 4 · Sesión 6 · Ficha para imprimir",
-    page: "actividades/matematicas_6_u4_06_giros_imprimible.html",
-  },
-  "6/matematicas/4-s6-web": {
-    title: "Unidad 4 · Sesión 6 · Giros",
-    page: "actividades/matematicas_6_u4_06_giros.html",
-  },
-  "6/matematicas/4-s7-papel": {
-    title: "Unidad 4 · Sesión 7 · Ficha para imprimir",
-    page: "actividades/matematicas_6_u4_07_simetrias_y_traslaciones_imprimible.html",
-  },
-  "6/matematicas/4-s7-web": {
-    title: "Unidad 4 · Sesión 7 · Simetrías y traslaciones",
-    page: "actividades/matematicas_6_u4_07_simetrias_y_traslaciones.html",
-  },
-  "6/matematicas/4-s8-papel": {
-    title: "Unidad 4 · Sesión 8 · Ficha para imprimir",
-    page: "actividades/matematicas_6_u4_08_semejanzas_y_repaso_imprimible.html",
-  },
-  "6/matematicas/4-s8-web": {
-    title: "Unidad 4 · Sesión 8 · Semejanzas y repaso final",
-    page: "actividades/matematicas_6_u4_08_semejanzas_y_repaso.html",
-  },
-
-  "5/science/1": {
-    title: "Unit 1 · Human nutrition",
-    questions: [
-      {
-        q: "Which nutrient gives your body most of its energy?",
-        options: ["Carbohydrates", "Vitamins", "Water", "Fibre"],
-        answer: 0,
-      },
-      {
-        q: "Which food group is best for strong bones and teeth?",
-        options: ["Dairy products", "Sweets", "Fizzy drinks", "Crisps"],
-        answer: 0,
-      },
-      {
-        q: "Which of these is the healthiest snack?",
-        options: ["Crisps", "Fruit", "Sweets", "Fizzy drink"],
-        answer: 1,
-      },
-    ],
-  },
-};
-
-/* Unidades con varias páginas de actividades (cada archivo está en actividades/).
-   Ruta de la unidad: #/5/science/2 · Ruta de cada página: #/5/science/2/01 */
-const UNIT_PAGES = {
-  "5/science/2": [
-    { file: "sciences_5_u2_01_how_do_you_interact_with_the_world_around_you.html", title: "How do you interact with the world around you?" },
-    { file: "sciences_5_u2_02_which_systems_make_up_the_locomotor_system.html", title: "Which systems make up the locomotor system?" },
-    { file: "sciences_5_u2_03_what_are_the_stages_in_human_reproduction.html", title: "What are the stages in human reproduction?" },
-    { file: "sciences_5_u2_04_what_changes_happen_during_puberty_and_adolescence.html", title: "What changes happen during puberty and adolescence?" },
-    { file: "sciences_5_u2_05_what_are_healthy_habits.html", title: "What are healthy habits?" },
-  ],
-};
+/* Rutas antiguas → rutas nuevas (para enlaces guardados) */
+function legacyRoute(p) {
+  if (p.length === 3 && /^(\d+)-s(\d+)-(web|papel)$/.test(p[2])) {
+    const [, u, n, t] = p[2].match(/^(\d+)-s(\d+)-(web|papel)$/);
+    return [p[0], p[1], u, `s${n}`].concat(t === "papel" ? ["ficha"] : []);
+  }
+  if (p.length === 3 && /^(\d+)-([a-z]+)$/.test(p[2])) {
+    const [, u, t] = p[2].match(/^(\d+)-([a-z]+)$/);
+    return [p[0], p[1], u, t];
+  }
+  if (p.length === 4 && p[0] === "5" && p[1] === "science" && p[2] === "2" && /^\d{2}$/.test(p[3])) {
+    return [p[0], p[1], p[2], String(Number(p[3]))];
+  }
+  if (p.length === 3 && p.join("/") === "5/science/1") return null;
+  return null;
+}
 
 /* ---------- Utilidades ---------- */
 
-const pad2 = (n) => String(n).padStart(2, "0");
-
 const view = document.getElementById("view");
 const crumbs = document.getElementById("crumbs");
-
 const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 
 function esc(text) {
-  return String(text).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  }[c]));
+  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+
+function readJSON(key, fallback) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key));
+    return v === null || v === undefined ? fallback : v;
+  } catch (e) {
+    return fallback;
+  }
+}
+function writeJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    /* almacenamiento no disponible: se ignora */
+  }
+}
+
+const subjectsOf = (course) => Object.keys(SUBJECTS).filter((s) => has(CATALOG, `${course}/${s}`));
+const visibleCourses = () => COURSES.filter((c) => subjectsOf(c).length);
+const unitsOf = (course, subject) => CATALOG[`${course}/${subject}`] || [];
+const findUnit = (course, subject, id) => unitsOf(course, subject).find((u) => u.id === id);
+const findItem = (unit, id) => unit && unit.items.find((it) => it.id === id);
+const hasPrint = (unit) => unit.items.some((it) => it.print);
+const isSession = (it) => typeof it.n === "number";
+const itemLabel = (unit, it, i) => (isSession(it) ? `Sesión ${it.n}` : `Actividad ${i + 1}`);
 
 function getParts() {
   const raw = location.hash.replace(/^#\/?/, "");
@@ -298,15 +187,17 @@ function getParts() {
 
 function isValid(p) {
   if (p.length === 0) return true;
-  if (!COURSES.includes(p[0])) return false;
+  if (!visibleCourses().includes(p[0])) return false;
   if (p.length === 1) return true;
-  if (!has(SUBJECTS, p[1])) return false;
+  if (!subjectsOf(p[0]).includes(p[1])) return false;
   if (p.length === 2) return true;
-  if (p.length === 3) return has(ACTIVITIES, p.join("/")) || has(UNIT_PAGES, p.join("/"));
-  if (p.length === 4) {
-    const key = p.slice(0, 3).join("/");
-    const n = Number(p[3]);
-    return has(UNIT_PAGES, key) && /^\d{2}$/.test(p[3]) && n >= 1 && n <= UNIT_PAGES[key].length;
+  const unit = findUnit(p[0], p[1], p[2]);
+  if (!unit) return false;
+  if (p.length === 3) return true;
+  if (p.length === 4) return p[3] === "adultos" ? hasPrint(unit) : !!findItem(unit, p[3]);
+  if (p.length === 5) {
+    const it = findItem(unit, p[3]);
+    return !!it && p[4] === "ficha" && !!it.print;
   }
   return false;
 }
@@ -314,63 +205,78 @@ function isValid(p) {
 /* Ruta válida más cercana, para redirigir sin bucles */
 function safeRoute(p) {
   const out = [];
-  if (COURSES.includes(p[0])) {
-    out.push(p[0]);
-    if (has(SUBJECTS, p[1])) out.push(p[1]);
+  for (let i = 1; i <= p.length; i++) {
+    if (isValid(p.slice(0, i))) out.splice(0, out.length, ...p.slice(0, i));
+    else break;
   }
   return out;
 }
 
-function speak(text) {
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-GB";
-  u.rate = 0.9;
-  speechSynthesis.speak(u);
+/* ---------- Progreso (guardado en este navegador) ---------- */
+
+const unitStore = (unit) => (unit.store ? Object.assign({ dragones: 0, mejor: {} }, readJSON(unit.store, {})) : null);
+const route = (course, subject, unitId, itemId) => `${course}/${subject}/${unitId}/${itemId}`;
+
+/* Estado de una actividad: hecha (con su nivel o su resultado), en curso o sin empezar */
+function itemState(course, subject, unit, it, store) {
+  const vistos = readJSON("scb:visto", {});
+  const key = route(course, subject, unit.id, it.id);
+  if (it.ds && store && store.mejor[it.ds] !== undefined) {
+    return { kind: "done", text: NIVELES[store.mejor[it.ds]] || "Superada", action: "Repetir" };
+  }
+  if (it.quiz) {
+    const best = readJSON(`scb:best:${key}`, null);
+    if (best) return { kind: "done", text: `Mejor: ${best.score} de ${best.total}`, action: "Repetir" };
+  }
+  if (vistos[key]) return { kind: "doing", text: it.ds ? "En curso" : "Vista", action: it.ds ? "Continuar" : "Repasar" };
+  return { kind: "new", text: "Sin empezar", action: "Empezar" };
 }
 
-/* ---------- Mejor resultado (guardado en el navegador) ---------- */
-
-function saveBest(key, score, total) {
-  const storageKey = `scb:best:${key}`;
-  let prev = null;
-  try {
-    prev = JSON.parse(localStorage.getItem(storageKey));
-  } catch (e) {
-    prev = null;
-  }
-  const better = !prev || score / total > prev.score / prev.total;
-  const best = better ? { score, total } : prev;
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(best));
-  } catch (e) {
-    /* almacenamiento no disponible: se ignora */
-  }
-  return best;
+function unitProgress(course, subject, unit) {
+  const store = unitStore(unit);
+  const states = unit.items.map((it) => itemState(course, subject, unit, it, store));
+  const done = states.filter((s) => s.kind === "done").length;
+  const seen = states.filter((s) => s.kind !== "new").length;
+  return { store, states, done, seen, total: unit.items.length };
 }
+
+function markVisited(course, subject, unit, it) {
+  const vistos = readJSON("scb:visto", {});
+  vistos[route(course, subject, unit.id, it.id)] = Date.now();
+  writeJSON("scb:visto", vistos);
+  writeJSON(`scb:ultima:${course}/${subject}`, { unit: unit.id, item: it.id });
+}
+
+/* ---------- Iconos (SVG en línea) ---------- */
+
+const ICON = {
+  play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  print: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
+};
 
 /* ---------- Migas de pan ---------- */
 
 function renderCrumbs(p) {
   const items = [{ label: "🏠 Inicio", href: "#/" }];
   if (p[0]) items.push({ label: `${p[0]}º`, href: `#/${p[0]}` });
-  if (p[1]) {
-    const s = SUBJECTS[p[1]];
-    items.push({ label: `${s.icon} ${s.name}`, href: `#/${p[0]}/${p[1]}` });
+  if (p[1]) items.push({ label: `${SUBJECTS[p[1]].icon} ${SUBJECTS[p[1]].name}`, href: `#/${p[0]}/${p[1]}` });
+  if (p[2]) items.push({ label: `${p[1] === "science" ? "Unit" : "Unidad"} ${p[2]}`, href: `#/${p.slice(0, 3).join("/")}` });
+  if (p[3]) {
+    const unit = findUnit(p[0], p[1], p[2]);
+    if (p[3] === "adultos") items.push({ label: "Zona de adultos", href: "" });
+    else {
+      const i = unit.items.findIndex((it) => it.id === p[3]);
+      items.push({ label: itemLabel(unit, unit.items[i], i), href: p[4] ? `#/${p.slice(0, 4).join("/")}` : "" });
+    }
   }
-  if (p[2]) {
-    const label = /^\d+-/.test(p[2]) ? `Unidad ${p[2].split("-")[0]}` : `Unit ${p[2]}`;
-    items.push({ label, href: "" });
-  }
-  if (p[3]) items.push({ label: `Actividad ${Number(p[3])}`, href: "" });
+  if (p[4]) items.push({ label: "Ficha para imprimir", href: "" });
 
   crumbs.innerHTML = items
-    .map((it, i) =>
-      i === items.length - 1
-        ? `<span aria-current="page">${esc(it.label)}</span>`
-        : `<a href="${it.href}">${esc(it.label)}</a>`
-    )
+    .map((it, i) => (i === items.length - 1 || !it.href
+      ? `<span aria-current="page">${esc(it.label)}</span>`
+      : `<a href="${it.href}">${esc(it.label)}</a>`))
     .join('<span class="sep" aria-hidden="true">›</span>');
 }
 
@@ -380,9 +286,9 @@ function viewHome() {
   return `
     <h1 class="title">¿En qué curso estás?</h1>
     <div class="grid courses">
-      ${COURSES.map((c, n) => `
+      ${visibleCourses().map((c) => `
         <a class="card course" href="#/${c}">
-          <span class="icon big" aria-hidden="true">${COURSE_ICONS[n]}</span>
+          <span class="icon big" aria-hidden="true">${COURSE_ICONS[c]}</span>
           <span class="label">${c}º</span>
           <span class="sub">de Primaria</span>
         </a>`).join("")}
@@ -394,113 +300,219 @@ function viewCourse(course) {
     <h1 class="title">${course}º de Primaria</h1>
     <p class="lead">Elige una asignatura</p>
     <div class="grid subjects">
-      ${Object.entries(SUBJECTS).map(([id, s]) => `
+      ${subjectsOf(course).map((id) => {
+        const s = SUBJECTS[id], n = unitsOf(course, id).length;
+        return `
         <a class="card subject s-${id}" href="#/${course}/${id}">
           <span class="icon" aria-hidden="true">${s.icon}</span>
           <span class="label">${s.name}</span>
-        </a>`).join("")}
+          <span class="sub">${n} ${n === 1 ? "unidad" : "unidades"}</span>
+        </a>`;
+      }).join("")}
     </div>`;
+}
+
+/* Botón «Continuar donde lo dejaste» de una asignatura */
+function continueCard(course, subject) {
+  const last = readJSON(`scb:ultima:${course}/${subject}`, null);
+  const unit = last && findUnit(course, subject, last.unit);
+  const it = unit && findItem(unit, last.item);
+  if (!it) return "";
+  const i = unit.items.indexOf(it);
+  const word = subject === "science" ? "Unit" : "Unidad";
+  return `
+    <a class="continue" href="#/${route(course, subject, unit.id, it.id)}">
+      <span class="continue-ico">${ICON.play}</span>
+      <span class="continue-txt">
+        <span class="continue-k">Continuar donde lo dejaste</span>
+        <span class="continue-t">${word} ${esc(unit.id)} · ${esc(itemLabel(unit, it, i))} · ${esc(it.title)}</span>
+      </span>
+    </a>`;
 }
 
 function viewSubject(course, subject) {
   const s = SUBJECTS[subject];
-  const key = `${course}/${subject}`;
-  const units = UNITS[key];
-
-  /* Unidades con temas (p. ej. Lengua 6º): un bloque por unidad */
-  if (units && units[0].topics) {
-    return `
-    <h1 class="title">${s.icon} ${s.name} · ${course}º</h1>
-    <p class="lead">Elige una unidad y después un tema</p>
-    ${units.map((u) => viewUnitBlock(key, subject, u)).join("")}`;
-  }
-
-  let body;
-  if (!units) {
-    body = `
-      <div class="empty">
-        <p>Todavía no hay actividades aquí. ¡Pronto!</p>
-        <a class="btn-link" href="#/${course}">Volver a las asignaturas</a>
-      </div>`;
-  } else {
-    body = `
-      <div class="grid units">
-        ${units.map((u) => {
-          const actKey = `${key}/${u.id}`;
-          const available = has(ACTIVITIES, actKey) || has(UNIT_PAGES, actKey);
-          return available
-            ? `<a class="card unit s-${subject}" href="#/${actKey}">
-                 <span class="unit-num">Unit ${u.id}</span>
-                 <span class="label">${esc(u.title)}</span>
-                 <span class="badge">Jugar ▶</span>
-               </a>`
-            : `<div class="card unit s-${subject} disabled" aria-disabled="true">
-                 <span class="unit-num">Unit ${u.id}</span>
-                 <span class="label">${esc(u.title)}</span>
-                 <span class="badge">Próximamente</span>
-               </div>`;
-        }).join("")}
-      </div>`;
-  }
-
+  const word = subject === "science" ? "Unit" : "Unidad";
   return `
-    <h1 class="title">${s.icon} ${s.name} · ${course}º</h1>
-    <p class="lead">Elige una unidad</p>
-    ${body}`;
-}
-
-function viewUnitBlock(key, subject, u) {
-  return `
-    <section class="unit-block" aria-labelledby="unit-${u.id}">
-      <h2 class="unit-title" id="unit-${u.id}">Unidad ${u.id}</h2>
-      <div class="grid topics">
-        ${u.topics.map((t) => {
-          const actKey = `${key}/${u.id}-${t.type}`;
-          const available = has(ACTIVITIES, actKey);
-          const cls = `card unit topic s-${subject}${available ? "" : " disabled"}`;
-          const inner = `
-            <span class="icon" aria-hidden="true">${t.icon}</span>
-            <span class="label">${esc(t.label)}</span>
-            <span class="sub">${esc(t.detail)}</span>
-            <span class="badge">${available ? "Jugar ▶" : "Próximamente"}</span>`;
-          return available
-            ? `<a class="${cls}" href="#/${actKey}">${inner}</a>`
-            : `<div class="${cls}" aria-disabled="true">${inner}</div>`;
-        }).join("")}
+    <div class="v-head">
+      <div>
+        <div class="eyebrow s-${subject}">${course}.º de Primaria</div>
+        <h1 class="title">${s.icon} ${s.name}</h1>
+        <p class="lead">Elige una unidad para estudiar y practicar.</p>
       </div>
-    </section>`;
+      ${continueCard(course, subject)}
+    </div>
+    <div class="unit-grid">
+      ${unitsOf(course, subject).map((u) => {
+        const pr = unitProgress(course, subject, u);
+        const temas = u.items.length > 1 ? u.items.map((it) => it.title).join(" · ") : (u.items[0].temas || u.items[0].title);
+        const tracked = u.store || u.items.some((it) => it.quiz);
+        const progressTxt = tracked
+          ? `${pr.done} de ${pr.total} ${u.items.every(isSession) ? "sesiones superadas" : "superadas"}`
+          : `${pr.seen} de ${pr.total} ${pr.total === 1 ? "actividad vista" : "actividades vistas"}`;
+        const value = tracked ? pr.done : pr.seen;
+        const status = value === pr.total ? "Completada" : pr.seen ? "En curso" : "Sin empezar";
+        return `
+        <a class="unit-card s-${subject}" href="#/${course}/${subject}/${u.id}">
+          <span class="uc-top"><span class="uc-num">${word.toUpperCase()} ${esc(u.id)}</span><span class="chip chip-${status === "Sin empezar" ? "new" : status === "Completada" ? "done" : "doing"}">${status}</span></span>
+          <span class="uc-title">${esc(u.title)}</span>
+          <span class="uc-temas">${esc(temas)}</span>
+          <span class="uc-prog">
+            <span class="uc-prog-row"><span>${progressTxt}</span>${pr.store ? `<span class="uc-drag">${pr.store.dragones} ${pr.store.dragones === 1 ? "dragón" : "dragones"}</span>` : ""}</span>
+            <span class="bar"><span style="width:${Math.round((value / pr.total) * 100)}%"></span></span>
+          </span>
+          <span class="uc-btn">Entrar en la unidad</span>
+        </a>`;
+      }).join("")}
+    </div>`;
 }
 
-function viewActivity(course, subject, unit) {
-  const act = ACTIVITIES[`${course}/${subject}/${unit}`];
-  if (act.page) {
-    return `
-    <div class="activity s-${subject}">
-      <h1 class="title">${esc(act.title)}</h1>
-      <iframe class="activity-frame" src="${esc(act.page)}" title="${esc(act.title)}" scrolling="no"></iframe>
+/* Cabecera común de una unidad (alumno y adultos) */
+function unitHeader(course, subject, unit, pr, tab) {
+  const word = subject === "science" ? "UNIT" : "UNIDAD";
+  const stats = unit.store
+    ? `<div class="stats">
+         <div class="stat"><b>${pr.done}/${pr.total}</b><span>sesiones superadas</span></div>
+         <div class="stat stat-drag"><b>${pr.store.dragones}</b><span>dragones invocados</span></div>
+       </div>`
+    : "";
+  const base = `#/${course}/${subject}/${unit.id}`;
+  const tabs = hasPrint(unit)
+    ? `<nav class="tabs-seg" aria-label="Vista de la unidad">
+         <a href="${base}"${tab === "alumno" ? ' aria-current="page"' : ""}>Para el alumno</a>
+         <a href="${base}/adultos"${tab === "adultos" ? ' aria-current="page"' : ""}>Zona de adultos</a>
+       </nav>`
+    : "";
+  return `
+    <div class="v-head">
+      <div>
+        <div class="eyebrow s-${subject}">${SUBJECTS[subject].name.toUpperCase()} · ${word} ${esc(unit.id)}</div>
+        <h1 class="title">${esc(unit.title)}</h1>
+      </div>
+      ${stats}
+    </div>
+    ${tabs}`;
+}
+
+function viewUnit(course, subject, unitId) {
+  const unit = findUnit(course, subject, unitId);
+  const pr = unitProgress(course, subject, unit);
+  return `
+    ${unitHeader(course, subject, unit, pr, "alumno")}
+    <ol class="item-list">
+      ${unit.items.map((it, i) => {
+        const st = pr.states[i];
+        return `
+        <li class="item-row${st.kind === "doing" ? " is-doing" : ""}">
+          <span class="item-num num-${st.kind} s-${subject}">${isSession(it) ? it.n : i + 1}</span>
+          <span class="item-main">
+            <span class="item-title">${esc(it.title)}</span>
+            ${it.temas ? `<span class="item-temas">${esc(it.temas)}</span>` : ""}
+          </span>
+          <span class="chip chip-${st.kind}">${esc(st.text)}</span>
+          <a class="btn-go s-${subject}" href="#/${route(course, subject, unit.id, it.id)}">${ICON.play}<span>${st.action}</span><span class="sr-only">: ${esc(it.title)}</span></a>
+        </li>`;
+      }).join("")}
+    </ol>
+    ${hasPrint(unit) ? '<p class="muted">Las fichas para imprimir y sus soluciones están en la pestaña «Zona de adultos».</p>' : ""}`;
+}
+
+/* Enlace a la página que imprime varias fichas juntas */
+const printAll = (files, modo) => `imprimir.html?modo=${modo}&f=${files.map(encodeURIComponent).join(",")}`;
+
+function viewAdults(course, subject, unitId) {
+  const unit = findUnit(course, subject, unitId);
+  const pr = unitProgress(course, subject, unit);
+  const items = unit.items.filter((it) => it.print);
+  const files = items.map((it) => it.print);
+  return `
+    ${unitHeader(course, subject, unit, pr, "adultos")}
+    <div class="adult-actions">
+      <a class="btn-dark" href="${printAll(files, "ficha")}" target="_blank" rel="noopener">${ICON.print}Imprimir todas las fichas</a>
+      <a class="btn-outline" href="${printAll(files, "sol")}" target="_blank" rel="noopener">${ICON.print}Imprimir todas las soluciones</a>
+    </div>
+    <div class="adult-table" role="table" aria-label="Fichas para imprimir de la unidad">
+      <div class="at-row at-head" role="row">
+        <span role="columnheader">Sesión</span><span role="columnheader">Tema</span><span role="columnheader">Ficha (A4)</span><span role="columnheader">Soluciones</span><span role="columnheader">Mejor nivel del alumno</span>
+      </div>
+      ${items.map((it) => {
+        const i = unit.items.indexOf(it), st = pr.states[i];
+        return `
+        <div class="at-row" role="row">
+          <span class="at-n" role="cell">${it.n || i + 1}</span>
+          <span class="at-t" role="cell">${esc(it.title)}</span>
+          <span role="cell"><a class="at-link" href="#/${route(course, subject, unit.id, it.id)}/ficha">${ICON.print}Abrir ficha</a></span>
+          <span role="cell"><a class="at-link" href="${printAll([it.print], "sol")}" target="_blank" rel="noopener">${ICON.print}Soluciones</a></span>
+          <span role="cell" class="at-lvl lvl-${st.kind}">${esc(st.text)}</span>
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="tips">
+      <div class="tip tip-blue"><b>Cómo usarlo:</b> primero la ficha en papel; después, la ficha interactiva de la misma sesión en la pestaña «Para el alumno».</div>
+      <div class="tip tip-orange"><b>Al imprimir:</b> cada ficha ocupa una hoja A4 y las soluciones van aparte, con «Qué vigilar». Elige escala 100 % y activa «Gráficos de fondo».</div>
     </div>`;
-  }
+}
+
+function viewItem(course, subject, unitId, itemId, ficha) {
+  const unit = findUnit(course, subject, unitId);
+  const i = unit.items.findIndex((it) => it.id === itemId);
+  const it = unit.items[i];
+  const base = `#/${course}/${subject}/${unit.id}`;
+  const label = itemLabel(unit, it, i);
+  const backHref = ficha ? `${base}/adultos` : base;
+  const backTxt = ficha ? "Zona de adultos" : `${subject === "science" ? "Unit" : "Unidad"} ${unit.id}`;
+  const prev = unit.items[i - 1], next = unit.items[i + 1];
+  const nav = ficha ? "" : `
+    <nav class="item-nav" aria-label="Otras actividades de la unidad">
+      ${prev ? `<a class="btn-outline" href="#/${route(course, subject, unit.id, prev.id)}">${ICON.back}${esc(itemLabel(unit, prev, i - 1))}</a>` : "<span></span>"}
+      ${next ? `<a class="btn-go s-${subject}" href="#/${route(course, subject, unit.id, next.id)}"><span>${esc(itemLabel(unit, next, i + 1))}</span>${ICON.next}</a>` : `<a class="btn-outline" href="${base}">Volver a la unidad</a>`}
+    </nav>`;
+  const body = it.quiz
+    ? '<div id="quiz" class="quiz"></div>'
+    : `<iframe class="activity-frame" src="${encodeURI("actividades/" + (ficha ? it.print : it.web))}" title="${esc(it.title)}" scrolling="no"></iframe>`;
   return `
     <div class="activity s-${subject}">
-      <h1 class="title">${esc(act.title)}</h1>
-      <div id="quiz" class="quiz"></div>
+      <div class="item-head">
+        <a class="back-link" href="${backHref}">${ICON.back}${esc(backTxt)}</a>
+        <div class="eyebrow s-${subject}">${esc(label)}${ficha ? " · Ficha para imprimir" : ""}</div>
+        <h1 class="title">${esc(it.title)}</h1>
+      </div>
+      ${body}
+      ${nav}
     </div>`;
 }
 
-/* ---------- Actividad: preguntas de una en una ---------- */
+/* ---------- Cuestionario: preguntas de una en una ---------- */
 
 let quiz = null;
 
-function startQuiz(key) {
-  quiz = { key, act: ACTIVITIES[key], i: 0, score: 0, answered: false };
+function saveBest(key, score, total) {
+  const storageKey = `scb:best:${key}`;
+  const prev = readJSON(storageKey, null);
+  const better = !prev || score / total > prev.score / prev.total;
+  const best = better ? { score, total } : prev;
+  writeJSON(storageKey, best);
+  return best;
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+
+function startQuiz(key, questions, backHref) {
+  quiz = { key, questions, backHref, i: 0, score: 0, answered: false };
   drawQuiz();
 }
 
 function drawQuiz() {
   const box = document.getElementById("quiz");
   if (!box || !quiz) return;
-
-  const total = quiz.act.questions.length;
+  const total = quiz.questions.length;
 
   if (quiz.i >= total) {
     const { score, key } = quiz;
@@ -514,15 +526,15 @@ function drawQuiz() {
         <p class="muted">Mejor resultado: ${best.score} de ${best.total}</p>
         <div class="actions">
           <button type="button" class="btn-primary" id="btn-retry">Repetir 🔁</button>
-          <a class="btn-link" href="#/${key.split("/").slice(0, 2).join("/")}">Volver a las unidades</a>
+          <a class="btn-link" href="${quiz.backHref}">Volver a la unidad</a>
         </div>
       </div>`;
-    document.getElementById("btn-retry").addEventListener("click", () => startQuiz(key));
+    document.getElementById("btn-retry").addEventListener("click", () => startQuiz(key, quiz.questions, quiz.backHref));
     document.getElementById("q-text").focus();
     return;
   }
 
-  const q = quiz.act.questions[quiz.i];
+  const q = quiz.questions[quiz.i];
   box.innerHTML = `
     <p class="progress">Pregunta ${quiz.i + 1} de ${total}</p>
     <div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${quiz.i}">
@@ -531,32 +543,25 @@ function drawQuiz() {
     <h2 class="question" id="q-text" tabindex="-1">${esc(q.q)}</h2>
     <button type="button" class="btn-audio" id="btn-audio">🔊 Escuchar</button>
     <div class="options" role="group" aria-labelledby="q-text">
-      ${q.options.map((o, idx) => `
-        <button type="button" class="option" data-idx="${idx}">${esc(o)}</button>`).join("")}
+      ${q.options.map((o, idx) => `<button type="button" class="option" data-idx="${idx}">${esc(o)}</button>`).join("")}
     </div>
     <p class="feedback" id="feedback" aria-live="polite"></p>
     <button type="button" class="btn-primary" id="btn-next" hidden>Siguiente ➡️</button>`;
 
-  box.querySelectorAll(".option").forEach((b) =>
-    b.addEventListener("click", () => choose(Number(b.dataset.idx)))
-  );
-  document.getElementById("btn-next").addEventListener("click", next);
-  document.getElementById("btn-audio").addEventListener("click", () =>
-    speak(`${q.q} ${q.options.join(". ")}`)
-  );
+  box.querySelectorAll(".option").forEach((b) => b.addEventListener("click", () => choose(Number(b.dataset.idx))));
+  document.getElementById("btn-next").addEventListener("click", () => { quiz.i++; quiz.answered = false; drawQuiz(); });
+  document.getElementById("btn-audio").addEventListener("click", () => speak(`${q.q} ${q.options.join(". ")}`));
 }
 
 function choose(idx) {
   if (!quiz || quiz.answered) return;
   quiz.answered = true;
-
-  const q = quiz.act.questions[quiz.i];
+  const q = quiz.questions[quiz.i];
   document.querySelectorAll(".option").forEach((b, n) => {
     b.disabled = true;
     if (n === q.answer) b.classList.add("correct");
     else if (n === idx) b.classList.add("wrong");
   });
-
   const feedback = document.getElementById("feedback");
   if (idx === q.answer) {
     quiz.score++;
@@ -564,67 +569,12 @@ function choose(idx) {
   } else {
     feedback.textContent = `❌ Casi. La respuesta correcta es "${q.options[q.answer]}".`;
   }
-
   const nextBtn = document.getElementById("btn-next");
   nextBtn.hidden = false;
   nextBtn.focus();
 }
 
-function next() {
-  quiz.i++;
-  quiz.answered = false;
-  drawQuiz();
-}
-
-/* Lista de páginas de una unidad (p. ej. Science 5º · Unit 2) */
-function viewUnitPages(key) {
-  const [course, subject, unit] = key.split("/");
-  const s = SUBJECTS[subject];
-  const info = (UNITS[`${course}/${subject}`] || []).find((u) => String(u.id) === unit);
-  const pages = UNIT_PAGES[key];
-  return `
-    <h1 class="title">${s.icon} Unit ${unit}${info ? " · " + esc(info.title) : ""}</h1>
-    <p class="lead">${pages.length} actividades · elige una para empezar</p>
-    <div class="grid pages">
-      ${pages.map((p, i) => `
-        <a class="card unit s-${subject}" href="#/${key}/${pad2(i + 1)}">
-          <span class="unit-num">Actividad ${i + 1}</span>
-          <span class="label">${esc(p.title)}</span>
-          <span class="badge">Jugar ▶</span>
-        </a>`).join("")}
-    </div>`;
-}
-
-/* Barra para pasar de una actividad a otra (se muestra arriba y abajo) */
-function pagerHtml(key, idx, total) {
-  const prev = idx > 1
-    ? `<a class="btn-link" href="#/${key}/${pad2(idx - 1)}">← Anterior</a>`
-    : `<span class="btn-link disabled" aria-disabled="true">← Anterior</span>`;
-  const next = idx < total
-    ? `<a class="btn-primary" href="#/${key}/${pad2(idx + 1)}">Siguiente →</a>`
-    : `<a class="btn-link" href="#/${key}">Volver a la unidad</a>`;
-  const dots = Array.from({ length: total }, (_, i) => {
-    const n = i + 1;
-    const current = n === idx ? ' aria-current="page"' : "";
-    return `<a class="page-link" href="#/${key}/${pad2(n)}"${current} aria-label="Actividad ${n}">${n}</a>`;
-  }).join("");
-  return `<nav class="pager" aria-label="Navegar entre actividades">${prev}<div class="pager-pages">${dots}</div>${next}</nav>`;
-}
-
-/* Una página de actividad dentro de la unidad */
-function viewUnitPage(key, idx) {
-  const [, subject] = key.split("/");
-  const pages = UNIT_PAGES[key];
-  const page = pages[idx - 1];
-  const pager = pagerHtml(key, idx, pages.length);
-  return `
-    <div class="activity s-${subject}">
-      <p class="lead">Actividad ${idx} de ${pages.length}</p>
-      ${pager}
-      <iframe class="activity-frame" src="${encodeURI("actividades/" + page.file)}" title="${esc(page.title)}" scrolling="no"></iframe>
-      ${pager}
-    </div>`;
-}
+/* ---------- Marco de las actividades ---------- */
 
 /* Ajusta la altura del marco al contenido cuando la página es del mismo origen (en la web publicada) */
 function fitFrame(frame) {
@@ -651,33 +601,34 @@ function fitFrame(frame) {
 /* ---------- Enrutador ---------- */
 
 function render() {
-  const parts = getParts();
+  let parts = getParts();
 
   if (!isValid(parts)) {
-    location.hash = "#/" + safeRoute(parts).join("/");
+    const legacy = legacyRoute(parts);
+    location.replace("#/" + (legacy && isValid(legacy) ? legacy : safeRoute(parts)).join("/"));
     return;
   }
 
   quiz = null;
   renderCrumbs(parts);
 
-  const [course, subject, unit] = parts;
-  const key = parts.join("/");
+  const [course, subject, unitId, itemId, extra] = parts;
   if (parts.length === 0) view.innerHTML = viewHome();
   else if (parts.length === 1) view.innerHTML = viewCourse(course);
   else if (parts.length === 2) view.innerHTML = viewSubject(course, subject);
-  else if (parts.length === 3 && has(ACTIVITIES, key)) view.innerHTML = viewActivity(course, subject, unit);
-  else if (parts.length === 3) view.innerHTML = viewUnitPages(key);
-  else view.innerHTML = viewUnitPage(parts.slice(0, 3).join("/"), Number(parts[3]));
-
-  if (parts.length === 3 && has(ACTIVITIES, key) && ACTIVITIES[key].questions) {
-    startQuiz(key);
+  else if (parts.length === 3) view.innerHTML = viewUnit(course, subject, unitId);
+  else if (itemId === "adultos") view.innerHTML = viewAdults(course, subject, unitId);
+  else {
+    const unit = findUnit(course, subject, unitId);
+    const it = findItem(unit, itemId);
+    view.innerHTML = viewItem(course, subject, unitId, itemId, extra === "ficha");
+    if (extra !== "ficha") markVisited(course, subject, unit, it);
+    if (it.quiz) startQuiz(parts.join("/"), it.quiz, `#/${course}/${subject}/${unitId}`);
+    else fitFrame(document.querySelector(".activity-frame"));
   }
-  if (parts.length === 4) fitFrame(document.querySelector(".activity-frame"));
 
-  document.title = parts.length
-    ? `SCB Project · ${parts.join(" · ")}`
-    : "SCB Project";
+  const names = parts.length ? [parts[0] + "º", ...(parts[1] ? [SUBJECTS[parts[1]].name] : []), ...parts.slice(2)] : [];
+  document.title = names.length ? `SCB Project · ${names.join(" · ")}` : "SCB Project";
 
   window.scrollTo(0, 0);
   view.focus({ preventScroll: true });
@@ -688,17 +639,22 @@ document.getElementById("btn-home").addEventListener("click", () => {
 });
 
 document.getElementById("btn-back").addEventListener("click", () => {
-  const parent = getParts().slice(0, -1);
+  const p = getParts();
+  /* De una actividad se vuelve a la unidad; de la ficha impresa, a la zona de adultos */
+  const parent = p.length === 5 ? [...p.slice(0, 3), "adultos"] : p.length === 4 ? p.slice(0, 3) : p.slice(0, -1);
   location.hash = "#/" + parent.join("/");
 });
 
-/* Altura automática de las actividades externas: la página avisa de su tamaño real */
+/* Altura automática de las actividades: la página avisa de su tamaño real */
 window.addEventListener("message", (e) => {
   const frame = document.querySelector(".activity-frame");
   if (!frame || e.source !== frame.contentWindow) return;
   if (!e.data || typeof e.data.scbHeight !== "number") return;
   frame.style.height = e.data.scbHeight + "px";
 });
+
+/* Al volver a la pestaña, se actualiza el progreso */
+window.addEventListener("pageshow", (e) => { if (e.persisted) render(); });
 
 window.addEventListener("hashchange", render);
 render();
