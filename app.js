@@ -63,6 +63,17 @@ const UNITS = {
       ],
     },
   ],
+
+  /* Matemáticas 6º: cada unidad se divide en fichas por sesión (papel e interactiva) */
+  "6/matematicas": [
+    {
+      id: 4,
+      topics: [
+        { type: "s1-papel", label: "Ficha para imprimir", detail: "Sesión 1 · Unidades de medida de ángulos", icon: "🖨️" },
+        { type: "s1-web", label: "Ficha interactiva", detail: "Sesión 1 · Unidades de medida de ángulos", icon: "🐉" },
+      ],
+    },
+  ],
 };
 
 /* Actividades. Pueden ser un cuestionario (questions) o una página propia (page).
@@ -76,6 +87,15 @@ const ACTIVITIES = {
   "6/lengua/3-gramatica": {
     title: "Unidad 3 · Numerales e indefinidos",
     page: "actividades/demostrativos-posesivos-numerales-6p.html",
+  },
+
+  "6/matematicas/4-s1-papel": {
+    title: "Unidad 4 · Sesión 1 · Ficha para imprimir",
+    page: "actividades/matematicas_6_u4_01_ficha_imprimible.html",
+  },
+  "6/matematicas/4-s1-web": {
+    title: "Unidad 4 · Sesión 1 · Unidades de medida de ángulos",
+    page: "actividades/matematicas_6_u4_01_unidades_medida_angulos.html",
   },
 
   "5/science/1": {
