@@ -3,25 +3,25 @@
    ========================================================== */
 
 :root {
-  /* Paleta «Recreo soleado» */
-  --bg: #FFF8EC;        /* fondo crema */
-  --ink: #2B2D42;       /* texto */
-  --muted: #5D6075;
+  /* Paleta «Bosque y aventura» */
+  --bg: #F6F9F1;        /* fondo verde muy pálido */
+  --ink: #23392D;       /* texto */
+  --muted: #56685C;
   --card: #ffffff;
-  --line: #F1E3C8;
-  --naranja: #FF7A45;   /* principal */
-  --turquesa: #2EC4B6;  /* secundario */
-  --amarillo: #FFC93C;  /* acento */
-  --naranja-claro: #FFE6D9;
-  --turquesa-claro: #DDF6F3;
-  --amarillo-claro: #FFF1CC;
+  --line: #DCE6D3;
+  --naranja: #1B7F54;   /* principal: verde bosque */
+  --turquesa: #5B8DEF;  /* acento: azul */
+  --amarillo: #F4A259;  /* secundario: naranja suave */
+  --naranja-claro: #FDEBD9;
+  --turquesa-claro: #E1F2E8;
+  --amarillo-claro: #FDF0E1;
 
   /* Colores por asignatura: tonos oscuros de la paleta (contraste AA con texto blanco) */
-  --science: #0F766E;
+  --science: #1B7F54;
   --lengua: #B4235A;
-  --matematicas: #C2410C;
-  --ingles: #9A5B00;
-  --course: #2B2D42;
+  --matematicas: #2F5BB7;
+  --ingles: #A65412;
+  --course: #23392D;
 
   --font: "Nunito", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 
@@ -509,7 +509,7 @@ main {
 
 .option.wrong {
   background: var(--naranja-claro);
-  border-color: var(--matematicas);
+  border-color: #B4531A;
 }
 
 .option:disabled {
@@ -613,7 +613,7 @@ main {
   background: var(--accent, var(--matematicas));
   color: #fff;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(43, 45, 66, 0.18);
+  box-shadow: 0 8px 20px rgba(35, 57, 45, 0.18);
 }
 .v-head .continue { background: var(--matematicas); }
 .continue-ico {
@@ -647,7 +647,7 @@ main {
   border-radius: var(--radius);
   color: var(--ink);
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(43, 45, 66, 0.06);
+  box-shadow: 0 6px 18px rgba(35, 57, 45, 0.06);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .unit-card:hover { transform: translateY(-2px); border-color: var(--accent); }
@@ -678,9 +678,9 @@ main {
   font-weight: 800;
   white-space: nowrap;
 }
-.chip-done { background: var(--turquesa-claro); color: #0B5952; }
-.chip-doing { background: var(--naranja-claro); color: #9A3412; }
-.chip-new { background: #F6EEDF; color: var(--muted); }
+.chip-done { background: var(--turquesa-claro); color: #14603F; }
+.chip-doing { background: var(--naranja-claro); color: #8A4513; }
+.chip-new { background: #EAF0E3; color: var(--muted); }
 
 /* Datos de la unidad */
 .stats { display: flex; gap: 0.75rem; flex-wrap: wrap; }
@@ -697,7 +697,7 @@ main {
 .stat span { font-size: 0.85rem; color: var(--muted); }
 .stat-drag { background: var(--amarillo-claro); border-color: var(--amarillo); }
 .stat-drag b { color: var(--ingles); }
-.stat-drag span { color: #6B4000; }
+.stat-drag span { color: #7A3E10; }
 
 /* Pestañas «Para el alumno» / «Zona de adultos» */
 .tabs-seg {
@@ -706,7 +706,7 @@ main {
   gap: 0.3rem;
   padding: 0.3rem;
   margin: 0 0 1.25rem;
-  background: #F6EEDF;
+  background: #EAF0E3;
   border-radius: 14px;
 }
 .tabs-seg a {
@@ -737,7 +737,7 @@ main {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 2px 6px rgba(43, 45, 66, 0.05);
+  box-shadow: 0 2px 6px rgba(35, 57, 45, 0.05);
 }
 .item-row.is-doing { border: 2px solid var(--accent, var(--naranja)); }
 .item-num {
@@ -751,9 +751,9 @@ main {
   font-size: 1.3rem;
   font-weight: 900;
 }
-.num-done { background: var(--turquesa-claro); color: #0B5952; }
+.num-done { background: var(--turquesa-claro); color: #14603F; }
 .num-doing { background: var(--accent); color: #fff; }
-.num-new { background: #F6EEDF; color: var(--muted); }
+.num-new { background: #EAF0E3; color: var(--muted); }
 .item-main { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; }
 .item-title { font-size: 1.15rem; font-weight: 800; }
 .item-temas { color: var(--muted); font-size: 0.95rem; }
@@ -772,7 +772,7 @@ main {
 }
 .btn-go { background: var(--accent, var(--matematicas)); color: #fff; }
 .btn-dark { background: var(--ink); color: #fff; }
-.btn-outline { background: var(--card); color: var(--ink); border: 1px solid #E2CFA8; }
+.btn-outline { background: var(--card); color: var(--ink); border: 1px solid #C5D4BC; }
 .btn-go:hover, .btn-dark:hover { filter: brightness(1.08); }
 .btn-outline:hover { border-color: var(--ink); }
 
@@ -805,7 +805,7 @@ main {
 }
 .at-head {
   border-top: 0;
-  background: #FDF1DD;
+  background: #EEF4E6;
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -817,8 +817,8 @@ main {
 .at-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 800; color: var(--matematicas); text-decoration: none; }
 .at-link:hover { text-decoration: underline; }
 .at-lvl { font-weight: 800; font-size: 0.95rem; }
-.lvl-done { color: #0B5952; }
-.lvl-doing { color: #9A3412; }
+.lvl-done { color: #14603F; }
+.lvl-doing { color: #8A4513; }
 .lvl-new { color: var(--muted); }
 @media (max-width: 860px) {
   .at-head { display: none; }
@@ -849,7 +849,7 @@ main {
 .item-nav { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin: 1.25rem 0 0.5rem; }
 
 /* ==========================================================
-   Paleta «Recreo soleado» · detalles
+   Paleta «Bosque y aventura» · detalles
    ========================================================== */
 
 h1, h2, h3, .label, .uc-title, .item-title, .question { font-family: var(--font); }
