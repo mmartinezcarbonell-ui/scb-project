@@ -124,6 +124,8 @@ table.t th{background:#FDF0E1}
 footer{text-align:center;color:#56685C;font-size:.9rem;padding:24px}
 @media (max-width:560px){.sph{width:32px;height:32px}.rstats b{font-size:1.8rem}.dmini .mk{display:none}.panel{padding:8px 12px 16px}}
 @media (prefers-reduced-motion:reduce){.sph.pop,.summon .drag,.kifloat,.bolt,.confetti,.dmini.pop{animation:none}}
+.opt:disabled{cursor:default;color:inherit;opacity:1}
+.opt.mal:disabled{opacity:.8}
 </style>
 </head>
 <body>
@@ -137,7 +139,7 @@ footer{text-align:center;color:#56685C;font-size:.9rem;padding:24px}
   <div class="spheres" id="spheres"></div>
   <div class="kibar"><div id="kibarIn"></div></div>
   <div class="kitxt" id="kitxt"></div>
-  <div class="dhelp">Acierto a la primera = <b id="kiq">?</b> Ki ⚡ · 60 Ki = 1 esfera · ¡Si aciertas todas las preguntas de la ficha consigues las 7 esferas! · Las bolas empiezan de cero en cada ronda. <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+  <div class="dhelp">Acierto a la primera = <b id="kiq">?</b> Ki ⚡ · 60 Ki = 1 esfera · ¡Con 9 de cada 10 bien a la primera consigues las 7 esferas! · Si fallas, tienes otra oportunidad: ½ Ki. · Las bolas empiezan de cero en cada ronda. <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
 </div>
 <div class="barra">
   <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
@@ -429,24 +431,38 @@ function numCard(cont, it, i){
   cont.appendChild(card);
 }
 /* Pregunta de elegir. it = { q, svg?, opts: [html], ok: índice, expl, fijo? } */
+/* Pregunta de elegir. it = { q, svg?, opts: [html], ok: índice, expl }
+   Si falla, puede intentarlo otra vez (si quedan al menos dos opciones): acertar a la segunda da la mitad de Ki. */
 function mcCard(cont, it, i){
   NQ++;
   const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
   if (it.svg) card.appendChild(el('div', 'figura', it.svg));
   const orden = it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k));
   const box = el('div', 'opts'); const fb = el('p', 'fb');
-  let hecha = false;
+  let hecha = false, intentos = 0;
+  const fin = () => { hecha = true; [...box.children].forEach(x => { x.disabled = true; if (x.dataset.k == it.ok) x.classList.add('ok'); }); };
   orden.forEach(k => {
     const b = el('button', 'opt', it.opts[k]); b.type = 'button';
     b.onclick = () => {
-      if (hecha) return; hecha = true;
+      if (hecha || b.disabled) return;
       const ok = k === it.ok;
-      b.classList.add(ok ? 'ok' : 'mal');
-      [...box.children].forEach(x => { if (x.dataset.k == it.ok) x.classList.add('ok'); });
-      registrar(ok, it.q, it.opts[it.ok], it.opts[k]);
-      fb.className = 'fb ' + (ok ? 'ok' : 'mal');
-      fb.innerHTML = (ok ? `✅ ${pick(PRAISE)}` : '❌ La correcta está marcada en verde.') + `<span class="expl">${it.expl}</span>`;
-      if (ok) award(KI_Q, b);
+      if (intentos === 0) registrar(ok, it.q, it.opts[it.ok], it.opts[k]);
+      if (ok){
+        fin(); b.classList.add('ok');
+        fb.className = 'fb ok';
+        fb.innerHTML = (intentos === 0 ? `✅ ${pick(PRAISE)}` : '✅ ¡Muy bien, lo has corregido! Ganas la mitad de Ki.') + `<span class="expl">${it.expl}</span>`;
+        award(intentos === 0 ? KI_Q : Math.ceil(KI_Q / 2), b);
+        return;
+      }
+      intentos++; b.classList.add('mal'); b.disabled = true;
+      const quedan = [...box.children].filter(x => !x.disabled).length;
+      if (intentos >= 2 || quedan < 2){
+        fin(); fb.className = 'fb mal';
+        fb.innerHTML = '❌ La correcta está marcada en verde.' + `<span class="expl">${it.expl}</span>`;
+      } else {
+        fb.className = 'fb mal';
+        fb.innerHTML = '❌ No es esa. ¡Piénsalo otra vez!<span class="expl">Si aciertas ahora, ganas la mitad de Ki.</span>';
+      }
     };
     b.dataset.k = k; box.appendChild(b);
   });
@@ -455,6 +471,8 @@ function mcCard(cont, it, i){
 }
 function pinta(id, items){ const c = $(id); c.innerHTML = ''; items.forEach((it, i) => (it.opts ? mcCard : numCard)(c, it, i)); }
 /* Reto final con una sola corrección. Mezcla preguntas de número (campos) y de elegir (opts). */
+/* Reto final. Mezcla preguntas de número (campos) y de elegir (opts).
+   Primera corrección: KI_Q por acierto. Después puede arreglar las que falló y corregir otra vez: la mitad de Ki por cada una. */
 function reto(id, items){
   NQ += items.length;
   const c = $(id); c.innerHTML = '';
@@ -463,52 +481,80 @@ function reto(id, items){
     if (it.svg) row.appendChild(el('div', 'figura', it.svg));
     const linea = el('div', it.opts ? 'opts' : 'paso'); row.appendChild(linea);
     let inps = [], elegido = { k: -1 };
+    const f = { it, inps, elegido, row, linea, bien: false };
     if (it.opts){
       const orden = it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k));
       orden.forEach(k => {
         const b = el('button', 'opt', it.opts[k]); b.type = 'button'; b.dataset.k = k;
-        b.onclick = () => { if (row.dataset.fin) return; [...linea.children].forEach(x => x.classList.remove('sel')); b.classList.add('sel'); elegido.k = k; };
+        b.onclick = () => { if (f.bien || row.dataset.fin || b.disabled) return; [...linea.children].forEach(x => x.classList.remove('sel')); b.classList.add('sel'); elegido.k = k; };
         linea.appendChild(b);
       });
     } else {
-      inps = it.campos.map(cp => {
+      it.campos.forEach(cp => {
         if (cp.pre) linea.appendChild(el('span', '', cp.pre));
         const inp = el('input', 'num'); inp.inputMode = 'decimal'; inp.autocomplete = 'off'; inp.style.width = (cp.w || 80) + 'px';
         inp.setAttribute('aria-label', 'Respuesta');
-        linea.appendChild(inp); if (cp.suf) linea.appendChild(el('span', '', cp.suf)); return inp;
+        linea.appendChild(inp); if (cp.suf) linea.appendChild(el('span', '', cp.suf)); inps.push(inp);
       });
     }
-    const fb = el('p', 'fb'); row.appendChild(fb); c.appendChild(row);
-    return { it, inps, elegido, fb, row, linea };
+    f.fb = el('p', 'fb'); row.appendChild(f.fb); c.appendChild(row);
+    return f;
   });
   const btn = el('button', 'comp grande', '✔️ Corregir'); btn.type = 'button';
   const wrap = el('p'); wrap.style.textAlign = 'center'; wrap.appendChild(btn); c.appendChild(wrap);
   const res = el('div', 'resultado-reto'); c.appendChild(res);
-  let corregido = false;
+  let fase = 0, ac = 0;
   btn.onclick = () => {
-    if (corregido) return;
-    corregido = true;
-    let ac = 0;
+    if (fase >= 2) return;
+    let arregladas = 0;
     filas.forEach(f => {
+      if (f.bien) return;
       let ok, sol, tu;
-      f.row.dataset.fin = '1';
       if (f.it.opts){
         ok = f.elegido.k === f.it.ok;
-        [...f.linea.children].forEach(x => { if (x.dataset.k == f.it.ok) x.classList.add('ok'); else if (x.dataset.k == f.elegido.k) x.classList.add('mal'); });
+        [...f.linea.children].forEach(x => {
+          x.classList.remove('sel');
+          if (ok && x.dataset.k == f.it.ok) x.classList.add('ok');
+          else if (x.dataset.k == f.elegido.k){ x.classList.add('mal'); x.disabled = true; }
+          if (fase === 1 && !ok && x.dataset.k == f.it.ok) x.classList.add('ok');
+        });
         sol = f.it.opts[f.it.ok]; tu = f.elegido.k >= 0 ? f.it.opts[f.elegido.k] : '';
+        f.elegido.k = -1;
       } else {
         ok = true;
         f.inps.forEach((inp, k) => { const g = igual(leer(inp.value), f.it.campos[k].r); inp.classList.toggle('ok', g); inp.classList.toggle('mal', !g); if (!g) ok = false; });
         sol = f.it.campos.map(cp => (cp.pre || '') + fmt(cp.r) + (cp.suf || '')).join(' ');
         tu = f.inps.map((x, k) => (f.it.campos[k].pre || '') + (x.value || '?') + (f.it.campos[k].suf || '')).join(' ');
       }
-      if (ok){ ac++; f.fb.className = 'fb ok'; f.fb.textContent = '✅ ¡Bien!'; }
-      else { f.fb.className = 'fb mal'; f.fb.innerHTML = `❌ <span class="expl">${f.it.expl}</span>`; }
-      registrar(ok, f.it.q, sol, tu);
+      if (fase === 0) registrar(ok, f.it.q, sol, tu);
+      if (ok){
+        f.bien = true; f.inps.forEach(x => x.disabled = true); f.row.dataset.fin = '1';
+        if (fase === 0) ac++; else arregladas++;
+        f.fb.className = 'fb ok'; f.fb.textContent = fase === 0 ? '✅ ¡Bien!' : '✅ ¡Corregido!';
+      } else {
+        /* En las de elegir con solo dos opciones no hay segunda oportunidad: se enseña la correcta */
+        const sinOtra = f.it.opts && [...f.linea.children].filter(x => !x.disabled).length < 2;
+        f.fb.className = 'fb mal';
+        f.fb.innerHTML = fase === 0 && !sinOtra ? '❌ Revísalo con calma y corrígelo.' : `❌ <span class="expl">${f.it.expl}</span>`;
+        if (fase === 1 || sinOtra){
+          f.row.dataset.fin = '1'; f.bien = true;
+          [...f.linea.children].forEach(x => { if (x.dataset.k == f.it.ok) x.classList.add('ok'); });
+        }
+      }
     });
-    guardaNivel(); let ki = ac * KI_Q; if (ac === items.length){ confetti(); toast(`🏆 ¡${ac} de ${ac}! ¡Pleno!`); } if (ki) award(ki, btn);
-    const p = ac / items.length, est = p >= .99 ? 3 : p >= .66 ? 2 : p >= .5 ? 1 : 0;
-    res.innerHTML = `<span class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</span>${ac} de ${items.length} aciertos<br><span style="font-weight:400">${['¡Ánimo! Repasa la pestaña Estudia y vuelve a intentarlo.', 'Vas por buen camino. Pulsa Nuevas preguntas y prueba otra vez.', '¡Muy bien! Casi lo dominas.', '¡Fantástico! ¡Lo dominas!'][est]}</span>`;
+    if (fase === 0){
+      guardaNivel(); const ki = ac * KI_Q;
+      if (ac === items.length){ confetti(); toast(`🏆 ¡${ac} de ${ac}! ¡Pleno!`); }
+      if (ki) award(ki, btn);
+      const p = ac / items.length, est = p >= .99 ? 3 : p >= .66 ? 2 : p >= .5 ? 1 : 0;
+      res.innerHTML = `<span class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</span>${ac} de ${items.length} aciertos<br><span style="font-weight:400">${['¡Ánimo! Repasa la pestaña Estudia y vuelve a intentarlo.', 'Vas por buen camino. Pulsa Nuevas preguntas y prueba otra vez.', '¡Muy bien! Casi lo dominas.', '¡Fantástico! ¡Lo dominas!'][est]}</span>`;
+      if (ac < items.length){ fase = 1; btn.textContent = '🔁 Corregir otra vez (½ Ki)'; res.insertAdjacentHTML('beforeend', '<br><span style="font-weight:400">Arregla las que están en rojo y vuelve a corregir: ¡ganarás la mitad de Ki!</span>'); }
+      else { fase = 2; btn.disabled = true; }
+    } else {
+      fase = 2; btn.disabled = true;
+      const ki = arregladas * Math.ceil(KI_Q / 2);
+      if (ki){ award(ki, btn); toast(`🔁 ¡Has arreglado ${arregladas}! +${ki} Ki`); }
+    }
   };
 }
 
@@ -605,8 +651,9 @@ document.querySelectorAll('.tab').forEach(b => {
   };
 });
 let ronda = 0;
-/* Reparto de Ki: todas las preguntas de una ronda bien a la primera = 7 esferas (7 × 60 Ki) */
-function repartoKi(){ KI_Q = Math.ceil(KI_PER_SPHERE * 7 / Math.max(1, NQ)); const k = document.getElementById('kiq'); if (k) k.textContent = KI_Q; }
+/* Reparto de Ki: con el 90 % de las preguntas bien a la primera se consiguen las 7 esferas (7 × 60 Ki) */
+const MARGEN = 0.9;
+function repartoKi(){ KI_Q = Math.ceil(KI_PER_SPHERE * 7 / Math.max(1, Math.ceil(NQ * MARGEN))); const k = document.getElementById('kiq'); if (k) k.textContent = KI_Q; }
 function nuevaRonda(){ empiezaFicha(); ronda++; $('ronda').textContent = `Ronda ${ronda}`; NQ = 0; renderAll(); repartoKi(); }
 function arrancar(){
   $('btn-nuevas').onclick = () => { nuevaRonda(); toast('🎲 ¡Preguntas nuevas!'); };

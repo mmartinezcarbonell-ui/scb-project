@@ -124,6 +124,8 @@ footer{text-align:center;color:#56685C;font-size:.9rem;padding:24px}
 .dbar.flota .dtitle,.dbar.flota .dstats{font-size:14px}
 @media (max-width:560px){.sph{width:32px;height:32px}.rstats b{font-size:1.8rem}}
 @media (prefers-reduced-motion:reduce){.sph.pop,.summon .drag,.kifloat,.bolt,.confetti{animation:none}}
+.opt:disabled{cursor:default;color:inherit;opacity:1}
+.opt.mal:disabled{opacity:.8}
 </style>
 </head>
 <body>
@@ -138,7 +140,7 @@ footer{text-align:center;color:#56685C;font-size:.9rem;padding:24px}
   <div class="spheres" id="spheres"></div>
   <div class="kibar"><div id="kibarIn"></div></div>
   <div class="kitxt" id="kitxt"></div>
-  <div class="dhelp">Respuestas correctas = Ki ⚡ · <span id="kiPor">22</span> Ki = 1 esfera · ¡Todo bien a la primera = 7 esferas y aparece el dragón! · Las bolas empiezan de cero en cada ronda. <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+  <div class="dhelp">Respuestas correctas = Ki ⚡ · <span id="kiPor">19</span> Ki = 1 esfera · ¡Con 9 de cada 10 bien a la primera ya tienes las 7 esferas y aparece el dragón! · Si fallas, tienes otra oportunidad: ½ Ki. · Las bolas empiezan de cero en cada ronda. <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
 </div>
 <div class="barra">
   <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
@@ -272,8 +274,8 @@ function pista(tipo, val, correcto, piezas){
    El progreso se guarda en este navegador. */
 const DS_KEY = 'dragonSpheres_angulos1_6p';
 /* Una ronda perfecta da 155 Ki: máquinas 3 × 10, reto 10 × 5 + 20, parejas 6 × 5 + 15 y pizza 10.
-   155 : 7 = 22 Ki por esfera, así que todo bien a la primera = 7 esferas. */
-const KI_PER_SPHERE = 22;
+   Con el 90 % (139 Ki) ya salen las 7 esferas: 139 : 7 = 19 Ki por esfera. */
+const KI_PER_SPHERE = Math.floor(155 * 0.9 / 7);
 let DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 };
 let tt;
 /* Dentro de SCB Project la actividad va en un marco tan alto como su contenido:
@@ -506,7 +508,7 @@ function genReto(){
   return out;
 }
 function renderReto(){
-  retoItems = genReto(); corregido = false;
+  retoItems = genReto(); corregido = false; segunda = false; $('btn-corregir').disabled = false; $('btn-corregir').textContent = '✔️ Corregir';
   const cont = $('reto'); cont.innerHTML = '';
   $('resultado').innerHTML = '';
   retoItems.forEach((it, i) => {
@@ -531,31 +533,46 @@ function iniciarCrono(){
 }
 function pararCrono(){ if (cronoId) clearInterval(cronoId); cronoId = null; }
 function tiempo(){ if (!t0) return '0:00'; const s = Math.floor((Date.now() - t0) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+/* Primera corrección: 5 Ki por acierto (+20 si están las 10). Después puede arreglar las que falló
+   y corregir otra vez: 3 Ki por cada una que arregle. */
+let segunda = false;
 $('btn-corregir').onclick = () => {
-  let aciertos = 0;
+  if (segunda) return;
+  let aciertos = 0, arregladas = 0;
   retoItems.forEach(it => {
+    if (it.bien) return;
     const v = leer(it.inp.value);
     const ok = v === it.r;
     it.inp.classList.toggle('ok', ok); it.inp.classList.toggle('mal', !ok);
     if (!corregido) registrar(ok, it.q.replace('▢', '?'), fmt(it.r), it.inp.value || '(sin responder)');
-    if (ok){ aciertos++; it.fb.className = 'fb ok'; it.fb.textContent = '✅ ¡Bien!'; }
-    else {
+    if (ok){
+      it.bien = true; it.inp.disabled = true;
+      if (!corregido) aciertos++; else arregladas++;
+      it.fb.className = 'fb ok'; it.fb.textContent = corregido ? '✅ ¡Corregido!' : '✅ ¡Bien!';
+    } else {
       it.fb.className = 'fb mal';
-      it.fb.innerHTML = isNaN(v) ? '❌ Te falta esta respuesta.' : `❌ ${pista(it.tipo === 'gms' ? 'x' : it.tipo, v, it.r, it.piezas)} <span class="expl">La respuesta era ${fmt(it.r)}.</span>`;
+      if (!corregido) it.fb.innerHTML = isNaN(v) ? '❌ Te falta esta respuesta.' : `❌ ${pista(it.tipo === 'gms' ? 'x' : it.tipo, v, it.r, it.piezas)}`;
+      else it.fb.innerHTML = `❌ <span class="expl">La respuesta era ${fmt(it.r)}.</span>`;
     }
   });
+  if (corregido){
+    segunda = true; $('btn-corregir').disabled = true;
+    if (arregladas){ award(arregladas * 3, $('btn-corregir')); toast(`🔁 ¡Has arreglado ${arregladas}! +${arregladas * 3} Ki`); }
+    return;
+  }
   const t = tiempo();
   pararCrono();
-  if (!corregido){
-    guardaNivel(); let ki = aciertos * 5;
-    if (aciertos === 10){ ki += 20; confetti(); toast('🏆 ¡10 de 10! +20 Ki extra'); }
-    if (ki) award(ki, $('btn-corregir'));
-  }
+  guardaNivel(); let ki = aciertos * 5;
+  if (aciertos === 10){ ki += 20; confetti(); toast('🏆 ¡10 de 10! +20 Ki extra'); }
+  if (ki) award(ki, $('btn-corregir'));
   corregido = true;
   const est = aciertos >= 9 ? 3 : aciertos >= 7 ? 2 : aciertos >= 5 ? 1 : 0;
   const msg = ['¡Ánimo! Repasa la pestaña Estudia y vuelve a intentarlo.', 'Vas por buen camino. Pulsa Nuevas preguntas y prueba otra vez.', '¡Muy bien! Casi lo dominas.', '¡Fantástico! Ya dominas el × 60.'][est];
   $('resultado').innerHTML = `<span class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</span>${aciertos} de 10 aciertos · Tiempo: ${t}<br><span style="font-weight:400">${msg}</span>`;
+  if (aciertos < 10){ $('btn-corregir').textContent = '🔁 Corregir otra vez (½ Ki)'; $('resultado').insertAdjacentHTML('beforeend', '<br><span style="font-weight:400">Arregla las que están en rojo y vuelve a corregir: ¡ganarás la mitad de Ki!</span>'); }
+  else { segunda = true; $('btn-corregir').disabled = true; }
 };
+
 
 /* ---------- 4 · Parejas ---------- */
 let selA = null, fallosPareja = new Set();
