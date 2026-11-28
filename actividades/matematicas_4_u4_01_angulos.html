@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los ángulos y sus tipos · 4.º Primaria</title>
+<style>
+:root{--azul:#2b7bb9;--verde:#3a9d5d;--naranja:#f0a030;--rojo:#d9534f;--morado:#5b4b9a;--fondo:#fdf8f0;--texto:#2d2d2d;--card:#fff}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;line-height:1.55;font-size:18px;position:relative}
+header{background:linear-gradient(120deg,#2a9d8f,var(--azul));color:#fff;padding:26px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;opacity:.92}
+main{max-width:920px;margin:0 auto;padding:0 20px 20px}
+.barra{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+#btn-nuevas{background:var(--naranja);color:#2d2d2d;border:0;border-radius:999px;padding:12px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #c97f12;font-family:inherit}
+#btn-nuevas:active{transform:translateY(2px);box-shadow:none}
+#ronda{font-weight:600;color:var(--azul)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
+.tab{background:#fff;border:2px solid var(--azul);color:var(--azul);border-radius:12px 12px 0 0;padding:10px 16px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px}
+.tab.on{background:var(--azul);color:#fff}
+.panel{display:none;background:var(--card);border-radius:0 14px 14px 14px;padding:10px 22px 22px;box-shadow:0 2px 8px rgba(0,0,0,.07);border:2px solid var(--azul);border-top:0}
+.panel.on{display:block}
+.panel h2{font-size:1.35rem;color:var(--azul);border-bottom:3px solid var(--naranja);padding-bottom:6px;margin-top:22px}
+.caja{background:#eef6fc;border-left:5px solid var(--azul);padding:12px 16px;border-radius:8px;margin:12px 0}
+.caja.ojo{background:#fff6e5;border-color:var(--naranja)}
+.card-ej{border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fcfdff}
+.card-ej p{margin:0 0 8px}
+.paso{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:1.1rem}
+input.num{font-size:1.1rem;padding:6px 8px;border:2px solid #c9d4df;border-radius:8px;font-family:inherit;width:90px;text-align:center}
+input.num.ok{border-color:var(--verde);background:#e3f5ea}
+input.num.mal{border-color:var(--rojo);background:#fbe6e5}
+.comp{background:var(--azul);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:600;font-size:1rem;min-height:44px}
+.comp.grande{padding:12px 26px;font-size:1.1rem;background:var(--verde)}
+.fb{margin:8px 0 0;font-weight:600}
+.fb.ok{color:var(--verde)}
+.fb.mal{color:var(--rojo)}
+.expl{font-weight:400;color:#444;display:block;margin-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.opt{background:#fff;border:2px solid #c9d4df;border-radius:10px;padding:8px 14px;font-size:1.05rem;cursor:pointer;font-family:inherit;min-height:44px;color:var(--texto)}
+.opt.sel{border-color:var(--azul);background:#e8f2fb}
+.opt.ok{border-color:var(--verde);background:#e3f5ea}
+.opt.mal{border-color:var(--rojo);background:#fbe6e5}
+.reto-item{padding:10px;border-bottom:1px dashed #dde3ea;font-size:1.1rem}
+.reto-item .paso{margin:6px 0}
+.reto-item .fb{margin:4px 0 0;font-size:.95rem}
+.nivel{font-size:.72rem;font-weight:700;text-transform:uppercase;color:#fff;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.n1{background:var(--verde)}.n2{background:var(--naranja)}.n3{background:var(--rojo)}
+.resultado-reto{text-align:center;margin:18px 0;font-size:1.2rem;font-weight:700}
+.resultado-reto .estrellas{font-size:2.4rem;letter-spacing:6px;display:block}
+.figura{display:flex;justify-content:center;margin:8px 0;overflow-x:auto}
+.figura svg{max-width:100%;height:auto}
+.est-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.est-grid .card-ej{text-align:center;margin:0;flex:1 1 180px;max-width:220px}
+table.t{border-collapse:collapse;margin:8px auto}
+table.t td,table.t th{border:1px solid #d7dde3;padding:4px 12px;text-align:center}
+table.t th{background:#eaf2f8}
+
+/* ===== Barra de las esferas del dragón ===== */
+.dbar{background:#1d2340;color:#fff;border-radius:20px;padding:10px 14px;margin:16px 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dtitle{font-weight:700;font-size:17px}
+.dstats{font-size:15px;opacity:.9}
+.spheres{display:flex;gap:6px;justify-content:center;margin:8px 0 6px;flex-wrap:wrap}
+.sph{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:9px;letter-spacing:-1px;color:transparent;background:#3a4166;border:2px dashed #5b6390;transition:transform .4s}
+.sph.on{background:radial-gradient(circle at 32% 28%,#fff6c7 0 10%,#ffd34d 30%,#ff9f1a 70%,#d9700a);border:2px solid #ffe08a;color:#c62828;box-shadow:0 0 12px rgba(255,190,40,.8)}
+.sph.pop{animation:sphpop .8s}
+@keyframes sphpop{0%{transform:scale(.3) rotate(-90deg)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.kibar{height:12px;background:#3a4166;border-radius:10px;overflow:hidden}
+.kibar div{height:100%;width:0;background:linear-gradient(90deg,#ffe066,#ff8a1f);transition:width .4s}
+.kitxt{text-align:center;font-size:14px;margin-top:4px;opacity:.9}
+.dhelp{font-size:13px;opacity:.8;text-align:center;margin-top:2px}
+.dhelp button{background:none;border:0;color:#9aa3c7;cursor:pointer;font-size:12px;text-decoration:underline;font-family:inherit}
+/* Mini-barra flotante: las esferas siempre a la vista al bajar */
+.dmini{position:fixed;top:8px;left:50%;z-index:55;display:flex;align-items:center;gap:8px;background:#1d2340;color:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none;white-space:nowrap}
+.dmini.show{opacity:1;visibility:visible}
+.dmini .ms{display:flex;gap:4px}
+.dmini .m{width:20px;height:20px;border-radius:50%;background:#3a4166;border:2px dashed #5b6390}
+.dmini .m.on{background:radial-gradient(circle at 32% 28%,#fff6c7 0 10%,#ffd34d 30%,#ff9f1a 70%,#d9700a);border:2px solid #ffe08a;box-shadow:0 0 8px rgba(255,190,40,.8)}
+.dmini .mk{width:70px;height:8px;background:#3a4166;border-radius:8px;overflow:hidden}
+.dmini .mk div{height:100%;width:0;background:linear-gradient(90deg,#ffe066,#ff8a1f);transition:width .4s}
+.dmini .mt{font-size:13px;font-weight:700}
+.dmini.pop{animation:minipop .6s}
+@keyframes minipop{50%{transform:translateX(-50%) scale(1.15)}}
+.kifloat{position:fixed;font-weight:800;color:#ff8a1f;font-size:22px;pointer-events:none;z-index:60;text-shadow:0 2px 0 #fff;animation:kiup 1s ease-out forwards}
+@keyframes kiup{to{transform:translateY(-60px);opacity:0}}
+.summon{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;color:#fff;background:radial-gradient(circle at 50% 40%,#2b3a2b,#0b0f1d 70%)}
+.summon.show{display:flex;animation:flash 1s}
+@keyframes flash{0%{background:#fffbe0}100%{}}
+.summon .drag{font-size:120px;animation:rise 1.6s ease-out}
+@keyframes rise{from{transform:translateY(200px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+.summon h2{font-size:clamp(24px,5vw,36px);margin:8px 0}
+.wishes{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-width:440px;width:100%}
+.wishes button{font-family:inherit;font-size:18px;padding:12px;border-radius:16px;border:3px solid #ffe08a;background:#2a3157;color:#fff;cursor:pointer}
+.wishes button:hover{background:#3b4478}
+.bolt,.confetti{position:fixed;pointer-events:none;z-index:90;animation:fall 1.5s ease-in forwards}
+.bolt{font-size:40px}.confetti{font-size:30px}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160px);opacity:0;visibility:hidden;background:#1d2340;color:#fff;padding:12px 20px;border-radius:16px;font-size:18px;z-index:70;transition:transform .3s,opacity .3s,visibility .3s;text-align:center;max-width:92%}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+
+/* ===== Resultados y clasificación saiyan ===== */
+.res{background:#fdf1d2;border-radius:24px;padding:20px 16px 24px;margin:26px 0 10px}
+.res>h2{text-align:center;color:#e8590c;font-size:2rem;margin:0 0 14px;border:0}
+.rbox{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin:0 auto 16px;max-width:620px}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.rstats b{display:block;font-size:2.3rem;line-height:1.1}
+.rstats .a b{color:#2f9e44}.rstats .f b{color:#e03131}
+.rnivel{text-align:center}
+.rnivel h3{margin:4px 0;color:#e8590c;font-size:1.45rem}
+.rnivel img{width:100%;max-width:420px;border-radius:14px;display:block;margin:8px auto}
+.rnivel p{margin:6px 0 12px}
+.sy{display:flex;align-items:center;gap:10px;text-align:left;background:#f4f5f7;color:#868e96;border-radius:12px;padding:8px 12px;margin:8px 0;border:2px solid transparent}
+.sy img{width:56px;height:38px;object-fit:cover;border-radius:8px;opacity:.55;flex:none;margin:0}
+.sy .emo{width:56px;text-align:center;font-size:24px;flex:none}
+.sy.on{background:#ffe066;color:#1f2333;font-weight:700;border-color:#f08c00}
+.sy.on img{opacity:1}
+.errores h3{text-align:center;margin:0 0 8px;font-size:1.4rem}
+.err{border-bottom:1px solid #eee;padding:8px 2px}
+.err .ok{color:#2f9e44;font-weight:700}.err .tu{color:#c92a2a}
+.rbtn{display:block;width:100%;max-width:620px;margin:12px auto;border:0;border-radius:16px;padding:16px;font-size:1.15rem;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+.rbtn.otra{background:#f08c00}.rbtn.menu{background:#868e96}
+footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
+@media (max-width:560px){.sph{width:32px;height:32px}.rstats b{font-size:1.8rem}.dmini .mk{display:none}.panel{padding:8px 12px 16px}}
+@media (prefers-reduced-motion:reduce){.sph.pop,.summon .drag,.kifloat,.bolt,.confetti,.dmini.pop{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Los ángulos y sus tipos · 4.º de Primaria</h1>
+  <p>Sesión 1: elementos, medida con el transportador y tipos de ángulos</p>
+</header>
+<main>
+<div class="dbar">
+  <div class="dtop"><div class="dtitle">🐉 ¡Reúne las 7 esferas!</div><div class="dstats" id="dstats"></div></div>
+  <div class="spheres" id="spheres"></div>
+  <div class="kibar"><div id="kibarIn"></div></div>
+  <div class="kitxt" id="kitxt"></div>
+  <div class="dhelp">Respuestas correctas = Ki ⚡ · 60 Ki = 1 esfera · 7 esferas = ¡aparece el dragón! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+</div>
+<div class="barra">
+  <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
+  <span id="ronda"></span>
+</div>
+<nav class="tabs" role="tablist">
+  <button class="tab on" type="button" data-tab="estudia">1 · Estudia</button>
+  <button class="tab" type="button" data-tab="mide">2 · Mide</button>
+  <button class="tab" type="button" data-tab="clasifica">3 · Clasifica</button>
+  <button class="tab" type="button" data-tab="reto">4 · Reto final</button>
+</nav>
+
+<section class="panel on" id="panel-estudia">
+  <h2>¿Qué es un ángulo?</h2>
+  <div class="figura" id="est-elem"></div>
+  <p>Los elementos de un ángulo son el <b>vértice</b> (el punto donde se juntan) y los dos <b>lados</b>. Su medida se expresa en <b>grados (°)</b> y se mide con el <b>transportador</b>.</p>
+  <div class="caja ojo"><b>¡Ojo!</b> Si alargas los lados, el ángulo <b>no cambia</b>: lo que cuenta es lo <b>abierto</b> que está, no lo largos que son sus lados.</div>
+  <h2>Tipos de ángulos según su medida</h2>
+  <div class="est-grid" id="est-tipos"></div>
+  <h2>Cómo medir y trazar con el transportador</h2>
+  <div class="caja">1.º Pon el <b>centro</b> del transportador justo en el <b>vértice</b>.<br>2.º Coloca un lado sobre el <b>0°</b>.<br>3.º Mira el número por donde pasa el <b>otro lado</b>: esa es la medida. (Para trazar: busca la medida, haz una marca y une el vértice con la marca.)</div>
+</section>
+<section class="panel" id="panel-mide">
+  <h2>Lee el transportador</h2>
+  <p>El lado de abajo está apoyado en el 0°. Busca por qué número pasa el otro lado.</p>
+  <div id="mide"></div>
+</section>
+<section class="panel" id="panel-clasifica">
+  <h2>¿De qué tipo es?</h2>
+  <div id="clas"></div>
+</section>
+<section class="panel" id="panel-reto">
+  <h2>Reto final</h2>
+  <p>Responde todas y pulsa <b>Corregir</b> al final.</p>
+  <div id="reto"></div>
+</section>
+
+<section class="res" id="resultados" aria-labelledby="res-tit">
+  <h2 id="res-tit">Resultados</h2>
+  <div class="rbox rstats">
+    <div class="a"><b id="r-ac">0</b>Aciertos</div>
+    <div class="f"><b id="r-fa">0</b>Fallos</div>
+    <div><b id="r-pc">0%</b>Éxito</div>
+  </div>
+  <div class="rbox rnivel" id="r-nivel"></div>
+  <div class="rbox errores"><h3>Repasa tus errores</h3><div id="r-err"></div></div>
+  <button type="button" class="rbtn otra" id="r-otra">Jugar otra vez</button>
+  <a class="rbtn menu" id="r-menu" href="#">Menú principal</a>
+</section>
+</main>
+<footer>Actividades de repaso para 4.º de Primaria · Matemáticas, unidad 4 · Sesión 1</footer>
+<div class="dmini" id="dmini" aria-hidden="true"><span>🐉</span><span class="ms" id="miniS"></span><span class="mk"><div id="miniK"></div></span><span class="mt" id="miniT"></span></div>
+<div class="summon" id="summon">
+  <div class="drag">🐉</div>
+  <h2>¡Tienes las 7 esferas!</h2>
+  <p style="font-size:20px">El gran dragón aparece… «¡Pide un deseo!»</p>
+  <div class="wishes" id="wishes"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DS_KEY = 'dragonSpheres_mates4_u4_s1';
+const TEMA = 'los ángulos';
+const MENU_HASH = '#/4/matematicas';
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function shuffle(a){ const b = a.slice(); for (let i = b.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const fmt = n => String(Math.round(n * 100) / 100).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const leer = s => { const t = String(s).replace(/[\s'"°″′]|cm|m/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return t === '' ? NaN : Number(t); };
+const igual = (a, b) => Math.abs(a - b) < 1e-9;
+const plano = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Perfecto!', '¡Bravo!', '¡Así se hace!'];
+const EMB = window.parent !== window;
+
+/* ---------- Esferas del dragón ----------
+   Cada acierto da Ki. 60 Ki = 1 esfera. 7 esferas = aparece el dragón y pides un deseo.
+   El progreso se guarda en este navegador. */
+const KI_PER_SPHERE = 60;
+let DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 };
+/* Zona de la ficha que se ve en pantalla (también cuando está dentro de SCB Project) */
+function zonaVisible(){
+  try {
+    const r = window.frameElement.getBoundingClientRect();
+    const tb = window.parent.document.querySelector('.topbar');
+    const sup = tb ? Math.max(0, tb.getBoundingClientRect().bottom) : 0;
+    return { top: Math.max(0, sup - r.top), h: window.parent.innerHeight - Math.max(sup, r.top) };
+  } catch (e) { return null; }
+}
+let tt;
+function toast(m){
+  const t = $('toast'); t.innerHTML = m;
+  const z = EMB && zonaVisible(); if (z){ t.style.position = 'absolute'; t.style.bottom = 'auto'; t.style.top = (z.top + z.h - 90) + 'px'; }
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function confetti(n = 24, em = ['⭐', '🎉', '🌟', '✨', '🔥']){
+  const z = EMB && zonaVisible();
+  for (let i = 0; i < n; i++){
+    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(em);
+    c.style.left = Math.random() * 100 + 'vw'; c.style.top = ((z ? z.top : 0) - 40) + 'px'; c.style.animationDelay = (Math.random() * .6) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 2400);
+  }
+}
+function dsLoad(){ try { const d = JSON.parse(localStorage.getItem(DS_KEY)); if (d) DS = Object.assign(DS, d); } catch (e) {} }
+function dsSave(){ try { localStorage.setItem(DS_KEY, JSON.stringify(DS)); } catch (e) {} }
+function dsRender(nueva){
+  const box = $('spheres'); box.innerHTML = '';
+  for (let i = 1; i <= 7; i++){
+    const e = document.createElement('div');
+    e.className = 'sph' + (i <= DS.spheres ? ' on' : '') + (nueva === i ? ' pop' : '');
+    e.textContent = '★'.repeat(i); e.title = i + (i === 1 ? ' estrella' : ' estrellas');
+    box.appendChild(e);
+  }
+  $('kibarIn').style.width = (DS.ki / KI_PER_SPHERE * 100) + '%';
+  $('kitxt').textContent = `⚡ Ki: ${DS.ki} / ${KI_PER_SPHERE} para la siguiente esfera` + (DS.boost > 0 ? ' · 🔥 ¡KI DOBLE!' : '');
+  $('dstats').textContent = `🐉 Dragones invocados: ${DS.dragons}`;
+  /* mini-barra */
+  $('miniS').innerHTML = Array.from({ length: 7 }, (_, i) => `<span class="m${i < DS.spheres ? ' on' : ''}"></span>`).join('');
+  $('miniK').style.width = (DS.ki / KI_PER_SPHERE * 100) + '%';
+  $('miniT').textContent = `⚡ ${DS.ki}/${KI_PER_SPHERE}` + (DS.boost > 0 ? ' 🔥' : '');
+  if (nueva !== undefined){ const m = $('dmini'); m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); }
+}
+/* Coloca la mini-barra arriba de lo que se ve cuando la barra grande queda fuera de la pantalla */
+function miniColocar(){
+  const m = $('dmini'), bar = document.querySelector('.dbar');
+  const fin = bar.getBoundingClientRect().bottom;
+  let ver = false;
+  if (EMB){
+    const z = zonaVisible(); if (!z) return;
+    m.style.position = 'absolute'; m.style.top = (z.top + 8) + 'px';
+    ver = fin < z.top + 4 && z.top + 60 < document.body.offsetHeight;
+  } else {
+    m.style.position = 'fixed'; m.style.top = '8px';
+    ver = fin < 0;
+  }
+  m.classList.toggle('show', ver);
+}
+function miniIniciar(){
+  const op = { passive: true };
+  window.addEventListener('scroll', miniColocar, op); window.addEventListener('resize', miniColocar);
+  if (EMB){
+    try {
+      const P = window.parent;
+      P.addEventListener('scroll', miniColocar, op); P.addEventListener('resize', miniColocar);
+      window.addEventListener('pagehide', () => { try { P.removeEventListener('scroll', miniColocar, op); P.removeEventListener('resize', miniColocar); } catch (e) {} });
+    } catch (e) {}
+  }
+  miniColocar();
+}
+function award(n, el){
+  if (el){
+    const r = el.getBoundingClientRect(), f = document.createElement('div');
+    f.className = 'kifloat'; f.textContent = '+' + (DS.boost > 0 ? n * 2 : n) + ' Ki';
+    f.style.left = (r.left + r.width / 2 - 30) + 'px'; f.style.top = (r.top - 10) + 'px';
+    document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+  }
+  if (DS.boost > 0) n *= 2;
+  DS.ki += n; let ganada = 0;
+  while (DS.ki >= KI_PER_SPHERE && DS.spheres < 7){ DS.ki -= KI_PER_SPHERE; DS.spheres++; ganada = DS.spheres; if (DS.boost > 0) DS.boost--; }
+  if (DS.spheres >= 7) DS.ki = 0;
+  dsSave(); dsRender(ganada);
+  if (ganada){
+    if (DS.spheres >= 7) setTimeout(summon, 900);
+    else { toast(`🟠 ¡Has encontrado la esfera de ${ganada} ${ganada === 1 ? 'estrella' : 'estrellas'}! (${DS.spheres}/7)`); confetti(12, ['⭐', '✨']); }
+  }
+}
+const WISHES = [
+  '🧠 ¡Quiero ser campeón de la geometría!',
+  '⏰ Cinco minutos más de descanso (pregunta en casa 😉)',
+  '🍕 Una cena especial esta noche (pregunta en casa 😉)',
+  '⚡ ¡Ki doble para las próximas 2 esferas!'
+];
+function summon(){
+  const o = $('summon');
+  const z = EMB && zonaVisible();
+  if (z){ o.style.position = 'absolute'; o.style.bottom = 'auto'; o.style.top = z.top + 'px'; o.style.height = z.h + 'px'; }
+  o.classList.add('show');
+  const w = $('wishes'); w.innerHTML = '';
+  WISHES.forEach((t, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+    b.onclick = () => {
+      DS.spheres = 0; DS.ki = 0; DS.dragons++; if (i === WISHES.length - 1) DS.boost = 2;
+      dsSave(); dsRender(); o.classList.remove('show');
+      confetti(40, ['⭐', '🟠', '✨', '🐉']);
+      toast('🐉 «¡Tu deseo se ha cumplido!» Las esferas se dispersan… ¡búscalas otra vez!');
+    };
+    w.appendChild(b);
+  });
+  for (let i = 0; i < 10; i++){ const b = document.createElement('div'); b.className = 'bolt'; b.textContent = '⚡'; b.style.left = Math.random() * 100 + 'vw'; b.style.top = ((z ? z.top : 0) - 40) + 'px'; b.style.animationDelay = Math.random() * .8 + 's'; document.body.appendChild(b); setTimeout(() => b.remove(), 2400); }
+}
+function pintaReset(){
+  $('dsResetBox').innerHTML = '<button type="button" id="dsReset">reiniciar</button>';
+  $('dsReset').onclick = () => {
+    $('dsResetBox').innerHTML = '¿Seguro? <button type="button" id="dsSi">Sí, borrar todo</button> <button type="button" id="dsNo">No</button>';
+    $('dsSi').onclick = () => { DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 }; dsSave(); dsRender(); pintaReset(); };
+    $('dsNo').onclick = pintaReset;
+  };
+}
+
+/* ---------- Resultados y clasificación saiyan ----------
+   Cada pregunta cuenta una sola vez: acierto si sale bien a la primera, fallo si no. */
+const IMG = 'img/saiyan/';
+const NIVELES = [
+  { n: 'Humano normal', de: 0, a: 20, emo: '🧑', msg: '¡Todos empezamos aquí! Repasa y vuelve a intentarlo.' },
+  { n: 'Guerrero Z', de: 20, a: 40, emo: '🥋', msg: 'Ya has empezado a entrenar. ¡Sigue así!' },
+  { n: 'Super Saiyan', de: 40, a: 55, img: '01_super_saiyan.jpg', msg: '¡Has despertado tu poder!' },
+  { n: 'Super Saiyan 2', de: 55, a: 65, img: '02_super_saiyan_2.jpg', msg: 'Tu poder sigue creciendo.' },
+  { n: 'Super Saiyan 3', de: 65, a: 75, img: '03_super_saiyan_3.jpg', msg: '¡Qué nivel! Ya casi lo dominas.' },
+  { n: 'Super Saiyan Full Power', de: 75, a: 85, img: '04_super_saiyan_full_power.jpg', msg: '¡Fuerza total! Muy pocos errores.' },
+  { n: 'Super Saiyan Dios', de: 85, a: 95, img: '05_super_saiyan_dios.jpg', msg: '¡Eres una leyenda! Dominas ' },
+  { n: 'Super Saiyan Blue', de: 95, a: 100, img: '06_super_saiyan_blue.jpg', msg: '¡Nivel máximo! Dominas ' }
+];
+let RES = { ac: 0, fa: 0, err: [] };
+function registrar(ok, pregunta, correcta, respuesta){
+  if (ok) RES.ac++;
+  else { RES.fa++; RES.err.push({ q: plano(pregunta), ok: plano(correcta), tu: plano(respuesta || '(sin responder)') }); }
+  pintaResultados();
+}
+function nivelDe(pc){ let k = 0; NIVELES.forEach((l, i) => { if (pc >= l.de) k = i; }); return k; }
+function icono(l){ return l.img ? `<img src="${IMG + l.img}" alt="">` : `<span class="emo" aria-hidden="true">${l.emo}</span>`; }
+function pintaResultados(){
+  const tot = RES.ac + RES.fa, pc = tot ? Math.round(RES.ac / tot * 100) : 0;
+  $('r-ac').textContent = RES.ac; $('r-fa').textContent = RES.fa; $('r-pc').textContent = pc + '%';
+  const k = nivelDe(pc), l = NIVELES[k];
+  const msg = tot ? (l.msg.endsWith(' ') ? l.msg + TEMA + '.' : l.msg) : 'Responde las preguntas de las pestañas y aquí verás tu nivel.';
+  $('r-nivel').innerHTML = `<h3>${l.img ? '' : l.emo + ' '}${l.n}</h3>${l.img && tot ? `<img src="${IMG + l.img}" alt="${l.n}">` : ''}<p>${msg}</p>` +
+    NIVELES.map((x, i) => `<div class="sy${i === k && tot ? ' on' : ''}">${icono(x)}<span>${x.n} — ${x.de}% a ${x.a}%</span></div>`).join('');
+  $('r-err').innerHTML = RES.err.length
+    ? RES.err.map(e => `<div class="err">${e.q} → <span class="ok">${e.ok}</span> <span class="tu">(respondiste: ${e.tu})</span></div>`).join('')
+    : `<p style="text-align:center;color:#666">${tot ? '¡Ningún error! 🎉' : 'Todavía no hay errores.'}</p>`;
+}
+
+/* ---------- Componentes de preguntas ---------- */
+function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+/* Pregunta con huecos numéricos. it = { q, svg?, campos: [{ r, pre?, suf?, w? }], expl, pista?(vals), sol? } */
+function numCard(cont, it, i){
+  const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
+  if (it.svg) card.appendChild(el('div', 'figura', it.svg));
+  const row = el('div', 'paso'); card.appendChild(row);
+  const inps = [];
+  it.campos.forEach(c => {
+    if (c.pre) row.appendChild(el('span', '', c.pre));
+    const inp = el('input', 'num'); inp.inputMode = 'decimal'; inp.autocomplete = 'off'; if (c.w) inp.style.width = c.w + 'px';
+    inp.setAttribute('aria-label', 'Respuesta');
+    row.appendChild(inp); inps.push(inp);
+    if (c.suf) row.appendChild(el('span', '', c.suf));
+  });
+  const btn = el('button', 'comp', 'Comprobar'); btn.type = 'button';
+  const fb = el('p', 'fb');
+  let intentos = 0, hecha = false;
+  btn.onclick = () => {
+    if (hecha) return;
+    let ok = true; const vals = [];
+    inps.forEach((inp, k) => { const v = leer(inp.value); vals.push(v); const g = igual(v, it.campos[k].r); inp.classList.toggle('ok', g); inp.classList.toggle('mal', !g); if (!g) ok = false; });
+    const sol = it.sol || it.campos.map(c => (c.pre || '') + fmt(c.r) + (c.suf || '')).join(' ');
+    if (intentos === 0) registrar(ok, it.q, sol, inps.map((x, k) => (it.campos[k].pre || '') + (x.value || '?') + (it.campos[k].suf || '')).join(' '));
+    if (ok){
+      fb.className = 'fb ok'; fb.innerHTML = `✅ ${pick(PRAISE)} <span class="expl">${it.expl}</span>`;
+      hecha = true; award(intentos === 0 ? 10 : 5, btn);
+    } else {
+      intentos++;
+      fb.className = 'fb mal';
+      fb.innerHTML = `❌ ${it.pista ? it.pista(vals) : 'Revísalo con calma.'}` + (intentos >= 2 ? `<span class="expl">Solución: ${it.expl}</span>` : '');
+    }
+  };
+  card.appendChild(btn); card.appendChild(fb);
+  cont.appendChild(card);
+}
+/* Pregunta de elegir. it = { q, svg?, opts: [html], ok: índice, expl, fijo? } */
+function mcCard(cont, it, i){
+  const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
+  if (it.svg) card.appendChild(el('div', 'figura', it.svg));
+  const orden = it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k));
+  const box = el('div', 'opts'); const fb = el('p', 'fb');
+  let hecha = false;
+  orden.forEach(k => {
+    const b = el('button', 'opt', it.opts[k]); b.type = 'button';
+    b.onclick = () => {
+      if (hecha) return; hecha = true;
+      const ok = k === it.ok;
+      b.classList.add(ok ? 'ok' : 'mal');
+      [...box.children].forEach(x => { if (x.dataset.k == it.ok) x.classList.add('ok'); });
+      registrar(ok, it.q, it.opts[it.ok], it.opts[k]);
+      fb.className = 'fb ' + (ok ? 'ok' : 'mal');
+      fb.innerHTML = (ok ? `✅ ${pick(PRAISE)}` : '❌ La correcta está marcada en verde.') + `<span class="expl">${it.expl}</span>`;
+      if (ok) award(10, b);
+    };
+    b.dataset.k = k; box.appendChild(b);
+  });
+  card.appendChild(box); card.appendChild(fb);
+  cont.appendChild(card);
+}
+function pinta(id, items){ const c = $(id); c.innerHTML = ''; items.forEach((it, i) => (it.opts ? mcCard : numCard)(c, it, i)); }
+/* Reto final con una sola corrección. Mezcla preguntas de número (campos) y de elegir (opts). */
+function reto(id, items){
+  const c = $(id); c.innerHTML = '';
+  const filas = items.map((it, i) => {
+    const row = el('div', 'reto-item', `<p style="margin:0"><span class="nivel n${it.nivel}">${['', 'fácil', 'medio', 'difícil'][it.nivel]}</span><b>${i + 1}.</b> ${it.q}</p>`);
+    if (it.svg) row.appendChild(el('div', 'figura', it.svg));
+    const linea = el('div', it.opts ? 'opts' : 'paso'); row.appendChild(linea);
+    let inps = [], elegido = { k: -1 };
+    if (it.opts){
+      const orden = it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k));
+      orden.forEach(k => {
+        const b = el('button', 'opt', it.opts[k]); b.type = 'button'; b.dataset.k = k;
+        b.onclick = () => { if (row.dataset.fin) return; [...linea.children].forEach(x => x.classList.remove('sel')); b.classList.add('sel'); elegido.k = k; };
+        linea.appendChild(b);
+      });
+    } else {
+      inps = it.campos.map(cp => {
+        if (cp.pre) linea.appendChild(el('span', '', cp.pre));
+        const inp = el('input', 'num'); inp.inputMode = 'decimal'; inp.autocomplete = 'off'; inp.style.width = (cp.w || 80) + 'px';
+        inp.setAttribute('aria-label', 'Respuesta');
+        linea.appendChild(inp); if (cp.suf) linea.appendChild(el('span', '', cp.suf)); return inp;
+      });
+    }
+    const fb = el('p', 'fb'); row.appendChild(fb); c.appendChild(row);
+    return { it, inps, elegido, fb, row, linea };
+  });
+  const btn = el('button', 'comp grande', '✔️ Corregir'); btn.type = 'button';
+  const wrap = el('p'); wrap.style.textAlign = 'center'; wrap.appendChild(btn); c.appendChild(wrap);
+  const res = el('div', 'resultado-reto'); c.appendChild(res);
+  let corregido = false;
+  btn.onclick = () => {
+    if (corregido) return;
+    corregido = true;
+    let ac = 0;
+    filas.forEach(f => {
+      let ok, sol, tu;
+      f.row.dataset.fin = '1';
+      if (f.it.opts){
+        ok = f.elegido.k === f.it.ok;
+        [...f.linea.children].forEach(x => { if (x.dataset.k == f.it.ok) x.classList.add('ok'); else if (x.dataset.k == f.elegido.k) x.classList.add('mal'); });
+        sol = f.it.opts[f.it.ok]; tu = f.elegido.k >= 0 ? f.it.opts[f.elegido.k] : '';
+      } else {
+        ok = true;
+        f.inps.forEach((inp, k) => { const g = igual(leer(inp.value), f.it.campos[k].r); inp.classList.toggle('ok', g); inp.classList.toggle('mal', !g); if (!g) ok = false; });
+        sol = f.it.campos.map(cp => (cp.pre || '') + fmt(cp.r) + (cp.suf || '')).join(' ');
+        tu = f.inps.map((x, k) => (f.it.campos[k].pre || '') + (x.value || '?') + (f.it.campos[k].suf || '')).join(' ');
+      }
+      if (ok){ ac++; f.fb.className = 'fb ok'; f.fb.textContent = '✅ ¡Bien!'; }
+      else { f.fb.className = 'fb mal'; f.fb.innerHTML = `❌ <span class="expl">${f.it.expl}</span>`; }
+      registrar(ok, f.it.q, sol, tu);
+    });
+    let ki = ac * 5; if (ac === items.length){ ki += 20; confetti(); toast(`🏆 ¡${ac} de ${ac}! +20 Ki extra`); } if (ki) award(ki, btn);
+    const p = ac / items.length, est = p >= .99 ? 3 : p >= .66 ? 2 : p >= .5 ? 1 : 0;
+    res.innerHTML = `<span class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</span>${ac} de ${items.length} aciertos<br><span style="font-weight:400">${['¡Ánimo! Repasa la pestaña Estudia y vuelve a intentarlo.', 'Vas por buen camino. Pulsa Nuevas preguntas y prueba otra vez.', '¡Muy bien! Casi lo dominas.', '¡Fantástico! ¡Lo dominas!'][est]}</span>`;
+  };
+}
+
+/* ---------- Dibujos (SVG) ---------- */
+const INK = '#1f2333', NA = '#f0a030', MO = '#5b4b9a', VE = '#2a9d8f', AZ = '#2b7bb9';
+const f1 = n => n.toFixed(1);
+/* Rayos desde un vértice (0° = derecha). arcos = [[desde, hasta, color, radio]], eti = [[ang, radio, texto, color]], recto = [desde, color] */
+function angSVG(rayos, arcos, eti, w, h, ox, oy, largo, recto){
+  let s = '';
+  rayos.forEach(a => { const t = a * Math.PI / 180; s += `<line x1="${ox}" y1="${oy}" x2="${f1(ox + largo * Math.cos(t))}" y2="${f1(oy - largo * Math.sin(t))}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`; });
+  arcos.forEach(([d, a, c, r]) => { const t1 = d * Math.PI / 180, t2 = a * Math.PI / 180; s += `<path d="M${f1(ox + r * Math.cos(t1))} ${f1(oy - r * Math.sin(t1))} A${r} ${r} 0 ${a - d > 180 ? 1 : 0} 0 ${f1(ox + r * Math.cos(t2))} ${f1(oy - r * Math.sin(t2))}" fill="none" stroke="${c}" stroke-width="3.5"/>`; });
+  if (recto){ const [d, c] = recto, t = d * Math.PI / 180, u = [Math.cos(t), -Math.sin(t)], v = [Math.cos(t + Math.PI / 2), -Math.sin(t + Math.PI / 2)], q = 20;
+    s += `<path d="M${f1(ox + u[0] * q)} ${f1(oy + u[1] * q)} L${f1(ox + (u[0] + v[0]) * q)} ${f1(oy + (u[1] + v[1]) * q)} L${f1(ox + v[0] * q)} ${f1(oy + v[1] * q)}" fill="none" stroke="${c}" stroke-width="3.5"/>`; }
+  (eti || []).forEach(([a, r, t, c]) => { const k = a * Math.PI / 180; s += `<text x="${f1(ox + r * Math.cos(k))}" y="${f1(oy - r * Math.sin(k) + 5)}" text-anchor="middle" font-size="15" font-weight="700" fill="${c}">${t}</text>`; });
+  s += `<circle cx="${ox}" cy="${oy}" r="4.5" fill="${MO}"/>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
+}
+/* Transportador con un ángulo de «grados» apoyado en 0° */
+function transportadorSVG(grados, R = 130){
+  const W = 2 * R + 40, H = R + 34, cx = R + 20, cy = R + 14;
+  const P = (a, r) => [f1(cx + r * Math.cos(a * Math.PI / 180)), f1(cy - r * Math.sin(a * Math.PI / 180))];
+  let s = `<path d="M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy} Z" fill="#e7e0fb" fill-opacity=".85" stroke="${MO}" stroke-width="2"/>`;
+  s += `<path d="M${cx - R + 44} ${cy} A${R - 44} ${R - 44} 0 0 1 ${cx + R - 44} ${cy} Z" fill="#fff" stroke="${MO}" stroke-width="1.2"/>`;
+  const [ax, ay] = P(0, R + 12), [bx, by] = P(grados, R + 12);
+  s += `<line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+  for (let a = 0; a <= 180; a += 5){ const l = a % 10 ? 7 : 13, [x1, y1] = P(a, R), [x2, y2] = P(a, R - l); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${MO}" stroke-width="${a % 10 ? 1 : 1.6}"/>`; }
+  for (let a = 0; a <= 180; a += 10){ const [x, y] = P(a, R - 25); s += `<text x="${x}" y="${(+y + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${MO}" stroke="#fff" stroke-width="3" paint-order="stroke">${a}</text>`; }
+  const [rx, ry] = P(0, 30), [qx, qy] = P(grados, 30);
+  s += `<path d="M${rx} ${ry} A30 30 0 0 0 ${qx} ${qy}" fill="none" stroke="${NA}" stroke-width="3.5"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="5" fill="#d9534f"/>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+/* Polígono. pts en unidades (y hacia arriba). op = { esc, pad, fill, lados:[txt], angs:[txt], rectos:[i], puntos, rot } */
+function polySVG(pts, op = {}){
+  const esc = op.esc || 40, pad = op.pad || 30;
+  if (op.rot){ const t = op.rot * Math.PI / 180; pts = pts.map(([x, y]) => [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)]); }
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const mx = Math.min(...xs), My = Math.max(...ys);
+  const px = pad + (op.lados ? 22 : 0);
+  const P = pts.map(([x, y]) => [px + (x - mx) * esc, pad + (My - y) * esc]);
+  const W = (Math.max(...xs) - mx) * esc + 2 * px, H = (My - Math.min(...ys)) * esc + 2 * pad;
+  const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length;
+  let s = `<polygon points="${P.map(p => p.map(f1).join(',')).join(' ')}" fill="${op.fill || '#ffe28a'}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (op.diags) P.forEach((a, i) => P.forEach((b, j) => { if (j > i + 1 && !(i === 0 && j === P.length - 1)) s += `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="#d9534f" stroke-width="2" stroke-dasharray="5 4"/>`; }));
+  const n = P.length, uni = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+  (op.angs || []).forEach((t, i) => {
+    if (!t) return;
+    const V = P[i], u = uni(V, P[(i + 1) % n]), v = uni(V, P[(i + n - 1) % n]);
+    const b = uni([0, 0], [u[0] + v[0], u[1] + v[1]]);
+    if ((op.rectos || []).includes(i)){ const q = 14; s += `<path d="M${f1(V[0] + u[0] * q)} ${f1(V[1] + u[1] * q)} L${f1(V[0] + (u[0] + v[0]) * q)} ${f1(V[1] + (u[1] + v[1]) * q)} L${f1(V[0] + v[0] * q)} ${f1(V[1] + v[1] * q)}" fill="none" stroke="#d9534f" stroke-width="2.5"/>`; }
+    else { const r = 18, sw = (u[0] * v[1] - u[1] * v[0]) > 0 ? 1 : 0; s += `<path d="M${f1(V[0] + u[0] * r)} ${f1(V[1] + u[1] * r)} A${r} ${r} 0 0 ${sw} ${f1(V[0] + v[0] * r)} ${f1(V[1] + v[1] * r)}" fill="none" stroke="#d9534f" stroke-width="2.5"/>`; }
+    let d = Math.min(46, 30 / Math.max(.45, Math.sin(Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1]))) / 2)));
+    if ((op.rectos || []).includes(i)) d = 36;
+    s += `<text x="${f1(V[0] + b[0] * d)}" y="${f1(V[1] + b[1] * d + 5)}" text-anchor="middle" font-size="14" font-weight="800" fill="#b02a2a">${t}</text>`;
+  });
+  const area2 = P.reduce((a, p, i) => a + p[0] * P[(i + 1) % n][1] - P[(i + 1) % n][0] * p[1], 0);
+  (op.lados || []).forEach((t, i) => {
+    if (!t) return;
+    const A = P[i], B = P[(i + 1) % n], mxp = (A[0] + B[0]) / 2, myp = (A[1] + B[1]) / 2;
+    let nx = -(B[1] - A[1]), ny = B[0] - A[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+    if (area2 > 0){ nx = -nx; ny = -ny; }
+    s += `<text x="${f1(mxp + nx * (16 + 12 * Math.abs(nx)))}" y="${f1(myp + ny * 16 + 5)}" text-anchor="middle" font-size="14" font-weight="800" fill="${AZ}">${t}</text>`;
+  });
+  if (op.puntos) P.forEach(p => { s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="4" fill="${MO}"/>`; });
+  return `<svg width="${f1(W)}" height="${f1(H)}" viewBox="0 0 ${f1(W)} ${f1(H)}" aria-hidden="true">${s}</svg>`;
+}
+/* Cuadrícula con figuras. figs = [{ pts (en cuadritos, y hacia abajo), fill }], celdas/medios para áreas */
+function cuadriculaSVG(cols, filas, op = {}){
+  const c = op.c || 26, W = cols * c + 2, H = filas * c + 2;
+  let s = `<rect x="1" y="1" width="${cols * c}" height="${filas * c}" fill="#fff"/>`;
+  (op.celdas || []).forEach(([x, y]) => { s += `<rect x="${1 + x * c}" y="${1 + y * c}" width="${c}" height="${c}" fill="${op.fill || '#ffd966'}"/>`; });
+  (op.medios || []).forEach(([x, y, k]) => {
+    const tl = [x, y], tr = [x + 1, y], bl = [x, y + 1], br = [x + 1, y + 1];
+    const tri = { tl: [tl, tr, bl], tr: [tr, br, tl], bl: [bl, tl, br], br: [br, bl, tr] }[k];
+    s += `<polygon points="${tri.map(([a, b]) => (1 + a * c) + ',' + (1 + b * c)).join(' ')}" fill="${op.fill2 || op.fill || '#ffd966'}"/>`;
+  });
+  for (let i = 0; i <= cols; i++) s += `<line x1="${1 + i * c}" y1="1" x2="${1 + i * c}" y2="${1 + filas * c}" stroke="#9ccbe8" stroke-width="1"/>`;
+  for (let j = 0; j <= filas; j++) s += `<line x1="1" y1="${1 + j * c}" x2="${1 + cols * c}" y2="${1 + j * c}" stroke="#9ccbe8" stroke-width="1"/>`;
+  (op.medios || []).forEach(([x, y, k]) => {
+    const d = { tl: [[x + 1, y], [x, y + 1]], br: [[x + 1, y], [x, y + 1]], tr: [[x, y], [x + 1, y + 1]], bl: [[x, y], [x + 1, y + 1]] }[k];
+    s += `<line x1="${1 + d[0][0] * c}" y1="${1 + d[0][1] * c}" x2="${1 + d[1][0] * c}" y2="${1 + d[1][1] * c}" stroke="#b07d00" stroke-width="1.5"/>`;
+  });
+  (op.figs || []).forEach(f => { s += `<polygon points="${f.pts.map(([a, b]) => (1 + a * c) + ',' + (1 + b * c)).join(' ')}" fill="${f.fill || '#f6b73c'}" fill-opacity=".9" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`; if (f.txt) { const mx = f.pts.reduce((a, p) => a + p[0], 0) / f.pts.length, my = f.pts.reduce((a, p) => a + p[1], 0) / f.pts.length; s += `<text x="${1 + mx * c}" y="${1 + my * c + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="${INK}">${f.txt}</text>`; } });
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+
+/* ---------- Pestañas, rondas y arranque ---------- */
+document.querySelectorAll('.tab').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + b.dataset.tab));
+    miniColocar();
+  };
+});
+let ronda = 0;
+function nuevaRonda(){ ronda++; $('ronda').textContent = `Ronda ${ronda}`; renderAll(); }
+function arrancar(){
+  $('btn-nuevas').onclick = () => { nuevaRonda(); toast('🎲 ¡Preguntas nuevas!'); };
+  $('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados(); nuevaRonda(); window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} toast('🎲 ¡A por otra ronda!'); };
+  $('r-menu').onclick = e => {
+    e.preventDefault();
+    try { if (EMB){ window.parent.location.hash = MENU_HASH; return; } } catch (x) {}
+    location.href = '../index.html' + MENU_HASH;
+  };
+  dsLoad(); dsRender(); pintaReset(); pintaResultados(); nuevaRonda(); miniIniciar();
+  /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+  function avisar(){ if (!EMB) return; window.parent.postMessage({ scbHeight: document.body.offsetHeight }, '*'); miniColocar(); }
+  if ('ResizeObserver' in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener('load', avisar); avisar();
+}
+
+
+const TIPOS = ['Agudo', 'Recto', 'Obtuso', 'Llano'];
+const tipoDe = g => g < 90 ? 0 : g === 90 ? 1 : g < 180 ? 2 : 3;
+const EXPL_T = ['menos de 90°: es <b>agudo</b>', 'exactamente 90°: es <b>recto</b>', 'más de 90° y menos de 180°: es <b>obtuso</b>', '180°: es <b>llano</b> (sus lados forman una línea recta)'];
+function dibujo(g, rot){
+  const r = rot || 0;
+  return angSVG([r, r + g], g === 90 ? [] : [[r, r + g, NA, 30]], [], 230, 230, 115, 115, 100, g === 90 ? [r, '#d9534f'] : null);
+}
+function gTipo(t){ return [rnd(2, 8) * 10 + pick([0, 0, 5]), 90, rnd(10, 17) * 10 + pick([0, 5]), 180][t]; }
+function itemMide(R){
+  const g = pick([rnd(2, 17) * 10, rnd(2, 17) * 10, rnd(4, 34) * 5]);
+  return { q: 'Mira el transportador. ¿Cuánto mide el ángulo?', svg: transportadorSVG(g, R), campos: [{ r: g, suf: '°' }],
+    expl: `Mide ${g}°. Tiene ${EXPL_T[tipoDe(g)]}.`,
+    pista: v => isNaN(v[0]) ? 'Escribe un número.' : Math.abs(v[0] - g) <= 10 ? '¡Casi! Fíjate bien en las rayitas: cada raya pequeña son 5°.' : 'Busca el número que está justo donde pasa el lado inclinado, empezando a contar desde 0.' };
+}
+function itemDibujo(){
+  const t = rnd(0, 3), g = gTipo(t);
+  return { q: '¿De qué tipo es este ángulo?', svg: dibujo(g, pick([0, 0, 25, 60, 150, 200, 250])), opts: TIPOS, ok: t, fijo: true, expl: `Mide ${g}°: ${EXPL_T[t]}.` };
+}
+function itemMedida(){
+  const g = pick([rnd(1, 8) * 10 + 5, 89, 91, 90, 180, rnd(10, 17) * 10, rnd(1, 8) * 10]);
+  return { q: `Un ángulo mide <b>${g}°</b>. ¿De qué tipo es?`, opts: TIPOS, ok: tipoDe(g), fijo: true, expl: `${g}° es ${EXPL_T[tipoDe(g)]}.` };
+}
+const CONCEPTOS = [
+  { q: 'Si alargas mucho los lados de un ángulo, su medida…', opts: ['Aumenta', 'Disminuye', 'No cambia'], ok: 2, fijo: true, expl: 'La medida de un ángulo depende de lo abierto que está, no de lo largos que son sus lados.' },
+  { q: 'Doblas por la mitad un ángulo <b>llano</b>. ¿Qué ángulos te salen?', opts: ['Dos agudos', 'Dos rectos', 'Dos obtusos'], ok: 1, fijo: true, expl: 'La mitad de 180° son 90°: dos ángulos rectos.' },
+  { q: 'Doblas por la mitad un ángulo <b>obtuso</b>. ¿Qué ángulos te salen?', opts: ['Agudos', 'Rectos', 'Obtusos'], ok: 0, fijo: true, expl: 'Un obtuso mide menos de 180°, así que su mitad mide menos de 90°: son agudos.' },
+  { q: '¿Con qué instrumento medimos los ángulos?', opts: ['Con la regla', 'Con el transportador', 'Con el compás'], ok: 1, fijo: true, expl: 'Los ángulos se miden en grados con el transportador.' },
+  { q: '¿Dónde se coloca el centro del transportador para medir un ángulo?', opts: ['En el vértice', 'En la punta de un lado', 'En cualquier sitio'], ok: 0, fijo: true, expl: 'El centro va justo en el vértice y un lado sobre el 0°.' }
+];
+function itemSuma(){
+  const a = rnd(2, 8) * 10, b = rnd(1, 5) * 10;
+  return { q: `Trazas un ángulo de <b>${a}°</b> y, pegado a él (compartiendo un lado), otro de <b>${b}°</b>. ¿Cuánto mide el ángulo grande que se forma?`,
+    svg: angSVG([0, a, a + b], [[0, a, NA, 46], [a, a + b, MO, 32]], [[a / 2, 66, a + '°', NA], [a + b / 2, 52, b + '°', MO]], 200, 150, 50, 135, 120),
+    campos: [{ r: a + b, suf: '°' }], expl: `${a}° + ${b}° = <b>${a + b}°</b>.`, pista: () => 'Suma los dos ángulos.' };
+}
+function itemFrontera(){ const g = pick([89, 91, 179]); return { q: `Un ángulo mide <b>${g}°</b>. ¿De qué tipo es?`, opts: TIPOS, ok: tipoDe(g), fijo: true, expl: `${g}° es ${EXPL_T[tipoDe(g)]}.` }; }
+function renderAll(){
+  $('est-elem').innerHTML = angSVG([0, 35], [[0, 35, NA, 40]], [], 260, 150, 50, 125, 190)
+  $('est-elem').insertAdjacentHTML('beforeend', '<div style="align-self:center;margin-left:8px;font-weight:700"><span style="color:#5b4b9a">● vértice</span><br>── lados</div>');
+  $('est-tipos').innerHTML = [[40, 'Agudo', 'menos de 90°'], [90, 'Recto', '90°'], [130, 'Obtuso', 'más de 90°'], [180, 'Llano', '180°']].map(([g, n, d]) =>
+    `<div class="card-ej">${g === 180 ? angSVG([0, 180], [[0, 180, NA, 30]], [], 200, 70, 100, 55, 90) : angSVG([0, g], g === 90 ? [] : [[0, g, NA, 30]], [], 170, 110, g > 90 ? 100 : 30, 100, 90, g === 90 ? [0, '#d9534f'] : null)}<br><b>${n}</b><br>${d}</div>`).join('');
+  pinta('mide', [itemMide(), itemMide(), itemMide(), itemMide()]);
+  pinta('clas', [itemDibujo(), itemDibujo(), itemDibujo(), itemMedida(), itemMedida(), Object.assign({}, pick(CONCEPTOS))]);
+  reto('reto', [
+    Object.assign(itemMide(110), { nivel: 1 }),
+    Object.assign(itemMedida(), { nivel: 1 }),
+    Object.assign(itemDibujo(), { nivel: 1 }),
+    Object.assign(itemSuma(), { nivel: 2 }),
+    Object.assign(itemFrontera(), { nivel: 2 }),
+    Object.assign({}, pick(CONCEPTOS), { nivel: 3 })
+  ]);
+}
+
+arrancar();
+</script>
+</body>
+</html>
