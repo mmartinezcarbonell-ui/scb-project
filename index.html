@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    // En móviles la pradera es una imagen fija: carga antes, no gasta batería y no parpadea
+    (function () {
+      var mq = '(max-width: 640px), (pointer: coarse) and (max-height: 500px)';
+      if (window.matchMedia && window.matchMedia(mq).matches) document.documentElement.classList.add('pradera-fija');
+    })();
+  </script>
+  <link rel="preload" as="image" type="image/webp" href="img/pradera-mediodia-movil.webp" media="(max-width: 640px)" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     /* ===== Base (sin dependencias externas: funciona sin conexión) ===== */
@@ -404,6 +412,23 @@
     /* Dentro de una unidad: la pradera se desvanece y queda el fondo de trabajo */
     body.mode-trabajo #meadow-canvas { opacity: 0; pointer-events: none; }
 
+    /* Móviles: imagen fija de la pradera a mediodía en lugar de la animación */
+    #meadow-static { display: none; }
+    html.pradera-fija #meadow-canvas { display: none; }
+    html.pradera-fija #meadow-static {
+      display: block;
+      position: fixed; inset: 0; z-index: 0;
+      background: #5ea5e6 url('img/pradera-mediodia-movil.jpg') center bottom / cover no-repeat;
+      background-image: image-set(url('img/pradera-mediodia-movil.webp') type('image/webp'), url('img/pradera-mediodia-movil.jpg') type('image/jpeg'));
+      transition: opacity 0.9s ease;
+    }
+    html.pradera-fija body.mode-trabajo #meadow-static { opacity: 0; }
+    /* Sin animación no tienen sentido el panel de clima ni el botón de ocultar */
+    html.pradera-fija .m-topbar,
+    html.pradera-fija #control-panel { display: none; }
+    html.pradera-fija .m-welcome { top: calc(env(safe-area-inset-top, 0px) + 48px); }
+    @media (prefers-reduced-motion: reduce) { html.pradera-fija #meadow-static { transition: none; } }
+
     body.shell-enter #app-shell { animation: shell-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @keyframes shell-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -416,6 +441,7 @@
 <body class="mode-portada">
   <!-- Pradera Viva: fondo animado de la portada y de los menús -->
     <canvas id="meadow-canvas" role="img" aria-label="Pradera manchega animada, sincronizada con el sol y las estaciones de Alcázar de San Juan"></canvas>
+  <div id="meadow-static" aria-hidden="true"></div>
   <div id="meadow-veil" aria-hidden="true"></div>
 
   <div id="meadow-ui">
@@ -537,6 +563,12 @@
      */
     (() => {
       'use strict';
+
+      // En móviles se usa la imagen fija: no se crea nada de la animación
+      if (document.documentElement.classList.contains('pradera-fija')) {
+        window.Pradera = { setMode() {} };
+        return;
+      }
 
       // =========================================================================
       // 1. COORDENADAS Y UTILIDADES
