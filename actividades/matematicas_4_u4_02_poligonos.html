@@ -136,7 +136,7 @@ footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
   <div class="spheres" id="spheres"></div>
   <div class="kibar"><div id="kibarIn"></div></div>
   <div class="kitxt" id="kitxt"></div>
-  <div class="dhelp">Acierto a la primera = <b id="kiq">?</b> Ki ⚡ · 60 Ki = 1 esfera · ¡Si aciertas todas las preguntas de la ficha consigues las 7 esferas! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+  <div class="dhelp">Acierto a la primera = <b id="kiq">?</b> Ki ⚡ · 60 Ki = 1 esfera · ¡Si aciertas todas las preguntas de la ficha consigues las 7 esferas! · Las bolas empiezan de cero en cada ronda. <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
 </div>
 <div class="barra">
   <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
@@ -244,8 +244,25 @@ function confetti(n = 24, em = ['⭐', '🎉', '🌟', '✨', '🔥']){
     document.body.appendChild(c); setTimeout(() => c.remove(), 2400);
   }
 }
-function dsLoad(){ try { const d = JSON.parse(localStorage.getItem(DS_KEY)); if (d) DS = Object.assign(DS, d); } catch (e) {} }
-function dsSave(){ try { localStorage.setItem(DS_KEY, JSON.stringify(DS)); } catch (e) {} }
+/* Las bolas y el Ki empiezan de cero en cada ficha y en cada ronda.
+   Lo que se acumula es de toda la unidad: dragones invocados y mejor nivel saiyan de cada ficha. */
+const UNI_KEY = 'scbUnidad_' + (DS_KEY.indexOf('mates4') >= 0 ? 'mates4_u4' : 'mates6_u4');
+const FICHA = DS_KEY;
+let UNI = { dragones: 0, mejor: {} };
+function uniRefresh(){ try { const u = JSON.parse(localStorage.getItem(UNI_KEY)); if (u) UNI = Object.assign({ dragones: 0, mejor: {} }, u); } catch (e) {} }
+function dsLoad(){
+  uniRefresh();
+  /* Los dragones que se consiguieron antes en esta ficha pasan una sola vez al contador de la unidad */
+  try { const d = JSON.parse(localStorage.getItem(DS_KEY)); if (d && d.dragons && !d.migrado){ UNI.dragones += d.dragons; d.migrado = true; localStorage.setItem(DS_KEY, JSON.stringify(d)); dsSave(); } } catch (e) {}
+}
+function dsSave(){ try { localStorage.setItem(UNI_KEY, JSON.stringify(UNI)); } catch (e) {} }
+function empiezaFicha(){ DS.ki = 0; DS.spheres = 0; DS.boost = 0; dsRender(); }
+function guardaNivel(){
+  const tot = RES.ac + RES.fa; if (!tot) return;
+  const k = nivelDe(Math.round(RES.ac / tot * 100));
+  uniRefresh();
+  if (UNI.mejor[FICHA] === undefined || k > UNI.mejor[FICHA]){ UNI.mejor[FICHA] = k; dsSave(); pintaResultados(); }
+}
 function dsRender(nueva){
   const box = $('spheres'); box.innerHTML = '';
   for (let i = 1; i <= 7; i++){
@@ -256,7 +273,7 @@ function dsRender(nueva){
   }
   $('kibarIn').style.width = (DS.ki / KI_PER_SPHERE * 100) + '%';
   $('kitxt').textContent = `⚡ Ki: ${DS.ki} / ${KI_PER_SPHERE} para la siguiente esfera` + (DS.boost > 0 ? ' · 🔥 ¡KI DOBLE!' : '');
-  $('dstats').textContent = `🐉 Dragones invocados: ${DS.dragons}`;
+  $('dstats').textContent = `🐉 Dragones en la unidad: ${UNI.dragones}`;
   /* mini-barra */
   $('miniS').innerHTML = Array.from({ length: 7 }, (_, i) => `<span class="m${i < DS.spheres ? ' on' : ''}"></span>`).join('');
   $('miniK').style.width = (DS.ki / KI_PER_SPHERE * 100) + '%';
@@ -311,7 +328,7 @@ const WISHES = [
   '🧠 ¡Quiero ser campeón de la geometría!',
   '⏰ Cinco minutos más de descanso (pregunta en casa 😉)',
   '🍕 Una cena especial esta noche (pregunta en casa 😉)',
-  '⚡ ¡Ki doble para las próximas 2 esferas!'
+  '🏆 ¡Quiero ser el guerrero más fuerte de la unidad!'
 ];
 function summon(){
   const o = $('summon');
@@ -322,7 +339,7 @@ function summon(){
   WISHES.forEach((t, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
     b.onclick = () => {
-      DS.spheres = 0; DS.ki = 0; DS.dragons++; if (i === WISHES.length - 1) DS.boost = 2;
+      DS.spheres = 0; DS.ki = 0; uniRefresh(); UNI.dragones++;
       dsSave(); dsRender(); o.classList.remove('show');
       confetti(40, ['⭐', '🟠', '✨', '🐉']);
       toast('🐉 «¡Tu deseo se ha cumplido!» Las esferas se dispersan… ¡búscalas otra vez!');
@@ -362,6 +379,11 @@ function registrar(ok, pregunta, correcta, respuesta){
 function nivelDe(pc){ let k = 0; NIVELES.forEach((l, i) => { if (pc >= l.de) k = i; }); return k; }
 function icono(l){ return l.img ? `<img src="${IMG + l.img}" alt="">` : `<span class="emo" aria-hidden="true">${l.emo}</span>`; }
 function pintaResultados(){
+  pintaResultadosBase();
+  const m = UNI.mejor[FICHA];
+  if (m !== undefined) $('r-nivel').insertAdjacentHTML('afterbegin', `<p style="margin:0 0 8px;font-weight:700;color:#5b4b9a">🏅 Tu mejor nivel en esta ficha: ${NIVELES[m].n}</p>`);
+}
+function pintaResultadosBase(){
   const tot = RES.ac + RES.fa, pc = tot ? Math.round(RES.ac / tot * 100) : 0;
   $('r-ac').textContent = RES.ac; $('r-fa').textContent = RES.fa; $('r-pc').textContent = pc + '%';
   const k = nivelDe(pc), l = NIVELES[k];
@@ -488,7 +510,7 @@ function reto(id, items){
       else { f.fb.className = 'fb mal'; f.fb.innerHTML = `❌ <span class="expl">${f.it.expl}</span>`; }
       registrar(ok, f.it.q, sol, tu);
     });
-    let ki = ac * KI_Q; if (ac === items.length){ confetti(); toast(`🏆 ¡${ac} de ${ac}! ¡Pleno!`); } if (ki) award(ki, btn);
+    guardaNivel(); let ki = ac * KI_Q; if (ac === items.length){ confetti(); toast(`🏆 ¡${ac} de ${ac}! ¡Pleno!`); } if (ki) award(ki, btn);
     const p = ac / items.length, est = p >= .99 ? 3 : p >= .66 ? 2 : p >= .5 ? 1 : 0;
     res.innerHTML = `<span class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</span>${ac} de ${items.length} aciertos<br><span style="font-weight:400">${['¡Ánimo! Repasa la pestaña Estudia y vuelve a intentarlo.', 'Vas por buen camino. Pulsa Nuevas preguntas y prueba otra vez.', '¡Muy bien! Casi lo dominas.', '¡Fantástico! ¡Lo dominas!'][est]}</span>`;
   };
@@ -589,7 +611,7 @@ document.querySelectorAll('.tab').forEach(b => {
 let ronda = 0;
 /* Reparto de Ki: todas las preguntas de una ronda bien a la primera = 7 esferas (7 × 60 Ki) */
 function repartoKi(){ KI_Q = Math.ceil(KI_PER_SPHERE * 7 / Math.max(1, NQ)); const k = document.getElementById('kiq'); if (k) k.textContent = KI_Q; }
-function nuevaRonda(){ ronda++; $('ronda').textContent = `Ronda ${ronda}`; NQ = 0; renderAll(); repartoKi(); }
+function nuevaRonda(){ empiezaFicha(); ronda++; $('ronda').textContent = `Ronda ${ronda}`; NQ = 0; renderAll(); repartoKi(); }
 function arrancar(){
   $('btn-nuevas').onclick = () => { nuevaRonda(); toast('🎲 ¡Preguntas nuevas!'); };
   $('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados(); nuevaRonda(); window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} toast('🎲 ¡A por otra ronda!'); };
