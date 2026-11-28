@@ -99,6 +99,15 @@ const CATALOG = {
         { id: "gramatica", title: "Gramática: numerales e indefinidos", temas: "También repasa demostrativos y posesivos", web: "demostrativos-posesivos-numerales-6p.html" },
       ],
     },
+    {
+      id: "4",
+      title: "Pronombres personales y acentuación de interrogativos y exclamativos",
+      store: "scbUnidad_lengua6_u4",
+      items: [
+        ses(1, "Los pronombres personales (I)", "Qué son · 1.ª, 2.ª y 3.ª persona · tú/tu, mí/mi, él/el",
+          "lengua_6_u4_01_pronombres_personales.html", "lengua_6_u4_01_pronombres_personales_imprimible.html", "dragonSpheres_lengua6_u4_s1"),
+      ],
+    },
   ],
 
   "6/matematicas": [
