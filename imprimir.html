@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imprimir fichas · SCB Project</title>
+<style>
+@page { size: A4; margin: 0; }
+body { margin: 0; background: #e9e6df; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: #1d2733; }
+.aviso { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 14px; background: #fff; border-bottom: 1px solid #e6e0d2; text-align: center; }
+.aviso p { margin: 0; width: 100%; color: #56606d; font-size: 15px; }
+.aviso button { font: inherit; font-weight: 800; font-size: 17px; border: 0; border-radius: 12px; padding: 12px 22px; min-height: 48px; background: #1d2733; color: #fff; cursor: pointer; }
+.aviso button:disabled { opacity: .5; cursor: wait; }
+#docs { padding: 16px 0; }
+.doc { display: block; overflow-x: auto; }
+@media print {
+  body { background: #fff; }
+  .aviso { display: none; }
+  #docs { padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">
+  <strong id="estado">Preparando las fichas…</strong>
+  <button type="button" id="imprimir" disabled>Imprimir</button>
+  <p>Hojas A4. En la ventana de impresión, elige escala 100 % y activa «Gráficos de fondo» para que salgan los colores.</p>
+</div>
+<div id="docs"></div>
+<script>
+/* Junta varias fichas para imprimirlas de una vez.
+   ?modo=ficha (solo fichas) | sol (solo soluciones) | todo
+   &f=archivo1.html,archivo2.html (archivos de la carpeta actividades/) */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var modo = q.get("modo") === "sol" ? "sol" : q.get("modo") === "todo" ? "todo" : "ficha";
+  var files = (q.get("f") || "").split(",").filter(function (f) { return /^[a-z0-9_\-]+\.html$/i.test(f); });
+  var docs = document.getElementById("docs"), estado = document.getElementById("estado"), btn = document.getElementById("imprimir");
+  var fuentes = {};
+  btn.addEventListener("click", function () { window.print(); });
+  if (!files.length) { estado.textContent = "No hay fichas que imprimir."; return; }
+  Promise.all(files.map(function (f) {
+    return fetch("actividades/" + f).then(function (r) { if (!r.ok) throw new Error(f); return r.text(); });
+  })).then(function (textos) {
+    textos.forEach(function (html) {
+      var d = new DOMParser().parseFromString(html, "text/html");
+      /* Las fuentes tienen que cargarse en el documento principal */
+      d.querySelectorAll('link[rel="stylesheet"]').forEach(function (l) {
+        var href = l.getAttribute("href");
+        if (/^https:\/\/fonts\.googleapis\.com\//.test(href) && !fuentes[href]) {
+          fuentes[href] = true;
+          var n = document.createElement("link"); n.rel = "stylesheet"; n.href = href; document.head.appendChild(n);
+        }
+      });
+      var css = Array.prototype.map.call(d.querySelectorAll("style"), function (s) { return s.textContent; }).join("\n");
+      var pages = Array.prototype.filter.call(d.querySelectorAll(".page"), function (p) {
+        var sol = p.classList.contains("sol");
+        return modo === "todo" || (modo === "sol" ? sol : !sol);
+      });
+      if (!pages.length) return;
+      /* Cada ficha va en su propia sombra para que sus estilos no se mezclen con los de las demás */
+      var host = document.createElement("div"); host.className = "doc";
+      var root = host.attachShadow({ mode: "open" });
+      var st = document.createElement("style"); st.textContent = css + "\n.page{margin:0 auto 24px}@media print{.page{margin:0}}";
+      root.appendChild(st);
+      pages.forEach(function (p) { root.appendChild(document.importNode(p, true)); });
+      docs.appendChild(host);
+    });
+    var n = docs.children.length;
+    estado.textContent = n ? (modo === "sol" ? "Soluciones listas" : "Fichas listas") + " (" + n + ")" : "No hay páginas que imprimir.";
+    btn.disabled = !n;
+    if (n) (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(function () { window.print(); }, 400); });
+  }).catch(function () {
+    estado.textContent = "No se han podido cargar las fichas. Comprueba la conexión y vuelve a intentarlo.";
+  });
+})();
+</script>
+</body>
+</html>
