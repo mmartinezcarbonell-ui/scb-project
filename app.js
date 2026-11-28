@@ -640,6 +640,11 @@ document.getElementById("btn-home").addEventListener("click", () => {
 
 document.getElementById("btn-back").addEventListener("click", () => {
   const p = getParts();
+  /* Desde la lista de cursos se vuelve a la pradera de la portada */
+  if (p.length === 0) {
+    location.hash = "#";
+    return;
+  }
   /* De una actividad se vuelve a la unidad; de la ficha impresa, a la zona de adultos */
   const parent = p.length === 5 ? [...p.slice(0, 3), "adultos"] : p.length === 4 ? p.slice(0, 3) : p.slice(0, -1);
   location.hash = "#/" + parent.join("/");

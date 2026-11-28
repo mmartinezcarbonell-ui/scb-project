@@ -3,40 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
   <title>SCB Project · Actividades para Primaria</title>
   <meta name="description" content="SCB Project: actividades interactivas y fichas imprimibles para Primaria." />
-  <script>
-    // Enlaces antiguos (scbproject.org/#/4/matematicas…) siguen llevando a los cursos
-    (function () {
-      var h = location.hash;
-      if (h && h.length > 2 && h.indexOf('#/') === 0) location.replace('cursos.html' + h);
-    })();
-  </script>
+  <meta name="theme-color" content="#1B7F54" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
   <style>
     /* ===== Base (sin dependencias externas: funciona sin conexión) ===== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: #0f172a;
-      color: #fff;
-      -webkit-font-smoothing: antialiased;
-    }
 
-    button { font: inherit; color: inherit; cursor: pointer; }
+    #meadow-ui button { font: inherit; color: inherit; cursor: pointer; }
 
     #meadow-canvas {
       position: fixed;
@@ -50,9 +28,9 @@
       -webkit-user-select: none;
     }
 
-    .hidden { display: none !important; }
+    .m-hidden { display: none !important; }
 
-    .glass {
+    .m-glass {
       background: rgba(12, 10, 9, 0.46);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(14px) saturate(1.2);
@@ -61,7 +39,7 @@
     }
 
     /* ===== Cabecera ===== */
-    .topbar {
+    .m-topbar {
       position: fixed;
       top: calc(env(safe-area-inset-top, 0px) + 12px);
       left: calc(env(safe-area-inset-left, 0px) + 12px);
@@ -74,7 +52,7 @@
       pointer-events: none;
     }
 
-    .badge {
+    .m-badge {
       pointer-events: auto;
       border-radius: 18px;
       padding: 9px 14px 10px;
@@ -82,9 +60,9 @@
       transition: opacity 0.3s ease;
     }
 
-    .badge-title { display: flex; align-items: center; gap: 8px; }
+    .m-badge-title { display: flex; align-items: center; gap: 8px; }
 
-    .badge-name {
+    .m-badge-name {
       margin: 0;
       font-size: 15px;
       font-weight: 650;
@@ -92,7 +70,7 @@
       line-height: 1;
     }
 
-    .pill {
+    .m-pill {
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.07em;
@@ -105,14 +83,14 @@
       transition: background-color 0.6s ease, color 0.6s ease;
     }
 
-    .telemetry {
+    .m-telemetry {
       margin: 5px 0 0;
       font-size: 12px;
       color: rgba(255, 255, 255, 0.86);
       font-variant-numeric: tabular-nums;
     }
 
-    .fauna {
+    .m-fauna {
       margin: 3px 0 0;
       font-size: 11px;
       color: rgba(253, 230, 138, 0.92);
@@ -122,7 +100,7 @@
       max-width: 17.5rem;
     }
 
-    .icon-btn {
+    .m-icon-btn {
       pointer-events: auto;
       flex: 0 0 auto;
       display: flex;
@@ -133,13 +111,13 @@
       border-radius: 16px;
       transition: transform 0.15s ease, background-color 0.2s ease;
     }
-    .icon-btn:active { transform: scale(0.94); }
-    .icon-btn svg { width: 20px; height: 20px; }
+    .m-icon-btn:active { transform: scale(0.94); }
+    .m-icon-btn svg { width: 20px; height: 20px; }
 
-    .fade-out { opacity: 0; pointer-events: none !important; }
+    .m-fade-out { opacity: 0; pointer-events: none !important; }
 
     /* ===== Panel inferior ===== */
-    .panel {
+    .m-panel {
       position: fixed;
       z-index: 20;
       left: calc(env(safe-area-inset-left, 0px) + 12px);
@@ -153,18 +131,18 @@
     }
 
     @media (min-width: 640px) {
-      .panel { left: auto; right: 24px; bottom: 24px; width: 25rem; }
-      .badge-name { font-size: 16px; }
-      .fauna { max-width: 22rem; }
+      .m-panel { left: auto; right: 24px; bottom: 24px; width: 25rem; }
+      .m-badge-name { font-size: 16px; }
+      .m-fauna { max-width: 22rem; }
     }
 
-    .hud-hidden {
+    .m-hud-hidden {
       transform: translateY(calc(100% + 1.5rem));
       opacity: 0;
       pointer-events: none;
     }
 
-    .panel-head {
+    .m-panel-head {
       width: 100%;
       display: flex;
       align-items: center;
@@ -174,27 +152,27 @@
       border: 0;
       text-align: left;
     }
-    .panel-head:hover { background: rgba(255, 255, 255, 0.05); }
+    .m-panel-head:hover { background: rgba(255, 255, 255, 0.05); }
 
-    .panel-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 550; letter-spacing: 0.01em; }
-    .panel-toggle { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255, 255, 255, 0.75); }
-    .panel-toggle svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+    .m-panel-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 550; letter-spacing: 0.01em; }
+    .m-panel-toggle { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255, 255, 255, 0.75); }
+    .m-panel-toggle svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
 
-    .dot {
+    .m-dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: #fcd34d;
       animation: pulse 2s ease-in-out infinite;
     }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-    .panel-body { display: grid; gap: 12px; padding: 2px 16px 16px; }
+    .m-panel-body { display: grid; gap: 12px; padding: 2px 16px 16px; }
 
-    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-    .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(255, 255, 255, 0.65); font-weight: 550; }
-    .status { font-size: 11px; color: rgba(253, 230, 138, 0.92); font-weight: 550; }
-    .status.muted { color: rgba(255, 255, 255, 0.8); font-weight: 450; }
+    .m-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .m-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(255, 255, 255, 0.65); font-weight: 550; }
+    .m-status { font-size: 11px; color: rgba(253, 230, 138, 0.92); font-weight: 550; }
+    .m-status.m-muted { color: rgba(255, 255, 255, 0.8); font-weight: 450; }
 
-    .segmented {
+    .m-segmented {
       display: grid;
       gap: 4px;
       padding: 4px;
@@ -202,10 +180,10 @@
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .segmented.five { grid-template-columns: repeat(5, 1fr); }
-    .segmented.two { grid-template-columns: repeat(2, 1fr); }
+    .m-segmented.m-five { grid-template-columns: repeat(5, 1fr); }
+    .m-segmented.m-two { grid-template-columns: repeat(2, 1fr); }
 
-    .seg-btn {
+    .m-seg-btn {
       padding: 8px 4px;
       border: 0;
       border-radius: 12px;
@@ -216,10 +194,10 @@
       white-space: nowrap;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .seg-btn:hover { color: #fff; }
-    .seg-btn.active { background: rgba(255, 255, 255, 0.2); color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+    .m-seg-btn:hover { color: #fff; }
+    .m-seg-btn.m-active { background: rgba(255, 255, 255, 0.2); color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
 
-    .row {
+    .m-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -229,10 +207,10 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .row-title { display: block; font-size: 12.5px; font-weight: 550; }
-    .row-sub { display: block; font-size: 10.5px; color: rgba(255, 255, 255, 0.65); margin-top: 1px; }
+    .m-row-title { display: block; font-size: 12.5px; font-weight: 550; }
+    .m-row-sub { display: block; font-size: 10.5px; color: rgba(255, 255, 255, 0.65); margin-top: 1px; }
 
-    .switch {
+    .m-switch {
       position: relative;
       flex: 0 0 auto;
       width: 46px; height: 26px;
@@ -241,21 +219,21 @@
       background: rgba(255, 255, 255, 0.22);
       transition: background-color 0.2s ease;
     }
-    .switch[aria-checked="true"] { background: #fbbf24; }
-    .switch-knob {
+    .m-switch[aria-checked="true"] { background: #fbbf24; }
+    .m-switch-knob {
       position: absolute; top: 3px; left: 3px;
       width: 20px; height: 20px; border-radius: 50%;
       background: #fff;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
       transition: transform 0.2s ease;
     }
-    .switch[aria-checked="true"] .switch-knob { transform: translateX(20px); }
+    .m-switch[aria-checked="true"] .m-switch-knob { transform: translateX(20px); }
 
-    .slider-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
-    .slider-head label { font-weight: 550; color: rgba(255, 255, 255, 0.92); }
-    .slider-head span { color: rgba(255, 255, 255, 0.75); font-variant-numeric: tabular-nums; }
+    .m-slider-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+    .m-slider-head label { font-weight: 550; color: rgba(255, 255, 255, 0.92); }
+    .m-slider-head span { color: rgba(255, 255, 255, 0.75); font-variant-numeric: tabular-nums; }
 
-    input[type="range"].nature-slider {
+    input[type="range"].m-nature-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
@@ -266,7 +244,7 @@
       outline: none;
       cursor: pointer;
     }
-    input[type="range"].nature-slider::-webkit-slider-thumb {
+    input[type="range"].m-nature-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 22px; height: 22px; border-radius: 50%;
@@ -275,8 +253,8 @@
       border: 2px solid rgba(255, 255, 255, 0.9);
       transition: transform 0.15s ease;
     }
-    input[type="range"].nature-slider::-webkit-slider-thumb:active { transform: scale(1.18); }
-    input[type="range"].nature-slider::-moz-range-thumb {
+    input[type="range"].m-nature-slider::-webkit-slider-thumb:active { transform: scale(1.18); }
+    input[type="range"].m-nature-slider::-moz-range-thumb {
       width: 22px; height: 22px; border-radius: 50%;
       background: #fefce8;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
@@ -284,7 +262,7 @@
     }
 
     /* ===== Bienvenida de SCB Project (paleta «Bosque y aventura») ===== */
-    .welcome {
+    .m-welcome {
       position: fixed;
       z-index: 15;
       left: 50%;
@@ -304,13 +282,13 @@
       animation: welcome-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @media (min-width: 640px) {
-      .welcome { top: 15vh; padding: 22px 40px 26px; }
+      .m-welcome { top: 15vh; padding: 22px 40px 26px; }
     }
     @keyframes welcome-in {
       from { opacity: 0; transform: translate(-50%, 12px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
-    .welcome-kicker {
+    .m-welcome-kicker {
       margin: 0;
       font-size: 12px;
       font-weight: 800;
@@ -318,14 +296,14 @@
       text-transform: uppercase;
       color: #1B7F54;
     }
-    .welcome h1 {
+    .m-welcome h1 {
       margin: 4px 0 14px;
       font-size: clamp(30px, 8vw, 44px);
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.05;
     }
-    .welcome-btn {
+    .m-welcome-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -341,49 +319,103 @@
       box-shadow: 0 6px 16px rgba(27, 127, 84, 0.35);
       transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .welcome-btn:hover { background: #166b47; box-shadow: 0 8px 22px rgba(27, 127, 84, 0.42); }
-    .welcome-btn:active { transform: scale(0.97); }
-    .welcome-btn:focus-visible { outline: 3px solid #F4A259; outline-offset: 3px; }
-    .welcome-btn svg { width: 20px; height: 20px; }
+    .m-welcome-btn:hover { background: #166b47; box-shadow: 0 8px 22px rgba(27, 127, 84, 0.42); }
+    .m-welcome-btn:active { transform: scale(0.97); }
+    .m-welcome-btn:focus-visible { outline: 3px solid #F4A259; outline-offset: 3px; }
+    .m-welcome-btn svg { width: 20px; height: 20px; }
 
-    button:focus-visible, input:focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
+    #meadow-ui button:focus-visible, #meadow-ui input:focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .dot { animation: none; }
+      .m-dot { animation: none; }
+    }
+  
+    /* ===== Integración: la pradera vive de fondo y la aplicación va delante ===== */
+    html { background: var(--bg); }
+    body { background: transparent; }
+    #meadow-canvas { z-index: 0; transition: opacity 0.9s ease; }
+    #meadow-veil {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(14, 34, 24, 0.10), rgba(14, 34, 24, 0.30));
+      opacity: 0; transition: opacity 0.9s ease;
+    }
+    #meadow-ui { position: relative; z-index: 5; color: #fff; }
+    #app-shell {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      min-height: 100vh; min-height: 100dvh;
+    }
+    #app-shell main { transition: background-color 0.9s ease, box-shadow 0.9s ease, border-color 0.9s ease; border: 1px solid transparent; }
+
+    /* Portada: pradera completa */
+    body.mode-portada { overflow: hidden; }
+    body.mode-portada #app-shell { display: none; }
+    body:not(.mode-portada) #meadow-ui { display: none; }
+
+    /* Menús: pradera en calma, contenido sobre cristal esmerilado */
+    body.mode-calma #meadow-veil { opacity: 1; }
+    body.mode-calma #app-shell main {
+      flex: 0 0 auto;
+      width: calc(100% - 1.5rem);
+      margin: 1rem auto;
+      padding: 1.25rem;
+      border-radius: 28px;
+      background: rgba(246, 249, 241, 0.9);
+      border-color: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 16px 44px rgba(10, 30, 20, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    body.mode-calma .footer { margin-top: auto; background: rgba(246, 249, 241, 0.88); border-top: 0; }
+
+    /* Dentro de una unidad: la pradera se desvanece y queda el fondo de trabajo */
+    body.mode-trabajo #meadow-canvas { opacity: 0; pointer-events: none; }
+
+    body.shell-enter #app-shell { animation: shell-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes shell-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #meadow-canvas, #meadow-veil, #app-shell main { transition: none; }
+      body.shell-enter #app-shell { animation: none; }
     }
   </style>
 </head>
-<body>
-  <main>
+<body class="mode-portada">
+  <!-- Pradera Viva: fondo animado de la portada y de los menús -->
     <canvas id="meadow-canvas" role="img" aria-label="Pradera manchega animada, sincronizada con el sol y las estaciones de Alcázar de San Juan"></canvas>
+  <div id="meadow-veil" aria-hidden="true"></div>
+
+  <div id="meadow-ui">
+
+
 
     <!-- Cabecera flotante -->
-    <header class="topbar">
-      <div id="title-badge" class="badge glass">
-        <div class="badge-title">
-          <span class="badge-name">Pradera Viva</span>
-          <span id="season-pill" class="pill">Otoño</span>
+    <header class="m-topbar">
+      <div id="title-badge" class="m-badge m-glass">
+        <div class="m-badge-title">
+          <span class="m-badge-name">Pradera Viva</span>
+          <span id="season-pill" class="m-pill">Otoño</span>
         </div>
-        <p id="solar-telemetry" class="telemetry">Alcázar de San Juan · --:-- · Sol --°</p>
-        <p id="fauna-telemetry" class="fauna">Fauna: cargando ecosistema…</p>
+        <p id="solar-telemetry" class="m-telemetry">Alcázar de San Juan · --:-- · Sol --°</p>
+        <p id="fauna-telemetry" class="m-fauna">Fauna: cargando ecosistema…</p>
       </div>
 
-      <button id="toggle-ui-btn" type="button" class="icon-btn glass" aria-label="Ocultar interfaz" aria-pressed="false">
+      <button id="toggle-ui-btn" type="button" class="m-icon-btn m-glass" aria-label="Ocultar interfaz" aria-pressed="false">
         <svg id="icon-eye-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
           <circle cx="12" cy="12" r="3" />
         </svg>
-        <svg id="icon-eye-closed" class="hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <svg id="icon-eye-closed" class="m-hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
         </svg>
       </button>
     </header>
 
     <!-- Bienvenida -->
-    <section class="welcome" aria-labelledby="welcome-title">
-      <p class="welcome-kicker">Actividades para Primaria</p>
+    <section class="m-welcome" aria-labelledby="welcome-title">
+      <p class="m-welcome-kicker">Actividades para Primaria</p>
       <h1 id="welcome-title">SCB Project</h1>
-      <a class="welcome-btn" href="cursos.html">
+      <a class="m-welcome-btn" href="#/">
         Entrar
         <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
@@ -392,10 +424,10 @@
     </section>
 
     <!-- Panel inferior -->
-    <section id="control-panel" class="panel glass" aria-label="Controles de estación, sol y viento">
-      <button id="collapse-panel-btn" type="button" class="panel-head" aria-expanded="true" aria-controls="panel-body">
-        <span class="panel-title"><span class="dot" aria-hidden="true"></span>Clima, Sol y Estaciones</span>
-        <span class="panel-toggle">
+    <section id="control-panel" class="m-panel m-glass" aria-label="Controles de estación, sol y viento">
+      <button id="collapse-panel-btn" type="button" class="m-panel-head" aria-expanded="true" aria-controls="panel-body">
+        <span class="m-panel-title"><span class="m-dot" aria-hidden="true"></span>Clima, Sol y Estaciones</span>
+        <span class="m-panel-toggle">
           <span id="collapse-label">Ocultar</span>
           <svg id="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -403,52 +435,66 @@
         </span>
       </button>
 
-      <div id="panel-body" class="panel-body">
+      <div id="panel-body" class="m-panel-body">
         <div>
-          <div class="section-head">
-            <span class="label">Estación en La Mancha</span>
-            <span id="season-status-text" class="status">Sincronizada</span>
+          <div class="m-section-head">
+            <span class="m-label">Estación en La Mancha</span>
+            <span id="season-status-text" class="m-status">Sincronizada</span>
           </div>
-          <div class="segmented five" role="group" aria-label="Selector de estación">
-            <button type="button" data-season="auto" class="seg-btn season-btn active" aria-pressed="true">Auto</button>
-            <button type="button" data-season="spring" class="seg-btn season-btn" aria-pressed="false">🌱 Prim.</button>
-            <button type="button" data-season="summer" class="seg-btn season-btn" aria-pressed="false">☀️ Ver.</button>
-            <button type="button" data-season="autumn" class="seg-btn season-btn" aria-pressed="false">🍂 Oto.</button>
-            <button type="button" data-season="winter" class="seg-btn season-btn" aria-pressed="false">❄️ Inv.</button>
+          <div class="m-segmented m-five" role="group" aria-label="Selector de estación">
+            <button type="button" data-season="auto" class="m-seg-btn m-season-btn m-active" aria-pressed="true">Auto</button>
+            <button type="button" data-season="spring" class="m-seg-btn m-season-btn" aria-pressed="false">🌱 Prim.</button>
+            <button type="button" data-season="summer" class="m-seg-btn m-season-btn" aria-pressed="false">☀️ Ver.</button>
+            <button type="button" data-season="autumn" class="m-seg-btn m-season-btn" aria-pressed="false">🍂 Oto.</button>
+            <button type="button" data-season="winter" class="m-seg-btn m-season-btn" aria-pressed="false">❄️ Inv.</button>
           </div>
         </div>
 
         <div>
-          <div class="section-head">
-            <span class="label">Ciclo solar (Alcázar de S. J.)</span>
-            <span id="phase-label" class="status muted">Hora real España</span>
+          <div class="m-section-head">
+            <span class="m-label">Ciclo solar (Alcázar de S. J.)</span>
+            <span id="phase-label" class="m-status m-muted">Hora real España</span>
           </div>
-          <div class="segmented two" role="group" aria-label="Modo de tiempo solar">
-            <button type="button" data-timemode="realtime" class="seg-btn timemode-btn active" aria-pressed="true">🕒 Tiempo real</button>
-            <button type="button" data-timemode="sim24" class="seg-btn timemode-btn" aria-pressed="false">⏩ Simular 24 h</button>
+          <div class="m-segmented m-two" role="group" aria-label="Modo de tiempo solar">
+            <button type="button" data-timemode="realtime" class="m-seg-btn m-timemode-btn m-active" aria-pressed="true">🕒 Tiempo real</button>
+            <button type="button" data-timemode="sim24" class="m-seg-btn m-timemode-btn" aria-pressed="false">⏩ Simular 24 h</button>
           </div>
         </div>
 
-        <div class="row">
+        <div class="m-row">
           <div>
-            <span class="row-title">Seguir dedo / ratón</span>
-            <span class="row-sub">Un ejemplar de la fauna acude a tu toque</span>
+            <span class="m-row-title">Seguir dedo / ratón</span>
+            <span class="m-row-sub">Un ejemplar de la fauna acude a tu toque</span>
           </div>
-          <button id="attract-toggle-btn" type="button" role="switch" aria-checked="true" aria-label="Seguir dedo o ratón" class="switch">
-            <span class="switch-knob"></span>
+          <button id="attract-toggle-btn" type="button" role="switch" aria-checked="true" aria-label="Seguir dedo o ratón" class="m-switch">
+            <span class="m-switch-knob"></span>
           </button>
         </div>
 
         <div>
-          <div class="slider-head">
+          <div class="m-slider-head">
             <label for="wind-slider">Viento (modulado por estación)</label>
             <span id="wind-value">Estacional</span>
           </div>
-          <input id="wind-slider" type="range" min="0.15" max="1.8" step="0.05" value="1.0" class="nature-slider" />
+          <input id="wind-slider" type="range" min="0.15" max="1.8" step="0.05" value="1.0" class="m-nature-slider" />
         </div>
       </div>
     </section>
-  </main>
+  </div>
+
+  <!-- Aplicación: cursos, asignaturas, unidades y actividades -->
+  <div id="app-shell">
+    <header class="topbar">
+      <button class="btn-icon" id="btn-home" type="button" aria-label="Ir al inicio">🏠</button>
+      <button class="btn-icon" id="btn-back" type="button" aria-label="Volver atrás">⬅️</button>
+      <a href="#" class="brand" title="Volver a la pradera">SCB Project</a>
+      <nav class="crumbs" id="crumbs" aria-label="Ruta de navegación"></nav>
+    </header>
+
+    <main id="view" tabindex="-1"></main>
+
+    <footer class="footer">SCB Project · Actividades para Primaria</footer>
+  </div>
 
   <script>
     /**
@@ -862,6 +908,7 @@
         windMultiplier: 1.0,
         effectiveWind: 0.65,
         attractEnabled: true,
+        mode: 'full',        // 'full' portada · 'calm' detrás de los menús · 'off' dentro de una unidad
         time: 0,
         lastTimestamp: 0,
         lastTelemetryUpdate: -10,
@@ -1464,8 +1511,9 @@
         const isNight = state.solar.elevation < -2;
         const dayFactor = smoothstep(-3.5, 1.5, state.solar.elevation);
         const nightFactor = 1 - dayFactor;
+        const calmHidden = (o) => state.mode === 'calm' && (o.id % 2 === 1);
 
-        const isAttracting = state.attractEnabled && (state.pointer.isPressed || (state.time - state.pointer.lastActiveTime) < 3.2);
+        const isAttracting = state.mode === 'full' && state.attractEnabled && (state.pointer.isPressed || (state.time - state.pointer.lastActiveTime) < 3.2);
         const fx = state.pointer.x;
         const fy = state.pointer.y;
 
@@ -1480,7 +1528,7 @@
         // 1. Mariposas
         const targetBAlpha = dayFactor * weights.butterflies;
         for (const b of state.butterflies) {
-          b.activeOpacity = lerp(b.activeOpacity, targetBAlpha, dt * 2.5);
+          b.activeOpacity = lerp(b.activeOpacity, calmHidden(b) ? 0 : targetBAlpha, dt * 2.5);
           if (b.activeOpacity < 0.01) {
             // Invisible: suelta la flor para que no quede ocupada para siempre
             if (b.targetFlower) releaseFlower(b);
@@ -1583,7 +1631,7 @@
         // 2. Abejas
         const targetBeeAlpha = dayFactor * weights.bees;
         for (const bee of state.bees) {
-          bee.activeOpacity = lerp(bee.activeOpacity, targetBeeAlpha, dt * 2.5);
+          bee.activeOpacity = lerp(bee.activeOpacity, calmHidden(bee) ? 0 : targetBeeAlpha, dt * 2.5);
           if (bee.activeOpacity < 0.01) continue;
 
           bee.wingPhase += 48 * dt;
@@ -1615,7 +1663,7 @@
         // 3. Libélulas
         const targetDfAlpha = dayFactor * weights.dragonflies;
         for (const df of state.dragonflies) {
-          df.activeOpacity = lerp(df.activeOpacity, targetDfAlpha, dt * 2.5);
+          df.activeOpacity = lerp(df.activeOpacity, calmHidden(df) ? 0 : targetDfAlpha, dt * 2.5);
           if (df.activeOpacity < 0.01) continue;
 
           df.wingPhase += 38 * dt;
@@ -1660,7 +1708,7 @@
         // 4. Mariquitas
         const targetLbAlpha = dayFactor * weights.ladybugs;
         for (const lb of state.ladybugs) {
-          lb.activeOpacity = lerp(lb.activeOpacity, targetLbAlpha, dt * 2.5);
+          lb.activeOpacity = lerp(lb.activeOpacity, calmHidden(lb) ? 0 : targetLbAlpha, dt * 2.5);
           if (lb.activeOpacity < 0.01) continue;
 
           lb.wingPhase += 42 * dt;
@@ -1706,7 +1754,7 @@
         // 5. Petirrojos
         const targetRobinAlpha = dayFactor * weights.robins;
         for (const rb of state.robins) {
-          rb.activeOpacity = lerp(rb.activeOpacity, targetRobinAlpha, dt * 2.5);
+          rb.activeOpacity = lerp(rb.activeOpacity, calmHidden(rb) ? 0 : targetRobinAlpha, dt * 2.5);
           if (rb.activeOpacity < 0.01) continue;
 
           rb.tailBobPhase += 5.5 * dt;
@@ -1763,7 +1811,7 @@
         // 6. Sírfidos: acuden al dedo y vuelven a su sitio después
         const targetHfAlpha = dayFactor * weights.hoverflies;
         for (const hf of state.hoverflies) {
-          hf.activeOpacity = lerp(hf.activeOpacity, targetHfAlpha, dt * 2.5);
+          hf.activeOpacity = lerp(hf.activeOpacity, calmHidden(hf) ? 0 : targetHfAlpha, dt * 2.5);
           if (hf.activeOpacity < 0.01) continue;
           if (hf === follower) {
             hf.anchorX = lerp(hf.anchorX, fx + Math.cos(hf.id) * 35, dt * 2.5);
@@ -1781,7 +1829,7 @@
         const targetMothAlpha = nightFactor * weights.moths;
 
         for (const ff of state.fireflies) {
-          ff.activeOpacity = lerp(ff.activeOpacity, targetFfAlpha, dt * 2.0);
+          ff.activeOpacity = lerp(ff.activeOpacity, calmHidden(ff) ? 0 : targetFfAlpha, dt * 2.0);
           if (ff.activeOpacity < 0.01) continue;
           ff.phase += 2.6 * dt;
 
@@ -1800,7 +1848,7 @@
         }
 
         for (const m of state.moths) {
-          m.activeOpacity = lerp(m.activeOpacity, targetMothAlpha, dt * 2.0);
+          m.activeOpacity = lerp(m.activeOpacity, calmHidden(m) ? 0 : targetMothAlpha, dt * 2.0);
           if (m.activeOpacity < 0.01) continue;
           m.wingPhase += 17 * dt;
 
@@ -3232,14 +3280,68 @@
       // =========================================================================
       // 10. BUCLE Y EVENTOS
       // =========================================================================
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let running = false;
+      let rafId = 0;
+      let staticTimer = 0;
+
       function loop(timestamp) {
+        rafId = 0;
+        if (!running) return;
+        if (reducedMotion) {
+          // Imagen fija: se actualiza el cielo cada medio minuto, sin animación
+          update(0.016);
+          render();
+          staticTimer = setTimeout(() => { if (running) rafId = requestAnimationFrame(loop); }, 30000);
+          return;
+        }
+        // Detrás de los menús basta con unos 30 fotogramas por segundo (ahorra batería)
+        if (state.mode === 'calm' && state.lastTimestamp && timestamp - state.lastTimestamp < 30) {
+          rafId = requestAnimationFrame(loop);
+          return;
+        }
         if (!state.lastTimestamp) state.lastTimestamp = timestamp;
         const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
         state.lastTimestamp = timestamp;
         update(dt);
         render();
-        requestAnimationFrame(loop);
+        rafId = requestAnimationFrame(loop);
       }
+
+      function resumeLoop() {
+        if (running || state.mode === 'off' || document.hidden) return;
+        running = true;
+        state.lastTimestamp = 0;
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function pauseLoop() {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        clearTimeout(staticTimer);
+        rafId = 0;
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pauseLoop(); else resumeLoop();
+      });
+
+      let offTimer = 0;
+      function setMode(mode) {
+        if (mode === state.mode) return;
+        const prev = state.mode;
+        state.mode = mode;
+        clearTimeout(offTimer);
+        if (mode !== 'full' && state.follower) releaseFollower();
+        if (mode === 'off') {
+          // Se deja terminar el desvanecimiento antes de parar la animación
+          offTimer = setTimeout(() => { if (state.mode === 'off') pauseLoop(); }, 1000);
+        } else {
+          if (prev === 'off' && reducedMotion) { pauseLoop(); }
+          resumeLoop();
+        }
+      }
+      window.Pradera = { setMode };
 
       function handlePointer(clientX, clientY, isPressing) {
         const rect = canvas.getBoundingClientRect();
@@ -3264,13 +3366,13 @@
       function setActive(buttons, activeBtn) {
         buttons.forEach(b => {
           const on = b === activeBtn;
-          b.classList.toggle('active', on);
+          b.classList.toggle('m-active', on);
           b.setAttribute('aria-pressed', String(on));
         });
       }
 
       // Estaciones
-      const seasonButtons = document.querySelectorAll('.season-btn');
+      const seasonButtons = document.querySelectorAll('.m-season-btn');
       const seasonStatusText = document.getElementById('season-status-text');
       seasonButtons.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3289,7 +3391,7 @@
       });
 
       // Modo de tiempo
-      const timeModeButtons = document.querySelectorAll('.timemode-btn');
+      const timeModeButtons = document.querySelectorAll('.m-timemode-btn');
       timeModeButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           state.timeMode = btn.dataset.timemode;
@@ -3325,7 +3427,7 @@
       function setCollapsed(value) {
         isCollapsed = value;
         collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
-        panelBody.classList.toggle('hidden', isCollapsed);
+        panelBody.classList.toggle('m-hidden', isCollapsed);
         collapseLabel.textContent = isCollapsed ? 'Ajustes' : 'Ocultar';
         chevronIcon.style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
       }
@@ -3344,10 +3446,10 @@
         isUiHidden = !isUiHidden;
         toggleUiBtn.setAttribute('aria-pressed', String(isUiHidden));
         toggleUiBtn.setAttribute('aria-label', isUiHidden ? 'Mostrar interfaz' : 'Ocultar interfaz');
-        controlPanel.classList.toggle('hud-hidden', isUiHidden);
-        titleBadge.classList.toggle('fade-out', isUiHidden);
-        iconEyeOpen.classList.toggle('hidden', isUiHidden);
-        iconEyeClosed.classList.toggle('hidden', !isUiHidden);
+        controlPanel.classList.toggle('m-hud-hidden', isUiHidden);
+        titleBadge.classList.toggle('m-fade-out', isUiHidden);
+        iconEyeOpen.classList.toggle('m-hidden', isUiHidden);
+        iconEyeClosed.classList.toggle('m-hidden', !isUiHidden);
       });
 
       let resizeTimeout;
@@ -3359,10 +3461,45 @@
       function start() {
         updateEnvironment(0);   // estación y sol reales antes de crear la fauna
         handleResize();
-        requestAnimationFrame(loop);
+        render();
+        resumeLoop();
       }
       if (document.readyState === 'complete') start();
       else window.addEventListener('load', start);
+    })();
+  </script>
+
+  <script src="app.js"></script>
+  <script>
+    // Modo de la pradera según la pantalla: portada, menús o unidad de trabajo
+    (function () {
+      var body = document.body;
+      var last = null;
+      function modeFor() {
+        var h = location.hash;
+        if (h === '' || h === '#') return 'portada';
+        var parts = h.replace(/^#\/?/, '').split('/').filter(Boolean);
+        return parts.length >= 3 ? 'trabajo' : 'calma';
+      }
+      function sync() {
+        var m = modeFor();
+        if (m === last) return;
+        var from = last;
+        last = m;
+        body.classList.remove('mode-portada', 'mode-calma', 'mode-trabajo');
+        body.classList.add('mode-' + m);
+        if (from === 'portada') {
+          body.classList.add('shell-enter');
+          setTimeout(function () { body.classList.remove('shell-enter'); }, 600);
+        }
+        if (window.Pradera) window.Pradera.setMode(m === 'portada' ? 'full' : m === 'calma' ? 'calm' : 'off');
+        if (m === 'portada') {
+          document.title = 'SCB Project · Actividades para Primaria';
+          window.scrollTo(0, 0);
+        }
+      }
+      window.addEventListener('hashchange', sync);
+      sync();
     })();
   </script>
 </body>
