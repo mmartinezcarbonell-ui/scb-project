@@ -137,7 +137,7 @@ footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
   <div class="spheres" id="spheres"></div>
   <div class="kibar"><div id="kibarIn"></div></div>
   <div class="kitxt" id="kitxt"></div>
-  <div class="dhelp">Respuestas correctas = Ki ⚡ · 60 Ki = 1 esfera · 7 esferas = ¡aparece el dragón! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+  <div class="dhelp">Acierto a la primera = <b id="kiq">?</b> Ki ⚡ · 60 Ki = 1 esfera · ¡Si aciertas todas las preguntas de la ficha consigues las 7 esferas! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
 </div>
 <div class="barra">
   <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
@@ -271,6 +271,7 @@ function pista(tipo, val, correcto, piezas){
    El progreso se guarda en este navegador. */
 const DS_KEY = 'dragonSpheres_angulos1_6p';
 const KI_PER_SPHERE = 60;
+let NQ = 0, KI_Q = 10; /* NQ = preguntas de la ronda · KI_Q = Ki por acierto */
 let DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 };
 let tt;
 /* Dentro de SCB Project la actividad va en un marco tan alto como su contenido:
@@ -453,7 +454,7 @@ function renderMaquinas(){
       if (primerFallo < 0){
         fb.innerHTML = `✅ ¡Máquina perfecta! <span class="expl">${mq.final}</span>`;
         fb.className = 'fb ok';
-        if (!hecha){ hecha = true; award(intentos === 0 ? 10 : 5, btn); }
+        if (!hecha){ hecha = true; award(intentos === 0 ? KI_Q : Math.ceil(KI_Q / 2), btn); }
       } else {
         const p = mq.pasos[primerFallo];
         const ayuda = p.t.includes('×') ? 'Multiplica por 60 con calma.' : 'Suma el resultado del paso anterior y lo que sobraba.';
@@ -522,8 +523,8 @@ $('btn-corregir').onclick = () => {
   const t = tiempo();
   pararCrono();
   if (!corregido){
-    let ki = aciertos * 5;
-    if (aciertos === 10){ ki += 20; confetti(); toast('🏆 ¡10 de 10! +20 Ki extra'); }
+    let ki = aciertos * KI_Q;
+    if (aciertos === retoItems.length){ confetti(); toast(`🏆 ¡${aciertos} de ${aciertos}! ¡Pleno!`); }
     if (ki) award(ki, $('btn-corregir'));
   }
   corregido = true;
@@ -568,8 +569,8 @@ function renderParejas(){
       else if (!fallosPareja.has(selA.dataset.id)) registrar(true, '', '', '');
       if (selA.dataset.id === b.dataset.id){
         selA.classList.remove('sel'); selA.classList.add('hecha'); b.classList.add('hecha');
-        selA = null; hechas++; award(5, b);
-        if (hechas === pares.length){ award(15, $('fb-parejas')); confetti(); }
+        const aLaPrimera = !fallosPareja.has(selA.dataset.id); selA = null; hechas++; award(aLaPrimera ? KI_Q : Math.ceil(KI_Q / 2), b);
+        if (hechas === pares.length){ confetti(); }
         $('fb-parejas').className = 'fb ok';
         $('fb-parejas').textContent = hechas === pares.length ? '🎉 ¡Todas las parejas encontradas!' : `✅ ¡Pareja correcta! (${hechas} de ${pares.length})`;
       } else {
@@ -625,7 +626,7 @@ $('pz-comp').onclick = () => {
   const exacto = m === 0 ? 'Es un número exacto de grados.' : `No es un número exacto de grados: sobran ${360 % nTrozos}°, que son ${(360 % nTrozos) * 60}', y al repartirlos salen ${m}' por trozo.`;
   if (!pizzaIntentada.has(nTrozos)){ pizzaIntentada.add(nTrozos); registrar(okG && okT, `Pizza en ${nTrozos} trozos: ¿cuánto mide cada trozo?`, `${ang(g, m)} = ${fmt(total)}'`, `${$('pz-g').value || '?'}° ${$('pz-m').value || '0'}' = ${$('pz-t').value || '?'}'`); }
   if (okG && okT){
-    if (!pizzasHechas.has(nTrozos)){ pizzasHechas.add(nTrozos); award(10, $('pz-comp')); }
+    if (!pizzasHechas.has(nTrozos)){ const primera = pizzasHechas.size === 0; pizzasHechas.add(nTrozos); if (primera) award(KI_Q, $('pz-comp')); }
     $('pz-fb').className = 'fb ok';
     $('pz-fb').innerHTML = `✅ ¡Correcto! Cada trozo mide ${ang(g, m)} = ${fmt(total)}'. <span class="expl">${exacto}</span>`;
   } else {
@@ -676,6 +677,9 @@ function renderAll(){
   $('ronda').textContent = `Ronda ${ronda}`;
   renderMaquinas(); renderReto(); renderParejas();
   pizzasHechas = new Set(); pizzaIntentada = new Set(); nTrozos = pick(OPCIONES); renderPizza();
+  /* Reparto de Ki: 3 máquinas + reto + parejas + 1 pizza, todo bien a la primera = 7 esferas */
+  NQ = 3 + retoItems.length + document.querySelectorAll('#col-a .carta').length + 1;
+  KI_Q = Math.ceil(KI_PER_SPHERE * 7 / NQ); $('kiq').textContent = KI_Q;
 }
 $('btn-nuevas').onclick = () => { renderAll(); toast('🎲 ¡Preguntas nuevas!'); };
 $('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados(); renderAll(); window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} toast('🎲 ¡A por otra ronda!'); };

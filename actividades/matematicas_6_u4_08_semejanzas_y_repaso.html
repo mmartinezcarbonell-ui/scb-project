@@ -134,7 +134,7 @@ footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
   <div class="spheres" id="spheres"></div>
   <div class="kibar"><div id="kibarIn"></div></div>
   <div class="kitxt" id="kitxt"></div>
-  <div class="dhelp">Respuestas correctas = Ki ⚡ · 60 Ki = 1 esfera · 7 esferas = ¡aparece el dragón! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+  <div class="dhelp">Acierto a la primera = <b id="kiq">?</b> Ki ⚡ · 60 Ki = 1 esfera · ¡Si aciertas todas las preguntas de la ficha consigues las 7 esferas! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
 </div>
 <div class="barra">
   <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
@@ -212,6 +212,7 @@ const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Perfecto!', '¡Bravo!', '¡Así s
    Cada acierto da Ki. 60 Ki = 1 esfera. 7 esferas = aparece el dragón y pides un deseo.
    El progreso se guarda en este navegador. */
 const KI_PER_SPHERE = 60;
+let NQ = 0, KI_Q = 10; /* NQ = preguntas de la ronda · KI_Q = Ki por acierto */
 let DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 };
 const EMB = window.parent !== window;
 function zonaVisible(){
@@ -333,6 +334,7 @@ function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.c
 /* Pregunta con uno o varios huecos numéricos.
    it = { q, svg?, campos: [{ r, pre?, suf?, w?, cero?, fila? }], expl, pista?(vals), sol? } */
 function numCard(cont, it, i){
+  NQ++;
   const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
   if (it.svg) card.appendChild(el('div', 'figura', it.svg));
   let row = el('div', 'paso'); card.appendChild(row);
@@ -358,7 +360,7 @@ function numCard(cont, it, i){
     if (intentos === 0 && !hecha) registrar(ok, it.q, sol, inps.map((x, k) => (it.campos[k].pre || '') + (x.value || '?') + (it.campos[k].suf || '')).join(' '));
     if (ok){
       fb.className = 'fb ok'; fb.innerHTML = `✅ ${pick(PRAISE)} <span class="expl">${it.expl}</span>`;
-      if (!hecha){ hecha = true; award(intentos === 0 ? 10 : 5, btn); }
+      if (!hecha){ hecha = true; award(intentos === 0 ? KI_Q : Math.ceil(KI_Q / 2), btn); }
     } else {
       intentos++;
       fb.className = 'fb mal';
@@ -370,6 +372,7 @@ function numCard(cont, it, i){
 }
 /* Pregunta de elegir. it = { q, svg?, opts: [html], ok: índice, expl } */
 function mcCard(cont, it, i){
+  NQ++;
   const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
   if (it.svg) card.appendChild(el('div', 'figura', it.svg));
   const orden = it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k));
@@ -385,7 +388,7 @@ function mcCard(cont, it, i){
       registrar(ok, it.q, (it.txt || it.opts)[it.ok], (it.txt || it.opts)[k]);
       fb.className = 'fb ' + (ok ? 'ok' : 'mal');
       fb.innerHTML = (ok ? `✅ ${pick(PRAISE)}` : '❌ La correcta está marcada en verde.') + `<span class="expl">${it.expl}</span>`;
-      if (ok) award(10, b);
+      if (ok) award(KI_Q, b);
     };
     b.dataset.k = k; box.appendChild(b);
   });
@@ -395,6 +398,7 @@ function mcCard(cont, it, i){
 function pinta(id, items, fn){ const c = $(id); c.innerHTML = ''; items.forEach((it, i) => (fn || (it.opts ? mcCard : numCard))(c, it, i)); }
 /* Reto de 10 con una sola corrección. items = [{ q, campos, expl, nivel }] */
 function reto(id, items){
+  NQ += items.length;
   const c = $(id); c.innerHTML = '';
   const filas = items.map((it, i) => {
     const row = el('div', 'reto-item', `<span class="nivel n${it.nivel}">${['', 'fácil', 'medio', 'difícil'][it.nivel]}</span><span><b>${i + 1}.</b> ${it.q}</span>`);
@@ -423,7 +427,7 @@ function reto(id, items){
         registrar(ok, f.it.q, sol, f.inps.map((x, k) => (f.it.campos[k].pre || '') + (x.value || '?') + (f.it.campos[k].suf || '')).join(' '));
       }
     });
-    if (!corregido){ let ki = ac * 5; if (ac === items.length){ ki += 20; confetti(); toast(`🏆 ¡${ac} de ${ac}! +20 Ki extra`); } if (ki) award(ki, btn); }
+    if (!corregido){ let ki = ac * KI_Q; if (ac === items.length){ confetti(); toast(`🏆 ¡${ac} de ${ac}! ¡Pleno!`); } if (ki) award(ki, btn); }
     corregido = true;
     const est = ac >= 9 ? 3 : ac >= 7 ? 2 : ac >= 5 ? 1 : 0;
     res.innerHTML = `<span class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</span>${ac} de ${items.length} aciertos<br><span style="font-weight:400">${['¡Ánimo! Repasa la pestaña Estudia y vuelve a intentarlo.', 'Vas por buen camino. Pulsa Nuevas preguntas y prueba otra vez.', '¡Muy bien! Casi lo dominas.', '¡Fantástico!'][est]}</span>`;
@@ -467,7 +471,9 @@ document.querySelectorAll('.tab').forEach(b => {
   };
 });
 let ronda = 0;
-function nuevaRonda(){ ronda++; $('ronda').textContent = `Ronda ${ronda}`; renderAll(); }
+/* Reparto de Ki: todas las preguntas de una ronda bien a la primera = 7 esferas (7 × 60 Ki) */
+function repartoKi(){ KI_Q = Math.ceil(KI_PER_SPHERE * 7 / Math.max(1, NQ)); const k = document.getElementById('kiq'); if (k) k.textContent = KI_Q; }
+function nuevaRonda(){ ronda++; $('ronda').textContent = `Ronda ${ronda}`; NQ = 0; renderAll(); repartoKi(); }
 function arrancar(){
   $('btn-nuevas').onclick = () => { nuevaRonda(); toast('🎲 ¡Preguntas nuevas!'); };
   $('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados(); nuevaRonda(); window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} toast('🎲 ¡A por otra ronda!'); };
