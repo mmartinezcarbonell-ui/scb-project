@@ -88,15 +88,19 @@ const CATALOG = {
     {
       id: "2",
       title: "Demostrativos y posesivos",
+      store: "scbUnidad_lengua6_u2",
       items: [
-        { id: "gramatica", title: "Gramática: demostrativos y posesivos", temas: "También repasa numerales e indefinidos", web: "demostrativos-posesivos-numerales-6p.html" },
+        { id: "gramatica", title: "Gramática: demostrativos y posesivos", temas: "Cercanía, distancia media y lejanía · Posesivos determinantes y complementos",
+          web: "lengua_6_u2_01_demostrativos_posesivos.html", ds: "dragonSpheres_lengua6_u2_s1" },
       ],
     },
     {
       id: "3",
       title: "Numerales e indefinidos",
+      store: "scbUnidad_lengua6_u3",
       items: [
-        { id: "gramatica", title: "Gramática: numerales e indefinidos", temas: "También repasa demostrativos y posesivos", web: "demostrativos-posesivos-numerales-6p.html" },
+        { id: "gramatica", title: "Gramática: numerales e indefinidos", temas: "Cardinales y ordinales · Indefinidos · Repaso de demostrativos y posesivos",
+          web: "lengua_6_u3_01_numerales_indefinidos.html", ds: "dragonSpheres_lengua6_u3_s1" },
       ],
     },
     {
