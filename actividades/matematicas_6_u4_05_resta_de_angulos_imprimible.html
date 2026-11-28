@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 5 para imprimir · Resta de ángulos · 6.º Primaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ece9f4;font-family:'Nunito',system-ui,sans-serif;color:#1f2333}
+.barra{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:16px}
+.barra p{margin:0;width:100%;text-align:center;font-size:15px;color:#4a4f63}
+.barra button{font-family:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;color:#fff;background:#5b4b9a;box-shadow:0 4px 0 #3e3270}
+.barra button.sec{background:#2a9d8f;box-shadow:0 4px 0 #1d6f65}
+.barra button:active{transform:translateY(3px);box-shadow:none}
+.hojas{overflow-x:auto;padding:0 12px 24px}
+.page{width:794px;height:1123px;box-sizing:border-box;padding:44px 48px;background:#fff;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;margin:0 auto 24px;box-shadow:0 6px 20px rgba(0,0,0,.15);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:16px;line-height:1.45}
+.page::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#5b4b9a}
+.page.sol::before{background:#2a9d8f}
+.cab{display:flex;align-items:center;gap:18px;margin-top:6px}
+.cab .u{width:76px;height:76px;border-radius:50%;background:#5b4b9a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:44px;flex:none}
+.cab .k{font-size:13px;font-weight:800;color:#5b4b9a}
+.cab h1{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1.05}
+.nombre{display:flex;gap:24px;font-size:15px;font-weight:600}
+.nombre div{display:flex;align-items:flex-end;gap:8px}
+.nombre span{flex:1;border-bottom:1.5px solid #1f2333;height:20px}
+.recuerda{background:#f3f0fb;border:2px solid #5b4b9a;border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;gap:10px}
+.recuerda .t{display:flex;align-items:center;gap:10px;font-size:15px}
+.pill{background:#5b4b9a;color:#fff;border-radius:999px;padding:2px 14px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;flex:none}
+.blanco{background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}
+.fila{display:flex;gap:16px}
+.fila>*{flex:1;min-width:0}
+.ej{display:flex;flex-direction:column;gap:8px}
+.ej-t{display:flex;align-items:center;gap:10px}
+.ej-t .b{width:34px;height:34px;border-radius:50%;background:#f0a030;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;flex:none}
+.ej-t h2{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px}
+.peq{font-size:14px;color:#4a4f63}
+.hueco{display:inline-block;width:70px;border-bottom:1.5px solid #1f2333;height:1.1em;vertical-align:bottom}
+.hueco.c{width:44px}.hueco.l{width:130px}
+.linea{border-bottom:1.5px solid #9aa0b4;height:32px}
+.caja{border:2px dashed #b9b2d6;border-radius:12px;padding:10px 12px;font-size:18px;font-weight:700}
+.caja.v{border-color:#2a9d8f}
+table.tb{border-collapse:collapse;width:100%;font-size:17px}
+table.tb th{background:#5b4b9a;color:#fff;padding:6px;border:1.5px solid #5b4b9a}
+table.tb td{border:1.5px solid #b9b2d6;height:var(--h,46px);padding:0 8px;font-weight:800}
+table.tb.v th{background:#2a9d8f;border-color:#2a9d8f}
+table.tb.v td{border-color:#a7d8d1}
+.cuenta{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;text-align:right;line-height:1.25;border:2px dashed #b9b2d6;border-radius:12px;padding:8px 14px}
+.cuenta .r{border-top:2px solid #1f2333;height:34px;margin-top:4px}
+.nota{background:#fff4e0;border-radius:12px;padding:8px 12px;font-size:15px}
+.estrellas{background:#5b4b9a;color:#fff;border-radius:18px;padding:14px 20px;display:flex;gap:20px;align-items:center}
+.estrellas .tt{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #d9d4ee;padding-top:10px;font-size:13px;color:#4a4f63}
+.pie b{color:#5b4b9a}
+.sol .k{color:#2a9d8f}
+.sol .s{border-bottom:1.5px solid #e2e5ee;padding-bottom:9px}
+.sol .s>b:first-child{color:#5b4b9a}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  .hojas{padding:0;overflow:visible}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  body.solo-ficha .sol,body.solo-sol .ficha{display:none}
+}
+</style>
+</head>
+<body>
+<div class="barra">
+  <button type="button" id="imp-ficha">🖨️ Imprimir ficha (2 páginas)</button>
+  <button type="button" class="sec" id="imp-sol">🖨️ Imprimir soluciones</button>
+  <p>Hojas A4. En la ventana de impresión, elige escala 100 % y activa «Gráficos de fondo» para que salgan los colores.</p>
+</div>
+<div class="hojas">
+<div class="page ficha">
+<div class="cab"><div class="u">4</div><div style="flex:1"><div class="k">Matemáticas · 6.º de Primaria · Sesión 5</div><h1>Resta de ángulos</h1></div></div>
+<div class="nombre"><div style="flex:2">Nombre:<span></span></div><div style="flex:1">Fecha:<span></span></div></div>
+<div class="recuerda">
+<div class="t"><span class="pill">Recuerda</span><span>Antes de restar, si arriba hay <b>menos</b> segundos (o minutos) que abajo, pido prestado: <b>1' = 60"</b> y <b>1° = 60'</b>.</span></div>
+<div class="fila" style="align-items:center;gap:8px">
+<div class="cuenta" style="background:#fff;border-style:solid;font-size:19px"><div>74° 22' 30"</div><div>− 41° 47' 40"</div></div>
+<div style="font-weight:800;color:#c2410c;text-align:center;flex:0 0 70px;font-size:14px">1' = 60"<br>→</div>
+<div class="cuenta" style="background:#fff;border-style:solid;font-size:19px"><div>74° 21' 90"</div><div>− 41° 47' 40"</div></div>
+<div style="font-weight:800;color:#c2410c;text-align:center;flex:0 0 70px;font-size:14px">1° = 60'<br>→</div>
+<div class="cuenta" style="background:#fff;border-style:solid;font-size:19px"><div>73° 81' 90"</div><div>− 41° 47' 40"</div><div style="border-top:2px solid #1f2333;color:#5b4b9a">32° 34' 50"</div></div>
+</div></div><div class="ej"><div class="ej-t"><div class="b">1</div><h2>Resta dibujando</h2></div>
+<div class="peq">Dibuja el ángulo mayor y, encima, el menor con el mismo vértice y un lado común. El ángulo que sobra es la resta.</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<div class="caja" style="height:130px">70° − 15°</div><div class="caja" style="height:130px">140° − 90°</div><div class="caja" style="height:130px">40° − 30°</div><div class="caja" style="height:130px">120° − 30°</div>
+</div></div><div class="ej"><div class="ej-t"><div class="b">2</div><h2>Calcula la resta</h2></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><div class="cuenta"><div>35° 57'</div><div>− 28° 39'</div><div class="r"></div></div><div class="cuenta"><div>22° 25' 36"</div><div>− 19° 26' 49"</div><div class="r"></div></div><div class="cuenta"><div>29° 47'</div><div>− 12° 52'</div><div class="r"></div></div><div class="cuenta"><div>8° 19'</div><div>− 5° 28' 36"</div><div class="r"></div></div><div class="cuenta"><div>71° 55"</div><div>− 18° 56"</div><div class="r"></div></div><div class="cuenta"><div>42° 16"</div><div>− 39° 44' 29"</div><div class="r"></div></div></div><div class="peq">Si a un ángulo le faltan los minutos, piensa que tiene 0' (71° 55" = 71° 0' 55").</div></div><div class="pie"><div>Pido prestado: 1° = 60' y 1' = 60".</div><b>1 / 2</b></div>
+</div>
+<div class="page ficha">
+<div class="ej"><div class="ej-t"><div class="b">3</div><h2>Piensa y resuelve: ¿está afilado el cuchillo?</h2></div>
+<div class="fila" style="align-items:center">
+<div class="nota" style="font-size:16px;flex:2">Un cuchillo está <b>afilado</b> si el borde de su hoja tiene un ángulo <b>entre 36° y 40°</b>. Si es menor, está <b>muy afilado</b>; si es mayor, <b>no está afilado</b>.</div>
+<svg width="120" height="110" viewBox="0 0 120 110" aria-hidden="true" style="flex:none"><path d="M60 100 L32 8 L88 8 Z" fill="#d9dde6" stroke="#1f2333" stroke-width="2.5"/><path d="M48 62 A40 40 0 0 0 72 62" fill="none" stroke="#d9534f" stroke-width="3"/><text x="60" y="30" text-anchor="middle" font-size="14" font-weight="800" font-family="Nunito">36°–40°</text></svg>
+</div>
+<div><b>a)</b> ¿Está afilado un cuchillo cuyo borde mide <b>37° 22"</b>? <span class="hueco l"></span></div>
+<div><b>b)</b> ¿Cuánto más debería medir para que <b>no</b> esté afilado? <span class="hueco l"></span> ¿Y cuánto menos para que esté <b>muy afilado</b>? <span class="hueco l"></span></div>
+<div class="linea"></div><div class="linea"></div>
+<div><b>c)</b> Inventa un ángulo para un cuchillo afilado: <span class="hueco l"></span>. ¿Cuántos grados más o menos debería tener para que no esté afilado o esté muy afilado?</div>
+<div class="linea"></div></div><div class="ej"><div class="ej-t"><div class="b">4</div><h2>Los ángulos recortados</h2></div>
+<div class="caja" style="font-size:16px;font-weight:600">Superponemos el ángulo de <b>42° 30'</b> sobre el de <b>66° 30'</b>. ¿Cuánto mide más el mayor que el menor? <span class="hueco l"></span></div></div><div class="ej"><div class="ej-t"><div class="b">5</div><h2>Cálculo mental: restar 999, 1.999, 2.999…</h2></div>
+<div class="nota">Truco: para restar <b>999</b>, resto <b>1.000</b> y sumo <b>1</b>. &nbsp; 3.718 − 999 → 2.718 + 1 = <b>2.719</b></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;font-size:17px;font-weight:700"><div>2.145 − 999 = <span class="hueco"></span></div><div>3.862 − 1.999 = <span class="hueco"></span></div><div>4.734 − 2.999 = <span class="hueco"></span></div><div>7.831 − 5.999 = <span class="hueco"></span></div><div>9.173 − 6.999 = <span class="hueco"></span></div><div>6.449 − 4.999 = <span class="hueco"></span></div><div>8.256 − 6.999 = <span class="hueco"></span></div><div>9.688 − 8.999 = <span class="hueco"></span></div><div>7.201 − 5.999 = <span class="hueco"></span></div></div>
+<div style="font-size:16px">Escribe <b>1.456</b> y <b>3.184</b> como resta de un número menos 4.999: <span class="hueco l"></span> · <span class="hueco l"></span></div></div><div class="estrellas"><div style="flex:1"><div class="tt">¿Cómo me ha salido?</div><div style="font-size:15px;margin-top:4px">Colorea las estrellas. Explica a un adulto cuándo hay que «pedir prestado».</div></div><svg width="190" height="56" viewBox="0 0 190 56" aria-hidden="true" style="flex:none"><g fill="none" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round"><path d="M30 4 L37 20 L54 21 L41 32 L45 49 L30 40 L15 49 L19 32 L6 21 L23 20 Z"/><path d="M95 4 L102 20 L119 21 L106 32 L110 49 L95 40 L80 49 L84 32 L71 21 L88 20 Z"/><path d="M160 4 L167 20 L184 21 L171 32 L175 49 L160 40 L145 49 L149 32 L136 21 L153 20 Z"/></g></svg></div><div class="pie"><div>Resta de ángulos · Sesión 5</div><b>2 / 2</b></div>
+</div>
+<div class="page sol">
+<div style="margin-top:6px"><div class="k" style="font-size:13px;font-weight:800">Para el adulto · imprimir aparte</div><h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px">Soluciones · Ficha 5</h1></div>
+<div style="display:flex;flex-direction:column;gap:9px"><div class="s"><b>1.</b> 70° − 15° = <b>55°</b> · 140° − 90° = <b>50°</b> · 40° − 30° = <b>10°</b> · 120° − 30° = <b>90°</b></div>
+<div class="s"><b>2.</b> 35° 57' − 28° 39': no hace falta pedir → <b>7° 18'</b><br>22° 25' 36" − 19° 26' 49": 21° 84' 96" → <b>2° 58' 47"</b><br>29° 47' − 12° 52': 28° 107' → <b>16° 55'</b><br>8° 19' − 5° 28' 36": 7° 78' 60" → <b>2° 50' 24"</b><br>71° 55" − 18° 56": 70° 59' 115" → <b>52° 59' 59"</b><br>42° 16" − 39° 44' 29": 41° 59' 76" → <b>2° 15' 47"</b></div>
+<div class="s"><b>3.</b> a) <b>Sí</b>: 37° 0' 22" está entre 36° y 40°. · b) Para no estar afilado debe pasar de 40°: 40° − 37° 0' 22" = 39° 59' 60" − 37° 0' 22" = <b>más de 2° 59' 38"</b>. Para estar muy afilado debe bajar de 36°: 37° 0' 22" − 36° = <b>más de 1° 0' 22"</b>. · c) Respuesta libre (cualquier ángulo entre 36° y 40°).</div>
+<div class="s"><b>4.</b> 66° 30' − 42° 30' = <b>24°</b></div>
+<div class="s"><b>5.</b> 2.145 − 999 = <b>1.146</b> · 3.862 − 1.999 = <b>1.863</b> · 4.734 − 2.999 = <b>1.735</b> · 7.831 − 5.999 = <b>1.832</b> · 9.173 − 6.999 = <b>2.174</b> · 6.449 − 4.999 = <b>1.450</b> · 8.256 − 6.999 = <b>1.257</b> · 9.688 − 8.999 = <b>689</b> · 7.201 − 5.999 = <b>1.202</b> · 1.456 = <b>6.455 − 4.999</b> · 3.184 = <b>8.183 − 4.999</b></div></div>
+<div class="nota"><b style="font-family:'Baloo 2',sans-serif;font-size:19px">Qué vigilar</b><br>Que pida prestado <b>antes</b> de restar y que no reste «el pequeño del grande» al revés dentro de una columna (error típico: 25' − 26' = 1'). Que compruebe sumando: resultado + sustraendo = minuendo.</div>
+<div class="nota" style="background:#f3f0fb"><b style="font-family:'Baloo 2',sans-serif;font-size:19px">Después del papel</b><br>Cuando termine la ficha, puede repasar con la ficha interactiva de la sesión 5 en el ordenador.</div>
+</div>
+</div>
+<script>
+(function () {
+  function imprimir(modo) { document.body.className = modo; window.print(); }
+  document.getElementById("imp-ficha").addEventListener("click", function () { imprimir("solo-ficha"); });
+  document.getElementById("imp-sol").addEventListener("click", function () { imprimir("solo-sol"); });
+  window.addEventListener("afterprint", function () { document.body.className = ""; });
+  /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+  function avisar() {
+    if (window.parent === window) return;
+    window.parent.postMessage({ scbHeight: document.body.offsetHeight }, "*");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener("load", avisar);
+  avisar();
+})();
+</script>
+</body>
+</html>

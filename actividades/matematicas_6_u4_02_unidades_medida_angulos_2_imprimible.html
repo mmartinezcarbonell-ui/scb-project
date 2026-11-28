@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 2 para imprimir · Unidades de medida de ángulos (II) · 6.º Primaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ece9f4;font-family:'Nunito',system-ui,sans-serif;color:#1f2333}
+.barra{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:16px}
+.barra p{margin:0;width:100%;text-align:center;font-size:15px;color:#4a4f63}
+.barra button{font-family:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;color:#fff;background:#5b4b9a;box-shadow:0 4px 0 #3e3270}
+.barra button.sec{background:#2a9d8f;box-shadow:0 4px 0 #1d6f65}
+.barra button:active{transform:translateY(3px);box-shadow:none}
+.hojas{overflow-x:auto;padding:0 12px 24px}
+.page{width:794px;height:1123px;box-sizing:border-box;padding:44px 48px;background:#fff;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;margin:0 auto 24px;box-shadow:0 6px 20px rgba(0,0,0,.15);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:16px;line-height:1.45}
+.page::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#5b4b9a}
+.page.sol::before{background:#2a9d8f}
+.cab{display:flex;align-items:center;gap:18px;margin-top:6px}
+.cab .u{width:76px;height:76px;border-radius:50%;background:#5b4b9a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:44px;flex:none}
+.cab .k{font-size:13px;font-weight:800;color:#5b4b9a}
+.cab h1{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1.05}
+.nombre{display:flex;gap:24px;font-size:15px;font-weight:600}
+.nombre div{display:flex;align-items:flex-end;gap:8px}
+.nombre span{flex:1;border-bottom:1.5px solid #1f2333;height:20px}
+.recuerda{background:#f3f0fb;border:2px solid #5b4b9a;border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;gap:10px}
+.recuerda .t{display:flex;align-items:center;gap:10px;font-size:15px}
+.pill{background:#5b4b9a;color:#fff;border-radius:999px;padding:2px 14px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;flex:none}
+.blanco{background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}
+.fila{display:flex;gap:16px}
+.fila>*{flex:1;min-width:0}
+.ej{display:flex;flex-direction:column;gap:8px}
+.ej-t{display:flex;align-items:center;gap:10px}
+.ej-t .b{width:34px;height:34px;border-radius:50%;background:#f0a030;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;flex:none}
+.ej-t h2{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px}
+.peq{font-size:14px;color:#4a4f63}
+.hueco{display:inline-block;width:70px;border-bottom:1.5px solid #1f2333;height:1.1em;vertical-align:bottom}
+.hueco.c{width:44px}.hueco.l{width:130px}
+.linea{border-bottom:1.5px solid #9aa0b4;height:32px}
+.caja{border:2px dashed #b9b2d6;border-radius:12px;padding:10px 12px;font-size:18px;font-weight:700}
+.caja.v{border-color:#2a9d8f}
+table.tb{border-collapse:collapse;width:100%;font-size:17px}
+table.tb th{background:#5b4b9a;color:#fff;padding:6px;border:1.5px solid #5b4b9a}
+table.tb td{border:1.5px solid #b9b2d6;height:46px;padding:0 8px;font-weight:800}
+table.tb.v th{background:#2a9d8f;border-color:#2a9d8f}
+table.tb.v td{border-color:#a7d8d1}
+.cuenta{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;text-align:right;line-height:1.25;border:2px dashed #b9b2d6;border-radius:12px;padding:8px 14px}
+.cuenta .r{border-top:2px solid #1f2333;height:34px;margin-top:4px}
+.nota{background:#fff4e0;border-radius:12px;padding:8px 12px;font-size:15px}
+.estrellas{background:#5b4b9a;color:#fff;border-radius:18px;padding:14px 20px;display:flex;gap:20px;align-items:center}
+.estrellas .tt{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #d9d4ee;padding-top:10px;font-size:13px;color:#4a4f63}
+.pie b{color:#5b4b9a}
+.sol .k{color:#2a9d8f}
+.sol .s{border-bottom:1.5px solid #e2e5ee;padding-bottom:9px}
+.sol .s>b:first-child{color:#5b4b9a}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  .hojas{padding:0;overflow:visible}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  body.solo-ficha .sol,body.solo-sol .ficha{display:none}
+}
+</style>
+</head>
+<body>
+<div class="barra">
+  <button type="button" id="imp-ficha">🖨️ Imprimir ficha (2 páginas)</button>
+  <button type="button" class="sec" id="imp-sol">🖨️ Imprimir soluciones</button>
+  <p>Hojas A4. En la ventana de impresión, elige escala 100 % y activa «Gráficos de fondo» para que salgan los colores.</p>
+</div>
+<div class="hojas">
+<div class="page ficha">
+<div class="cab"><div class="u">4</div><div style="flex:1"><div class="k">Matemáticas · 6.º de Primaria · Sesión 2</div><h1>Unidades de medida de ángulos (II)</h1></div></div>
+<div class="nombre"><div style="flex:2">Nombre:<span></span></div><div style="flex:1">Fecha:<span></span></div></div>
+<div class="recuerda">
+<div class="t"><span class="pill">Recuerda</span><span>De una unidad <b>menor a una mayor</b>, divido entre 60. El <b>resto</b> se queda en la unidad pequeña.</span></div>
+<div class="fila" style="align-items:center">
+<div class="blanco" style="flex:1.4;font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;line-height:1.3">9.258" : 60 = 154' y sobran <span style="color:#2a9d8f">18"</span><br>154' : 60 = <span style="color:#5b4b9a">2°</span> y sobran <span style="color:#c2410c">34'</span></div>
+<div class="blanco" style="text-align:center;font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800">9.258" = <span style="color:#5b4b9a">2°</span> <span style="color:#c2410c">34'</span> <span style="color:#2a9d8f">18"</span></div>
+</div>
+<div class="blanco"><b>Truco para comprobar:</b> vuelve a multiplicar. 2 × 60 = 120' + 34' = 154' → 154 × 60 = 9.240" + 18" = 9.258" ✔</div>
+</div><div class="ej"><div class="ej-t"><div class="b">1</div><h2>Expresa en grados y minutos</h2></div>
+<div class="fila">
+<div class="caja">894' = <span class="hueco c"></span>° <span class="hueco c"></span>'</div>
+<div class="caja">1.380' = <span class="hueco c"></span>° <span class="hueco c"></span>'</div>
+<div class="caja">205' = <span class="hueco c"></span>° <span class="hueco c"></span>'</div>
+</div><div class="peq">Haz las divisiones en el espacio de abajo.</div><div class="linea"></div><div class="linea"></div></div><div class="ej"><div class="ej-t"><div class="b">2</div><h2>Expresa en minutos y segundos</h2></div>
+<div class="fila">
+<div class="caja v">1.650" = <span class="hueco c"></span>' <span class="hueco c"></span>"</div>
+<div class="caja v">2.666" = <span class="hueco c"></span>' <span class="hueco c"></span>"</div>
+<div class="caja v">750" = <span class="hueco c"></span>' <span class="hueco c"></span>"</div>
+</div><div class="linea"></div><div class="linea"></div></div><div class="ej"><div class="ej-t"><div class="b">3</div><h2>Expresa en grados, minutos y segundos</h2></div>
+<div class="peq">Divide dos veces entre 60. Haz las cuentas dentro de cada recuadro.</div>
+<div class="fila"><div class="caja" style="display:flex;flex-direction:column;justify-content:space-between;min-height:150px"><span style="font-size:22px">15.754"</span><span style="font-size:17px">= <span class="hueco c"></span>° <span class="hueco c"></span>' <span class="hueco c"></span>"</span></div><div class="caja" style="display:flex;flex-direction:column;justify-content:space-between;min-height:150px"><span style="font-size:22px">32.890"</span><span style="font-size:17px">= <span class="hueco c"></span>° <span class="hueco c"></span>' <span class="hueco c"></span>"</span></div><div class="caja" style="display:flex;flex-direction:column;justify-content:space-between;min-height:150px"><span style="font-size:22px">45.112"</span><span style="font-size:17px">= <span class="hueco c"></span>° <span class="hueco c"></span>' <span class="hueco c"></span>"</span></div></div></div><div class="pie"><div>Divido entre 60 dos veces: segundos → minutos → grados.</div><b>1 / 2</b></div>
+</div>
+<div class="page ficha">
+<div class="ej"><div class="ej-t"><div class="b">4</div><h2>El reloj y los ángulos</h2></div>
+<div class="fila" style="align-items:center">
+<div style="flex:none"><svg width="170" height="170" viewBox="-90 -90 180 180" role="img" aria-label="Reloj"><circle r="86" fill="#fff" stroke="#1f2333" stroke-width="4"/><line x1="0.0" y1="-70.0" x2="0.0" y2="-80.0" stroke="#1f2333" stroke-width="2.5"/><line x1="7.9" y1="-75.6" x2="8.4" y2="-79.6" stroke="#1f2333" stroke-width="1"/><line x1="15.8" y1="-74.3" x2="16.6" y2="-78.3" stroke="#1f2333" stroke-width="1"/><line x1="23.5" y1="-72.3" x2="24.7" y2="-76.1" stroke="#1f2333" stroke-width="1"/><line x1="30.9" y1="-69.4" x2="32.5" y2="-73.1" stroke="#1f2333" stroke-width="1"/><line x1="35.0" y1="-60.6" x2="40.0" y2="-69.3" stroke="#1f2333" stroke-width="2.5"/><line x1="44.7" y1="-61.5" x2="47.0" y2="-64.7" stroke="#1f2333" stroke-width="1"/><line x1="50.9" y1="-56.5" x2="53.5" y2="-59.5" stroke="#1f2333" stroke-width="1"/><line x1="56.5" y1="-50.9" x2="59.5" y2="-53.5" stroke="#1f2333" stroke-width="1"/><line x1="61.5" y1="-44.7" x2="64.7" y2="-47.0" stroke="#1f2333" stroke-width="1"/><line x1="60.6" y1="-35.0" x2="69.3" y2="-40.0" stroke="#1f2333" stroke-width="2.5"/><line x1="69.4" y1="-30.9" x2="73.1" y2="-32.5" stroke="#1f2333" stroke-width="1"/><line x1="72.3" y1="-23.5" x2="76.1" y2="-24.7" stroke="#1f2333" stroke-width="1"/><line x1="74.3" y1="-15.8" x2="78.3" y2="-16.6" stroke="#1f2333" stroke-width="1"/><line x1="75.6" y1="-7.9" x2="79.6" y2="-8.4" stroke="#1f2333" stroke-width="1"/><line x1="70.0" y1="-0.0" x2="80.0" y2="-0.0" stroke="#1f2333" stroke-width="2.5"/><line x1="75.6" y1="7.9" x2="79.6" y2="8.4" stroke="#1f2333" stroke-width="1"/><line x1="74.3" y1="15.8" x2="78.3" y2="16.6" stroke="#1f2333" stroke-width="1"/><line x1="72.3" y1="23.5" x2="76.1" y2="24.7" stroke="#1f2333" stroke-width="1"/><line x1="69.4" y1="30.9" x2="73.1" y2="32.5" stroke="#1f2333" stroke-width="1"/><line x1="60.6" y1="35.0" x2="69.3" y2="40.0" stroke="#1f2333" stroke-width="2.5"/><line x1="61.5" y1="44.7" x2="64.7" y2="47.0" stroke="#1f2333" stroke-width="1"/><line x1="56.5" y1="50.9" x2="59.5" y2="53.5" stroke="#1f2333" stroke-width="1"/><line x1="50.9" y1="56.5" x2="53.5" y2="59.5" stroke="#1f2333" stroke-width="1"/><line x1="44.7" y1="61.5" x2="47.0" y2="64.7" stroke="#1f2333" stroke-width="1"/><line x1="35.0" y1="60.6" x2="40.0" y2="69.3" stroke="#1f2333" stroke-width="2.5"/><line x1="30.9" y1="69.4" x2="32.5" y2="73.1" stroke="#1f2333" stroke-width="1"/><line x1="23.5" y1="72.3" x2="24.7" y2="76.1" stroke="#1f2333" stroke-width="1"/><line x1="15.8" y1="74.3" x2="16.6" y2="78.3" stroke="#1f2333" stroke-width="1"/><line x1="7.9" y1="75.6" x2="8.4" y2="79.6" stroke="#1f2333" stroke-width="1"/><line x1="0.0" y1="70.0" x2="0.0" y2="80.0" stroke="#1f2333" stroke-width="2.5"/><line x1="-7.9" y1="75.6" x2="-8.4" y2="79.6" stroke="#1f2333" stroke-width="1"/><line x1="-15.8" y1="74.3" x2="-16.6" y2="78.3" stroke="#1f2333" stroke-width="1"/><line x1="-23.5" y1="72.3" x2="-24.7" y2="76.1" stroke="#1f2333" stroke-width="1"/><line x1="-30.9" y1="69.4" x2="-32.5" y2="73.1" stroke="#1f2333" stroke-width="1"/><line x1="-35.0" y1="60.6" x2="-40.0" y2="69.3" stroke="#1f2333" stroke-width="2.5"/><line x1="-44.7" y1="61.5" x2="-47.0" y2="64.7" stroke="#1f2333" stroke-width="1"/><line x1="-50.9" y1="56.5" x2="-53.5" y2="59.5" stroke="#1f2333" stroke-width="1"/><line x1="-56.5" y1="50.9" x2="-59.5" y2="53.5" stroke="#1f2333" stroke-width="1"/><line x1="-61.5" y1="44.7" x2="-64.7" y2="47.0" stroke="#1f2333" stroke-width="1"/><line x1="-60.6" y1="35.0" x2="-69.3" y2="40.0" stroke="#1f2333" stroke-width="2.5"/><line x1="-69.4" y1="30.9" x2="-73.1" y2="32.5" stroke="#1f2333" stroke-width="1"/><line x1="-72.3" y1="23.5" x2="-76.1" y2="24.7" stroke="#1f2333" stroke-width="1"/><line x1="-74.3" y1="15.8" x2="-78.3" y2="16.6" stroke="#1f2333" stroke-width="1"/><line x1="-75.6" y1="7.9" x2="-79.6" y2="8.4" stroke="#1f2333" stroke-width="1"/><line x1="-70.0" y1="0.0" x2="-80.0" y2="0.0" stroke="#1f2333" stroke-width="2.5"/><line x1="-75.6" y1="-7.9" x2="-79.6" y2="-8.4" stroke="#1f2333" stroke-width="1"/><line x1="-74.3" y1="-15.8" x2="-78.3" y2="-16.6" stroke="#1f2333" stroke-width="1"/><line x1="-72.3" y1="-23.5" x2="-76.1" y2="-24.7" stroke="#1f2333" stroke-width="1"/><line x1="-69.4" y1="-30.9" x2="-73.1" y2="-32.5" stroke="#1f2333" stroke-width="1"/><line x1="-60.6" y1="-35.0" x2="-69.3" y2="-40.0" stroke="#1f2333" stroke-width="2.5"/><line x1="-61.5" y1="-44.7" x2="-64.7" y2="-47.0" stroke="#1f2333" stroke-width="1"/><line x1="-56.5" y1="-50.9" x2="-59.5" y2="-53.5" stroke="#1f2333" stroke-width="1"/><line x1="-50.9" y1="-56.5" x2="-53.5" y2="-59.5" stroke="#1f2333" stroke-width="1"/><line x1="-44.7" y1="-61.5" x2="-47.0" y2="-64.7" stroke="#1f2333" stroke-width="1"/><line x1="-35.0" y1="-60.6" x2="-40.0" y2="-69.3" stroke="#1f2333" stroke-width="2.5"/><line x1="-30.9" y1="-69.4" x2="-32.5" y2="-73.1" stroke="#1f2333" stroke-width="1"/><line x1="-23.5" y1="-72.3" x2="-24.7" y2="-76.1" stroke="#1f2333" stroke-width="1"/><line x1="-15.8" y1="-74.3" x2="-16.6" y2="-78.3" stroke="#1f2333" stroke-width="1"/><line x1="-7.9" y1="-75.6" x2="-8.4" y2="-79.6" stroke="#1f2333" stroke-width="1"/><text x="30.0" y="-46.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">1</text><text x="52.0" y="-24.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">2</text><text x="60.0" y="6.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">3</text><text x="52.0" y="36.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">4</text><text x="30.0" y="58.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">5</text><text x="0.0" y="66.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">6</text><text x="-30.0" y="58.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">7</text><text x="-52.0" y="36.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">8</text><text x="-60.0" y="6.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">9</text><text x="-52.0" y="-24.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">10</text><text x="-30.0" y="-46.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">11</text><text x="-0.0" y="-54.0" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#1f2333">12</text><line x1="0" y1="0" x2="11.6" y2="-43.5" stroke="#5b4b9a" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="0" x2="0.0" y2="68.0" stroke="#f0a030" stroke-width="5" stroke-linecap="round"/><circle r="6" fill="#1f2333"/></svg></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div><b>a)</b> El minutero da una vuelta entera (360°) en 60 minutos. ¿Cuántos grados gira en <b>1 minuto</b>? <span class="hueco"></span></div>
+<div><b>b)</b> ¿Qué ángulo describe el minutero desde las 12 en punto hasta las <b>12 y media</b>? <span class="hueco"></span></div>
+<div><b>c)</b> ¿Y desde las 12 hasta las <b>12 y cuarto</b>? <span class="hueco"></span></div>
+<div><b>d)</b> ¿Cuántos <b>segundos</b> tarda el minutero en girar 1°? <span class="hueco"></span></div>
+</div></div></div><div class="ej"><div class="ej-t"><div class="b">5</div><h2>Ordena de mayor a menor</h2></div>
+<div class="peq">Pasa los tres ángulos a la misma unidad. ¿Hay más de una forma de hacerlo?</div>
+<div class="fila"><div class="caja v" style="text-align:center;font-size:24px">12.065"</div><div class="caja v" style="text-align:center;font-size:24px">3° 21'</div><div class="caja v" style="text-align:center;font-size:24px">202'</div></div>
+<div class="linea"></div><div class="linea"></div>
+<div style="font-size:18px;font-weight:700">Orden: <span class="hueco l"></span> &gt; <span class="hueco l"></span> &gt; <span class="hueco l"></span></div></div><div class="ej"><div class="ej-t"><div class="b">6</div><h2>Detectives del error</h2></div>
+<div class="fila">
+<div class="caja" style="font-size:16px;font-weight:600">Marcos dice: <b style="font-size:20px">3.720" = 1° 2'</b><br>¿Tiene razón? <span class="hueco"></span></div>
+<div class="caja" style="font-size:16px;font-weight:600">Ana dice: <b style="font-size:20px">150' = 1° 50'</b><br>¿Tiene razón? <span class="hueco"></span></div>
+</div><div class="peq">Explica por qué en las líneas:</div><div class="linea"></div><div class="linea"></div></div><div class="estrellas"><div style="flex:1"><div class="tt">¿Cómo me ha salido?</div><div style="font-size:15px;margin-top:4px">Colorea las estrellas. Después explica a un adulto cómo has resuelto el ejercicio 3.</div></div><svg width="190" height="56" viewBox="0 0 190 56" aria-hidden="true" style="flex:none"><g fill="none" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round"><path d="M30 4 L37 20 L54 21 L41 32 L45 49 L30 40 L15 49 L19 32 L6 21 L23 20 Z"/><path d="M95 4 L102 20 L119 21 L106 32 L110 49 L95 40 L80 49 L84 32 L71 21 L88 20 Z"/><path d="M160 4 L167 20 L184 21 L171 32 L175 49 L160 40 L145 49 L149 32 L136 21 L153 20 Z"/></g></svg></div><div class="pie"><div>Unidades de medida de ángulos (II) · Sesión 2</div><b>2 / 2</b></div>
+</div>
+<div class="page sol">
+<div style="margin-top:6px"><div class="k" style="font-size:13px;font-weight:800">Para el adulto · imprimir aparte</div><h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px">Soluciones · Ficha 2</h1></div>
+<div style="display:flex;flex-direction:column;gap:9px"><div class="s"><b>1.</b> 894' = <b>14° 54'</b> (894 : 60 = 14 y sobran 54) · 1.380' = <b>23°</b> (exacto) · 205' = <b>3° 25'</b></div>
+<div class="s"><b>2.</b> 1.650" = <b>27' 30"</b> · 2.666" = <b>44' 26"</b> · 750" = <b>12' 30"</b></div>
+<div class="s"><b>3.</b> 15.754" : 60 = 262' y sobran 34" → 262 : 60 = 4° y sobran 22' → <b>4° 22' 34"</b><br>32.890" : 60 = 548' y sobran 10" → 548 : 60 = 9° y sobran 8' → <b>9° 8' 10"</b><br>45.112" : 60 = 751' y sobran 52" → 751 : 60 = 12° y sobran 31' → <b>12° 31' 52"</b></div>
+<div class="s"><b>4.</b> a) 360 : 60 = <b>6°</b> · b) 30 × 6 = <b>180°</b> · c) 15 × 6 = <b>90°</b> · d) 60" : 6 = <b>10 segundos</b></div>
+<div class="s"><b>5.</b> 12.065" = 201' 5" = 3° 21' 5" · 3° 21' = 201' · Orden: <b>202' &gt; 12.065" &gt; 3° 21'</b> (se puede pasar todo a segundos o todo a forma compleja)</div>
+<div class="s"><b>6.</b> Marcos <b>sí</b> tiene razón: 3.720 : 60 = 62' → 62 : 60 = 1° y sobran 2'. · Ana <b>no</b>: 150 : 60 = 2 y sobran 30 → <b>2° 30'</b> (no se puede poner más de 59').</div></div>
+<div class="nota"><b style="font-family:'Baloo 2',sans-serif;font-size:19px">Qué vigilar</b><br>Que use el <b>resto</b> de la división (no los decimales de la calculadora). Que no deje 60 o más minutos o segundos en el resultado. Que compruebe multiplicando al revés.</div>
+<div class="nota" style="background:#f3f0fb"><b style="font-family:'Baloo 2',sans-serif;font-size:19px">Después del papel</b><br>Cuando termine la ficha, puede repasar con la ficha interactiva de la sesión 2 en el ordenador.</div>
+</div>
+</div>
+<script>
+(function () {
+  function imprimir(modo) { document.body.className = modo; window.print(); }
+  document.getElementById("imp-ficha").addEventListener("click", function () { imprimir("solo-ficha"); });
+  document.getElementById("imp-sol").addEventListener("click", function () { imprimir("solo-sol"); });
+  window.addEventListener("afterprint", function () { document.body.className = ""; });
+  /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+  function avisar() {
+    if (window.parent === window) return;
+    window.parent.postMessage({ scbHeight: document.body.offsetHeight }, "*");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener("load", avisar);
+  avisar();
+})();
+</script>
+</body>
+</html>

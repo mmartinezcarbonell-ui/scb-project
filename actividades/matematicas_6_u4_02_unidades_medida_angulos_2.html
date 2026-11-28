@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidades de medida de ángulos (II) · 6.º Primaria</title>
+<style>
+:root{--azul:#2b7bb9;--verde:#3a9d5d;--naranja:#f0a030;--rojo:#d9534f;--morado:#5b4b9a;--fondo:#fdf8f0;--texto:#2d2d2d;--card:#fff}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;line-height:1.55;font-size:17px}
+header{background:linear-gradient(120deg,var(--morado),var(--azul));color:#fff;padding:28px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;opacity:.92}
+main{max-width:920px;margin:0 auto;padding:0 20px 20px}
+.barra{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+#btn-nuevas{background:var(--naranja);color:#2d2d2d;border:0;border-radius:999px;padding:12px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #c97f12;font-family:inherit}
+#btn-nuevas:active{transform:translateY(2px);box-shadow:none}
+#ronda{font-weight:600;color:var(--azul)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
+.tab{background:#fff;border:2px solid var(--azul);color:var(--azul);border-radius:12px 12px 0 0;padding:10px 16px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--azul);color:#fff}
+.panel{display:none;background:var(--card);border-radius:0 14px 14px 14px;padding:10px 22px 22px;box-shadow:0 2px 8px rgba(0,0,0,.07);border:2px solid var(--azul);border-top:0}
+.panel.on{display:block}
+.panel h2{font-size:1.35rem;color:var(--azul);border-bottom:3px solid var(--naranja);padding-bottom:6px;margin-top:22px}
+.caja{background:#eef6fc;border-left:5px solid var(--azul);padding:12px 16px;border-radius:8px;margin:12px 0}
+.caja.ojo{background:#fff6e5;border-color:var(--naranja)}
+.card-ej{border:1px solid #e3e8ee;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fcfdff}
+.card-ej p{margin:0 0 8px}
+.paso{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:1.1rem}
+.paso .n{background:var(--azul);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700}
+input.num{font-size:1.05rem;padding:5px 8px;border:2px solid #c9d4df;border-radius:8px;font-family:inherit;width:96px;text-align:center}
+input.num.ok{border-color:var(--verde);background:#e3f5ea}
+input.num.mal{border-color:var(--rojo);background:#fbe6e5}
+.comp{background:var(--azul);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:600;font-size:1rem;min-height:40px}
+.comp.grande{padding:12px 26px;font-size:1.1rem;background:var(--verde)}
+.fb{margin:8px 0 0;font-weight:600}
+.fb.ok{color:var(--verde)}
+.fb.mal{color:var(--rojo)}
+.expl{font-weight:400;color:#444;display:block;margin-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.opt{background:#fff;border:2px solid #c9d4df;border-radius:10px;padding:8px 14px;font-size:1.05rem;cursor:pointer;font-family:inherit;min-height:44px}
+.opt.ok{border-color:var(--verde);background:#e3f5ea}
+.opt.mal{border-color:var(--rojo);background:#fbe6e5}
+.opt svg{display:block}
+.reto-item{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;border-bottom:1px dashed #dde3ea;font-size:1.1rem}
+.reto-item .fb{margin:0;font-size:.95rem;flex-basis:100%}
+.nivel{font-size:.72rem;font-weight:700;text-transform:uppercase;color:#fff;padding:2px 8px;border-radius:999px}
+.n1{background:var(--verde)}.n2{background:var(--naranja)}.n3{background:var(--rojo)}
+.resultado-reto{text-align:center;margin:18px 0;font-size:1.2rem;font-weight:700}
+.resultado-reto .estrellas{font-size:2.4rem;letter-spacing:6px;display:block}
+.figura{display:flex;justify-content:center;margin:8px 0}
+.escalera{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:18px 0}
+.peld{background:#fdf1d8;border:2px solid var(--naranja);border-radius:12px;padding:10px 18px;font-weight:700;font-size:1.1rem;text-align:center}
+.flecha{font-weight:700;color:var(--azul);text-align:center;font-size:.95rem}
+.flecha span{display:block;font-size:1.6rem;line-height:1}
+table.t{border-collapse:collapse;margin:8px 0}
+table.t td,table.t th{border:1px solid #d7dde3;padding:4px 12px;text-align:center}
+table.t th{background:#eaf2f8}
+
+/* ===== Barra de las esferas del dragón ===== */
+.dbar{position:sticky;top:0;z-index:20;background:#1d2340;color:#fff;border-radius:20px;padding:10px 14px;margin:16px 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dtitle{font-weight:700;font-size:17px}
+.dstats{font-size:15px;opacity:.9}
+.spheres{display:flex;gap:6px;justify-content:center;margin:8px 0 6px;flex-wrap:wrap}
+.sph{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:9px;letter-spacing:-1px;color:transparent;background:#3a4166;border:2px dashed #5b6390;transition:transform .4s}
+.sph.on{background:radial-gradient(circle at 32% 28%,#fff6c7 0 10%,#ffd34d 30%,#ff9f1a 70%,#d9700a);border:2px solid #ffe08a;color:#c62828;box-shadow:0 0 12px rgba(255,190,40,.8)}
+.sph.pop{animation:sphpop .8s}
+@keyframes sphpop{0%{transform:scale(.3) rotate(-90deg)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.kibar{height:12px;background:#3a4166;border-radius:10px;overflow:hidden}
+.kibar div{height:100%;width:0;background:linear-gradient(90deg,#ffe066,#ff8a1f);transition:width .4s}
+.kitxt{text-align:center;font-size:14px;margin-top:4px;opacity:.9}
+.dhelp{font-size:13px;opacity:.8;text-align:center;margin-top:2px}
+.dhelp button{background:none;border:0;color:#9aa3c7;cursor:pointer;font-size:12px;text-decoration:underline;font-family:inherit}
+.kifloat{position:fixed;font-weight:800;color:#ff8a1f;font-size:22px;pointer-events:none;z-index:60;text-shadow:0 2px 0 #fff;animation:kiup 1s ease-out forwards}
+@keyframes kiup{to{transform:translateY(-60px);opacity:0}}
+.summon{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;color:#fff;background:radial-gradient(circle at 50% 40%,#2b3a2b,#0b0f1d 70%)}
+.summon.show{display:flex;animation:flash 1s}
+@keyframes flash{0%{background:#fffbe0}100%{}}
+.summon .drag{font-size:120px;animation:rise 1.6s ease-out}
+@keyframes rise{from{transform:translateY(200px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+.summon h2{font-size:clamp(24px,5vw,36px);margin:8px 0}
+.wishes{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-width:440px;width:100%}
+.wishes button{font-family:inherit;font-size:18px;padding:12px;border-radius:16px;border:3px solid #ffe08a;background:#2a3157;color:#fff;cursor:pointer}
+.wishes button:hover{background:#3b4478}
+.bolt,.confetti{position:fixed;pointer-events:none;z-index:90;animation:fall 1.5s ease-in forwards}
+.bolt{font-size:40px}.confetti{font-size:30px}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160px);background:#1d2340;color:#fff;padding:12px 20px;border-radius:16px;font-size:18px;z-index:70;transition:transform .3s;text-align:center;max-width:92%}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== Resultados y clasificación saiyan ===== */
+.res{background:#fdf1d2;border-radius:24px;padding:20px 16px 24px;margin:26px 0 10px}
+.res>h2{text-align:center;color:#e8590c;font-size:2rem;margin:0 0 14px;border:0}
+.rbox{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin:0 auto 16px;max-width:620px}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.rstats b{display:block;font-size:2.3rem;line-height:1.1}
+.rstats .a b{color:#2f9e44}.rstats .f b{color:#e03131}
+.rnivel{text-align:center}
+.rnivel h3{margin:4px 0;color:#e8590c;font-size:1.45rem}
+.rnivel img{width:100%;max-width:420px;border-radius:14px;display:block;margin:8px auto}
+.rnivel p{margin:6px 0 12px}
+.sy{display:flex;align-items:center;gap:10px;background:#f4f5f7;color:#868e96;border-radius:12px;padding:8px 12px;margin:8px 0;border:2px solid transparent}
+.sy img{width:56px;height:38px;object-fit:cover;border-radius:8px;opacity:.55;flex:none}
+.sy .emo{width:56px;text-align:center;font-size:24px;flex:none}
+.sy.on{background:#ffe066;color:#1f2333;font-weight:700;border-color:#f08c00}
+.sy.on img{opacity:1}
+.errores h3{text-align:center;margin:0 0 8px;font-size:1.4rem}
+.err{border-bottom:1px solid #eee;padding:8px 2px}
+.err .ok{color:#2f9e44;font-weight:700}.err .tu{color:#c92a2a}
+.rbtn{display:block;width:100%;max-width:620px;margin:12px auto;border:0;border-radius:16px;padding:16px;font-size:1.15rem;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+.rbtn.otra{background:#f08c00}.rbtn.menu{background:#868e96}
+footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
+@media (max-width:560px){.sph{width:32px;height:32px}.rstats b{font-size:1.8rem}}
+@media (prefers-reduced-motion:reduce){.sph.pop,.summon .drag,.kifloat,.bolt,.confetti{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Unidades de medida de ángulos (II) · 6.º de Primaria</h1>
+  <p>Sesión 2: forma compleja (÷ 60) y ángulos en el reloj</p>
+</header>
+<main>
+<div class="dbar">
+  <div class="dtop"><div class="dtitle">🐉 ¡Reúne las 7 esferas!</div><div class="dstats" id="dstats"></div></div>
+  <div class="spheres" id="spheres"></div>
+  <div class="kibar"><div id="kibarIn"></div></div>
+  <div class="kitxt" id="kitxt"></div>
+  <div class="dhelp">Respuestas correctas = Ki ⚡ · 60 Ki = 1 esfera · 7 esferas = ¡aparece el dragón! <span id="dsResetBox"><button type="button" id="dsReset">reiniciar</button></span></div>
+</div>
+<div class="barra">
+  <button id="btn-nuevas" type="button">🔄 Nuevas preguntas</button>
+  <span id="ronda"></span>
+</div>
+<nav class="tabs" role="tablist">
+  <button class="tab on" type="button" data-tab="estudia">1 · Estudia</button>
+  <button class="tab" type="button" data-tab="maquina">2 · Máquina ÷ 60</button>
+  <button class="tab" type="button" data-tab="reloj">3 · Reloj</button>
+  <button class="tab" type="button" data-tab="reto">4 · Reto de 10</button>
+</nav>
+
+<section class="panel on" id="panel-estudia">
+  <h2>De una unidad pequeña a una grande: ÷ 60</h2>
+  <div class="escalera">
+    <div class="peld">SEGUNDO<br>"</div><div class="flecha">: 60<span>→</span></div>
+    <div class="peld">MINUTO<br>'</div><div class="flecha">: 60<span>→</span></div>
+    <div class="peld">GRADO<br>°</div>
+  </div>
+  <div class="caja"><b>El cociente sube de escalón y el resto se queda.</b><br>
+  9.258" : 60 = 154' y sobran <b>18"</b> → 154' : 60 = <b>2°</b> y sobran <b>34'</b> → 9.258" = <b>2° 34' 18"</b></div>
+  <div class="caja ojo"><b>¡Ojo!</b> En el resultado nunca puede haber 60 o más minutos ni 60 o más segundos. Comprueba siempre multiplicando al revés.</div>
+  <h2>El reloj es un transportador</h2>
+  <div class="figura" id="reloj-estudia"></div>
+  <p>El <b>minutero</b> da una vuelta (360°) en 60 minutos: <b>360 : 60 = 6° cada minuto</b>. Para girar 1° tarda 60" : 6 = <b>10 segundos</b>.<br>
+  La <b>aguja horaria</b> da una vuelta en 12 horas: <b>360 : 12 = 30° cada hora</b>.</p>
+</section>
+<section class="panel" id="panel-maquina">
+  <h2>La máquina del ÷ 60</h2>
+  <p>Completa cada paso: cociente y resto. Si fallas, la máquina te da una pista.</p>
+  <div id="maq"></div>
+  <h2>Forma compleja directa</h2>
+  <div id="directa"></div>
+</section>
+<section class="panel" id="panel-reloj">
+  <h2>Ángulos en el reloj</h2>
+  <p>Mira el reloj y calcula. Recuerda: minutero 6° por minuto, horaria 30° por hora.</p>
+  <div id="rel"></div>
+</section>
+<section class="panel" id="panel-reto">
+  <h2>Reto de 10</h2>
+  <p>Si una casilla tiene que valer 0, puedes dejarla vacía. Pulsa <b>Corregir</b> al final.</p>
+  <div id="reto"></div>
+</section>
+
+<section class="res" id="resultados" aria-labelledby="res-tit">
+  <h2 id="res-tit">Resultados</h2>
+  <div class="rbox rstats">
+    <div class="a"><b id="r-ac">0</b>Aciertos</div>
+    <div class="f"><b id="r-fa">0</b>Fallos</div>
+    <div><b id="r-pc">0%</b>Éxito</div>
+  </div>
+  <div class="rbox rnivel" id="r-nivel"></div>
+  <div class="rbox errores"><h3>Repasa tus errores</h3><div id="r-err"></div></div>
+  <button type="button" class="rbtn otra" id="r-otra">Jugar otra vez</button>
+  <a class="rbtn menu" id="r-menu" href="#">Menú principal</a>
+</section>
+</main>
+<footer>Actividades de repaso para 6.º de Primaria · Matemáticas, unidad 4 · Sesión 2</footer>
+<div class="summon" id="summon">
+  <div class="drag">🐉</div>
+  <h2>¡Tienes las 7 esferas!</h2>
+  <p style="font-size:20px">El gran dragón aparece… «¡Pide un deseo!»</p>
+  <div class="wishes" id="wishes"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DS_KEY = 'dragonSpheres_angulos2_6p';
+const TEMA = 'las unidades de medida de ángulos';
+const MENU_HASH = '#/6/matematicas';
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function shuffle(a){ const b = a.slice(); for (let i = b.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const fmt = n => String(n).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const leer = s => { const t = String(s).replace(/[\s'"°″′]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return t === '' ? NaN : Number(t); };
+const igual = (a, b) => Math.abs(a - b) < 1e-9;
+const plano = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+function ang(g, m, s){ const p = []; if (g) p.push(fmt(g) + '°'); if (m) p.push(fmt(m) + "'"); if (s) p.push(fmt(s) + '"'); return p.join(' ') || '0°'; }
+const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Perfecto!', '¡Bravo!', '¡Así se hace!'];
+
+/* ---------- Esferas del dragón ----------
+   Cada acierto da Ki. 60 Ki = 1 esfera. 7 esferas = aparece el dragón y pides un deseo.
+   El progreso se guarda en este navegador. */
+const KI_PER_SPHERE = 60;
+let DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 };
+const EMB = window.parent !== window;
+function zonaVisible(){
+  try { const r = window.frameElement.getBoundingClientRect(); return { top: Math.max(0, -r.top), h: window.parent.innerHeight }; }
+  catch (e) { return null; }
+}
+let tt;
+function toast(m){
+  const t = $('toast'); t.innerHTML = m;
+  const z = EMB && zonaVisible(); if (z){ t.style.bottom = 'auto'; t.style.top = (z.top + z.h - 90) + 'px'; }
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function confetti(n = 24, em = ['⭐', '🎉', '🌟', '✨', '🔥']){
+  for (let i = 0; i < n; i++){
+    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(em);
+    c.style.left = Math.random() * 100 + 'vw'; c.style.top = ((EMB && zonaVisible()) ? zonaVisible().top - 40 : -40) + 'px'; c.style.animationDelay = (Math.random() * .6) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 2400);
+  }
+}
+function dsLoad(){ try { const d = JSON.parse(localStorage.getItem(DS_KEY)); if (d) DS = Object.assign(DS, d); } catch (e) {} }
+function dsSave(){ try { localStorage.setItem(DS_KEY, JSON.stringify(DS)); } catch (e) {} }
+function dsRender(nueva){
+  const box = $('spheres'); box.innerHTML = '';
+  for (let i = 1; i <= 7; i++){
+    const e = document.createElement('div');
+    e.className = 'sph' + (i <= DS.spheres ? ' on' : '') + (nueva === i ? ' pop' : '');
+    e.textContent = '★'.repeat(i); e.title = i + (i === 1 ? ' estrella' : ' estrellas');
+    box.appendChild(e);
+  }
+  $('kibarIn').style.width = (DS.ki / KI_PER_SPHERE * 100) + '%';
+  $('kitxt').textContent = `⚡ Ki: ${DS.ki} / ${KI_PER_SPHERE} para la siguiente esfera` + (DS.boost > 0 ? ' · 🔥 ¡KI DOBLE!' : '');
+  $('dstats').textContent = `🐉 Dragones invocados: ${DS.dragons}`;
+}
+function award(n, el){
+  if (el){
+    const r = el.getBoundingClientRect(), f = document.createElement('div');
+    f.className = 'kifloat'; f.textContent = '+' + (DS.boost > 0 ? n * 2 : n) + ' Ki';
+    f.style.left = (r.left + r.width / 2 - 30) + 'px'; f.style.top = (r.top - 10) + 'px';
+    document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+  }
+  if (DS.boost > 0) n *= 2;
+  DS.ki += n; let ganada = 0;
+  while (DS.ki >= KI_PER_SPHERE && DS.spheres < 7){ DS.ki -= KI_PER_SPHERE; DS.spheres++; ganada = DS.spheres; if (DS.boost > 0) DS.boost--; }
+  if (DS.spheres >= 7) DS.ki = 0;
+  dsSave(); dsRender(ganada);
+  if (ganada){
+    if (DS.spheres >= 7) setTimeout(summon, 900);
+    else { toast(`🟠 ¡Has encontrado la esfera de ${ganada} ${ganada === 1 ? 'estrella' : 'estrellas'}! (${DS.spheres}/7)`); confetti(12, ['⭐', '✨']); }
+  }
+}
+const WISHES = [
+  '🧠 ¡Quiero ser campeón de los ángulos!',
+  '⏰ Cinco minutos más de descanso (pregunta en casa 😉)',
+  '🍕 Una cena especial esta noche (pregunta en casa 😉)',
+  '⚡ ¡Ki doble para las próximas 2 esferas!'
+];
+function summon(){
+  const o = $('summon');
+  const z = EMB && zonaVisible();
+  if (z){ o.style.position = 'absolute'; o.style.bottom = 'auto'; o.style.top = z.top + 'px'; o.style.height = z.h + 'px'; }
+  o.classList.add('show');
+  const w = $('wishes'); w.innerHTML = '';
+  WISHES.forEach((t, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+    b.onclick = () => {
+      DS.spheres = 0; DS.ki = 0; DS.dragons++; if (i === WISHES.length - 1) DS.boost = 2;
+      dsSave(); dsRender(); o.classList.remove('show');
+      confetti(40, ['⭐', '🟠', '✨', '🐉']);
+      toast('🐉 «¡Tu deseo se ha cumplido!» Las esferas se dispersan… ¡búscalas otra vez!');
+    };
+    w.appendChild(b);
+  });
+  for (let i = 0; i < 10; i++){ const b = document.createElement('div'); b.className = 'bolt'; b.textContent = '⚡'; b.style.left = Math.random() * 100 + 'vw'; b.style.top = ((z ? z.top : 0) - 40) + 'px'; b.style.animationDelay = Math.random() * .8 + 's'; document.body.appendChild(b); setTimeout(() => b.remove(), 2400); }
+}
+function pintaReset(){
+  $('dsResetBox').innerHTML = '<button type="button" id="dsReset">reiniciar</button>';
+  $('dsReset').onclick = () => {
+    $('dsResetBox').innerHTML = '¿Seguro? <button type="button" id="dsSi">Sí, borrar todo</button> <button type="button" id="dsNo">No</button>';
+    $('dsSi').onclick = () => { DS = { ki: 0, spheres: 0, dragons: 0, boost: 0 }; dsSave(); dsRender(); pintaReset(); };
+    $('dsNo').onclick = pintaReset;
+  };
+}
+
+/* ---------- Resultados y clasificación saiyan ----------
+   Cada pregunta cuenta una sola vez: acierto si sale bien a la primera, fallo si no. */
+const IMG = 'img/saiyan/';
+const NIVELES = [
+  { n: 'Humano normal', de: 0, a: 20, emo: '🧑', msg: '¡Todos empezamos aquí! Repasa y vuelve a intentarlo.' },
+  { n: 'Guerrero Z', de: 20, a: 40, emo: '🥋', msg: 'Ya has empezado a entrenar. ¡Sigue así!' },
+  { n: 'Super Saiyan', de: 40, a: 55, img: '01_super_saiyan.jpg', msg: '¡Has despertado tu poder!' },
+  { n: 'Super Saiyan 2', de: 55, a: 65, img: '02_super_saiyan_2.jpg', msg: 'Tu poder sigue creciendo.' },
+  { n: 'Super Saiyan 3', de: 65, a: 75, img: '03_super_saiyan_3.jpg', msg: '¡Qué nivel! Ya casi lo dominas.' },
+  { n: 'Super Saiyan Full Power', de: 75, a: 85, img: '04_super_saiyan_full_power.jpg', msg: '¡Fuerza total! Muy pocos errores.' },
+  { n: 'Super Saiyan Dios', de: 85, a: 95, img: '05_super_saiyan_dios.jpg', msg: '¡Eres una leyenda! Dominas ' },
+  { n: 'Super Saiyan Blue', de: 95, a: 100, img: '06_super_saiyan_blue.jpg', msg: '¡Nivel máximo! Dominas ' }
+];
+let RES = { ac: 0, fa: 0, err: [] };
+function registrar(ok, pregunta, correcta, respuesta){
+  if (ok) RES.ac++;
+  else { RES.fa++; RES.err.push({ q: plano(pregunta), ok: plano(correcta), tu: plano(respuesta || '(sin responder)') }); }
+  pintaResultados();
+}
+function nivelDe(pc){ let k = 0; NIVELES.forEach((l, i) => { if (pc >= l.de) k = i; }); return k; }
+function icono(l){ return l.img ? `<img src="${IMG + l.img}" alt="">` : `<span class="emo" aria-hidden="true">${l.emo}</span>`; }
+function pintaResultados(){
+  const tot = RES.ac + RES.fa, pc = tot ? Math.round(RES.ac / tot * 100) : 0;
+  $('r-ac').textContent = RES.ac; $('r-fa').textContent = RES.fa; $('r-pc').textContent = pc + '%';
+  const k = nivelDe(pc), l = NIVELES[k];
+  const msg = tot ? (l.msg.endsWith(' ') ? l.msg + TEMA + '.' : l.msg) : 'Responde las preguntas de las pestañas y aquí verás tu nivel.';
+  $('r-nivel').innerHTML = `<h3>${l.img ? '' : l.emo + ' '}${l.n}</h3>${l.img && tot ? `<img src="${IMG + l.img}" alt="${l.n}">` : ''}<p>${msg}</p>` +
+    NIVELES.map((x, i) => `<div class="sy${i === k && tot ? ' on' : ''}">${icono(x)}<span>${x.n} — ${x.de}% a ${x.a}%</span></div>`).join('');
+  $('r-err').innerHTML = RES.err.length
+    ? RES.err.map(e => `<div class="err">${e.q} → <span class="ok">${e.ok}</span> <span class="tu">(respondiste: ${e.tu})</span></div>`).join('')
+    : `<p style="text-align:center;color:#666">${tot ? '¡Ningún error! 🎉' : 'Todavía no hay errores.'}</p>`;
+}
+
+/* ---------- Componentes de preguntas ---------- */
+function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+/* Pregunta con uno o varios huecos numéricos.
+   it = { q, svg?, campos: [{ r, pre?, suf?, w?, cero?, fila? }], expl, pista?(vals), sol? } */
+function numCard(cont, it, i){
+  const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
+  if (it.svg) card.appendChild(el('div', 'figura', it.svg));
+  let row = el('div', 'paso'); card.appendChild(row);
+  const inps = [];
+  it.campos.forEach(c => {
+    if (c.fila !== undefined){ row = el('div', 'paso', c.fila); card.appendChild(row); }
+    if (c.pre) row.appendChild(el('span', '', c.pre));
+    const inp = el('input', 'num'); inp.inputMode = 'decimal'; inp.autocomplete = 'off'; if (c.w) inp.style.width = c.w + 'px';
+    inp.setAttribute('aria-label', 'Respuesta');
+    row.appendChild(inp); inps.push(inp);
+    if (c.suf) row.appendChild(el('span', '', c.suf));
+  });
+  const btn = el('button', 'comp', 'Comprobar'); btn.type = 'button';
+  const fb = el('p', 'fb');
+  let intentos = 0, hecha = false;
+  btn.onclick = () => {
+    let ok = true; const vals = [];
+    inps.forEach((inp, k) => {
+      let v = leer(inp.value); if (isNaN(v) && it.campos[k].cero) v = 0; vals.push(v);
+      const g = igual(v, it.campos[k].r); inp.classList.toggle('ok', g); inp.classList.toggle('mal', !g); if (!g) ok = false;
+    });
+    const sol = it.sol || it.campos.map(c => (c.pre || '') + fmt(c.r) + (c.suf || '')).join(' ');
+    if (intentos === 0 && !hecha) registrar(ok, it.q, sol, inps.map((x, k) => (it.campos[k].pre || '') + (x.value || '?') + (it.campos[k].suf || '')).join(' '));
+    if (ok){
+      fb.className = 'fb ok'; fb.innerHTML = `✅ ${pick(PRAISE)} <span class="expl">${it.expl}</span>`;
+      if (!hecha){ hecha = true; award(intentos === 0 ? 10 : 5, btn); }
+    } else {
+      intentos++;
+      fb.className = 'fb mal';
+      fb.innerHTML = `❌ ${it.pista ? it.pista(vals) : 'Revísalo con calma.'}` + (intentos >= 2 ? `<span class="expl">Solución: ${it.expl}</span>` : '');
+    }
+  };
+  card.appendChild(btn); card.appendChild(fb);
+  cont.appendChild(card);
+}
+/* Pregunta de elegir. it = { q, svg?, opts: [html], ok: índice, expl } */
+function mcCard(cont, it, i){
+  const card = el('div', 'card-ej', `<p><b>${i + 1}.</b> ${it.q}</p>`);
+  if (it.svg) card.appendChild(el('div', 'figura', it.svg));
+  const orden = it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k));
+  const box = el('div', 'opts'); const fb = el('p', 'fb');
+  let hecha = false;
+  orden.forEach(k => {
+    const b = el('button', 'opt', it.opts[k]); b.type = 'button';
+    b.onclick = () => {
+      if (hecha) return; hecha = true;
+      const ok = k === it.ok;
+      b.classList.add(ok ? 'ok' : 'mal');
+      [...box.children].forEach(x => { if (x.dataset.k == it.ok) x.classList.add('ok'); });
+      registrar(ok, it.q, (it.txt || it.opts)[it.ok], (it.txt || it.opts)[k]);
+      fb.className = 'fb ' + (ok ? 'ok' : 'mal');
+      fb.innerHTML = (ok ? `✅ ${pick(PRAISE)}` : '❌ La correcta está marcada en verde.') + `<span class="expl">${it.expl}</span>`;
+      if (ok) award(10, b);
+    };
+    b.dataset.k = k; box.appendChild(b);
+  });
+  card.appendChild(box); card.appendChild(fb);
+  cont.appendChild(card);
+}
+function pinta(id, items, fn){ const c = $(id); c.innerHTML = ''; items.forEach((it, i) => (fn || (it.opts ? mcCard : numCard))(c, it, i)); }
+/* Reto de 10 con una sola corrección. items = [{ q, campos, expl, nivel }] */
+function reto(id, items){
+  const c = $(id); c.innerHTML = '';
+  const filas = items.map((it, i) => {
+    const row = el('div', 'reto-item', `<span class="nivel n${it.nivel}">${['', 'fácil', 'medio', 'difícil'][it.nivel]}</span><span><b>${i + 1}.</b> ${it.q}</span>`);
+    const inps = it.campos.map(cp => {
+      if (cp.pre) row.appendChild(el('span', '', cp.pre));
+      const inp = el('input', 'num'); inp.inputMode = 'decimal'; inp.autocomplete = 'off'; inp.style.width = (cp.w || 80) + 'px';
+      inp.setAttribute('aria-label', 'Respuesta');
+      row.appendChild(inp); if (cp.suf) row.appendChild(el('span', '', cp.suf)); return inp;
+    });
+    const fb = el('p', 'fb'); row.appendChild(fb); c.appendChild(row);
+    return { it, inps, fb };
+  });
+  const btn = el('button', 'comp grande', '✔️ Corregir'); btn.type = 'button';
+  const wrap = el('p'); wrap.style.textAlign = 'center'; wrap.appendChild(btn); c.appendChild(wrap);
+  const res = el('div', 'resultado-reto'); c.appendChild(res);
+  let corregido = false;
+  btn.onclick = () => {
+    let ac = 0;
+    filas.forEach(f => {
+      let ok = true;
+      f.inps.forEach((inp, k) => { let v = leer(inp.value); if (isNaN(v) && f.it.campos[k].cero) v = 0; const g = igual(v, f.it.campos[k].r); inp.classList.toggle('ok', g); inp.classList.toggle('mal', !g); if (!g) ok = false; });
+      if (ok){ ac++; f.fb.className = 'fb ok'; f.fb.textContent = '✅ ¡Bien!'; }
+      else { f.fb.className = 'fb mal'; f.fb.innerHTML = `❌ <span class="expl">${f.it.expl}</span>`; }
+      if (!corregido){
+        const sol = f.it.campos.map(cp => (cp.pre || '') + fmt(cp.r) + (cp.suf || '')).join(' ');
+        registrar(ok, f.it.q, sol, f.inps.map((x, k) => (f.it.campos[k].pre || '') + (x.value || '?') + (f.it.campos[k].suf || '')).join(' '));
+      }
+    });
+    if (!corregido){ let ki = ac * 5; if (ac === items.length){ ki += 20; confetti(); toast(`🏆 ¡${ac} de ${ac}! +20 Ki extra`); } if (ki) award(ki, btn); }
+    corregido = true;
+    const est = ac >= 9 ? 3 : ac >= 7 ? 2 : ac >= 5 ? 1 : 0;
+    res.innerHTML = `<span class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</span>${ac} de ${items.length} aciertos<br><span style="font-weight:400">${['¡Ánimo! Repasa la pestaña Estudia y vuelve a intentarlo.', 'Vas por buen camino. Pulsa Nuevas preguntas y prueba otra vez.', '¡Muy bien! Casi lo dominas.', '¡Fantástico!'][est]}</span>`;
+  };
+}
+
+/* ---------- Pestañas, rondas y arranque ---------- */
+document.querySelectorAll('.tab').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + b.dataset.tab));
+  };
+});
+let ronda = 0;
+function nuevaRonda(){ ronda++; $('ronda').textContent = `Ronda ${ronda}`; renderAll(); }
+function arrancar(){
+  $('btn-nuevas').onclick = () => { nuevaRonda(); toast('🎲 ¡Preguntas nuevas!'); };
+  $('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados(); nuevaRonda(); window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} toast('🎲 ¡A por otra ronda!'); };
+  $('r-menu').onclick = e => {
+    e.preventDefault();
+    try { if (EMB){ window.parent.location.hash = MENU_HASH; return; } } catch (x) {}
+    location.href = '../index.html' + MENU_HASH;
+  };
+  dsLoad(); dsRender(); pintaReset(); pintaResultados(); nuevaRonda();
+  /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+  function avisar(){ if (!EMB) return; window.parent.postMessage({ scbHeight: document.body.offsetHeight }, '*'); }
+  if ('ResizeObserver' in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener('load', avisar); avisar();
+}
+
+
+function relojSVG(min, hora, tam){
+  let h = '<circle r="86" fill="#fff" stroke="#1f2333" stroke-width="4"/>';
+  for (let i = 0; i < 60; i++){ const a = i * Math.PI / 30, l = i % 5 ? 4 : 10; h += `<line x1="${((80 - l) * Math.sin(a)).toFixed(1)}" y1="${(-(80 - l) * Math.cos(a)).toFixed(1)}" x2="${(80 * Math.sin(a)).toFixed(1)}" y2="${(-80 * Math.cos(a)).toFixed(1)}" stroke="#1f2333" stroke-width="${i % 5 ? 1 : 2.5}"/>`; }
+  for (let n = 1; n <= 12; n++){ const a = n * Math.PI / 6; h += `<text x="${(60 * Math.sin(a)).toFixed(1)}" y="${(-60 * Math.cos(a) + 6).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2333">${n}</text>`; }
+  const am = min * Math.PI / 30, ah = ((hora % 12) * 30 + min * .5) * Math.PI / 180;
+  h += `<line x2="${(45 * Math.sin(ah)).toFixed(1)}" y2="${(-45 * Math.cos(ah)).toFixed(1)}" stroke="#5b4b9a" stroke-width="7" stroke-linecap="round"/>`;
+  h += `<line x2="${(68 * Math.sin(am)).toFixed(1)}" y2="${(-68 * Math.cos(am)).toFixed(1)}" stroke="#f0a030" stroke-width="5" stroke-linecap="round"/><circle r="6" fill="#1f2333"/>`;
+  return `<svg width="${tam || 170}" height="${tam || 170}" viewBox="-90 -90 180 180" role="img" aria-label="Reloj">${h}</svg>`;
+}
+const PISTA60 = 'Divide entre 60: el cociente sube de escalón y el resto se queda. ¿Has puesto el resto y no los decimales?';
+function itemMaquina(){
+  const N = rnd(3700, 45000), q1 = Math.floor(N / 60), r1 = N % 60, q2 = Math.floor(q1 / 60), r2 = q1 % 60;
+  return { q: `Pasa <b>${fmt(N)}"</b> a grados, minutos y segundos.`,
+    campos: [
+      { fila: `<span class="n">1</span> ${fmt(N)} : 60 =`, r: q1, suf: "'" }, { pre: 'y sobran', r: r1, suf: '"', w: 64 },
+      { fila: `<span class="n">2</span> <i>(cociente del paso 1)</i> : 60 =`, r: q2, suf: '°', w: 64 }, { pre: 'y sobran', r: r2, suf: "'", w: 64 },
+      { fila: `<span class="n">3</span> Resultado:`, r: q2, suf: '°', w: 60 }, { r: r2, suf: "'", w: 60 }, { r: r1, suf: '"', w: 60 }
+    ],
+    sol: ang(q2, r2, r1),
+    expl: `${fmt(N)} : 60 = ${fmt(q1)}' y sobran ${r1}" → ${fmt(q1)} : 60 = ${q2}° y sobran ${r2}' → <b>${ang(q2, r2, r1)}</b>`, pista: () => PISTA60 };
+}
+function itemMin(){ const M = rnd(70, 1500), g = Math.floor(M / 60), m = M % 60;
+  return { q: `Expresa <b>${fmt(M)}'</b> en grados y minutos.`, campos: [{ r: g, suf: '°', w: 64, cero: true }, { r: m, suf: "'", w: 64, cero: true }], sol: ang(g, m),
+    expl: `${fmt(M)} : 60 = ${g} y sobran ${m} → <b>${ang(g, m)}</b>`, pista: () => PISTA60 }; }
+function itemSeg(){ const S = rnd(70, 3500), m = Math.floor(S / 60), s = S % 60;
+  return { q: `Expresa <b>${fmt(S)}"</b> en minutos y segundos.`, campos: [{ r: m, suf: "'", w: 64, cero: true }, { r: s, suf: '"', w: 64, cero: true }], sol: ang(0, m, s),
+    expl: `${fmt(S)} : 60 = ${m} y sobran ${s} → <b>${ang(0, m, s)}</b>`, pista: () => PISTA60 }; }
+function itemGMS(){ const N = rnd(3700, 40000), g = Math.floor(N / 3600), m = Math.floor(N % 3600 / 60), s = N % 60;
+  return { q: `Expresa <b>${fmt(N)}"</b> en forma compleja.`, campos: [{ r: g, suf: '°', w: 60, cero: true }, { r: m, suf: "'", w: 60, cero: true }, { r: s, suf: '"', w: 60, cero: true }], sol: ang(g, m, s),
+    expl: `${fmt(N)} : 60 = ${fmt(Math.floor(N / 60))} y sobran ${s} → ${fmt(Math.floor(N / 60))} : 60 = ${g} y sobran ${m} → <b>${ang(g, m, s)}</b>`, pista: () => PISTA60 }; }
+function itemsReloj(){
+  const out = [];
+  const m1 = pick([5, 10, 15, 20, 25, 35, 40, 45, 50, 55]);
+  out.push({ q: `El minutero va desde las <b>12 en punto</b> hasta las <b>12 y ${m1}</b>. ¿Qué ángulo describe?`, svg: relojSVG(m1, 12), campos: [{ r: m1 * 6, suf: '°' }],
+    expl: `${m1} minutos × 6° = <b>${m1 * 6}°</b>`, pista: () => 'Cada minuto, el minutero gira 6°.' });
+  const a = pick([12, 18, 24, 42, 60, 90, 120, 150, 210, 270]);
+  out.push({ q: `¿Cuántos minutos tiene que pasar para que el minutero gire <b>${a}°</b>?`, campos: [{ r: a / 6, suf: 'minutos', w: 70 }],
+    expl: `${a}° : 6° = <b>${a / 6} minutos</b>`, pista: () => 'Divide el ángulo entre 6° (lo que gira cada minuto).' });
+  const h1 = rnd(1, 6), h2 = h1 + rnd(1, 5);
+  out.push({ q: `La aguja horaria pasa de las <b>${h1}:00</b> a las <b>${h2}:00</b>. ¿Qué ángulo gira?`, svg: relojSVG(0, h2), campos: [{ r: (h2 - h1) * 30, suf: '°' }],
+    expl: `${h2 - h1} horas × 30° = <b>${(h2 - h1) * 30}°</b>`, pista: () => 'Cada hora, la aguja horaria gira 30° (360 : 12).' });
+  const s = pick([2, 3, 4, 5, 9, 12]);
+  out.push({ q: `¿Cuántos segundos tarda el minutero en girar <b>${s}°</b>?`, campos: [{ r: s * 10, suf: 'segundos', w: 70 }],
+    expl: `Para 1° tarda 10 segundos → ${s} × 10 = <b>${s * 10} segundos</b>`, pista: () => 'En 1 minuto (60 s) gira 6°, así que 1° tarda 60 : 6 segundos.' });
+  return out;
+}
+function renderAll(){
+  $('reloj-estudia').innerHTML = relojSVG(30, 12, 150);
+  pinta('maq', [itemMaquina(), itemMaquina()]);
+  pinta('directa', [itemMin(), itemSeg(), itemGMS()]);
+  pinta('rel', itemsReloj());
+  const R = [itemMin(), itemMin(), itemSeg(), itemSeg(), itemMin(), itemSeg(), itemGMS(), itemGMS(), itemGMS()];
+  const extra = pick([5, 10, 20, 40]);
+  R.push({ q: `Minutero: de las 12:00 a las 12:${extra}. Ángulo =`, campos: [{ r: extra * 6, suf: '°' }], expl: `${extra} × 6° = ${extra * 6}°` });
+  reto('reto', R.map((it, i) => Object.assign(it, { nivel: i < 4 ? 1 : i < 7 ? 2 : 3 })));
+}
+
+arrancar();
+</script>
+</body>
+</html>
