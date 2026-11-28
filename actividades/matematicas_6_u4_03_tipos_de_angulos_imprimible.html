@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 3 para imprimir · Tipos de ángulos · 6.º Primaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ece9f4;font-family:'Nunito',system-ui,sans-serif;color:#1f2333}
+.barra{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:16px}
+.barra p{margin:0;width:100%;text-align:center;font-size:15px;color:#4a4f63}
+.barra button{font-family:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;color:#fff;background:#5b4b9a;box-shadow:0 4px 0 #3e3270}
+.barra button.sec{background:#2a9d8f;box-shadow:0 4px 0 #1d6f65}
+.barra button:active{transform:translateY(3px);box-shadow:none}
+.hojas{overflow-x:auto;padding:0 12px 24px}
+.page{width:794px;height:1123px;box-sizing:border-box;padding:44px 48px;background:#fff;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;margin:0 auto 24px;box-shadow:0 6px 20px rgba(0,0,0,.15);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:16px;line-height:1.45}
+.page::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#5b4b9a}
+.page.sol::before{background:#2a9d8f}
+.cab{display:flex;align-items:center;gap:18px;margin-top:6px}
+.cab .u{width:76px;height:76px;border-radius:50%;background:#5b4b9a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:44px;flex:none}
+.cab .k{font-size:13px;font-weight:800;color:#5b4b9a}
+.cab h1{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1.05}
+.nombre{display:flex;gap:24px;font-size:15px;font-weight:600}
+.nombre div{display:flex;align-items:flex-end;gap:8px}
+.nombre span{flex:1;border-bottom:1.5px solid #1f2333;height:20px}
+.recuerda{background:#f3f0fb;border:2px solid #5b4b9a;border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;gap:10px}
+.recuerda .t{display:flex;align-items:center;gap:10px;font-size:15px}
+.pill{background:#5b4b9a;color:#fff;border-radius:999px;padding:2px 14px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;flex:none}
+.blanco{background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}
+.fila{display:flex;gap:16px}
+.fila>*{flex:1;min-width:0}
+.ej{display:flex;flex-direction:column;gap:8px}
+.ej-t{display:flex;align-items:center;gap:10px}
+.ej-t .b{width:34px;height:34px;border-radius:50%;background:#f0a030;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;flex:none}
+.ej-t h2{margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px}
+.peq{font-size:14px;color:#4a4f63}
+.hueco{display:inline-block;width:70px;border-bottom:1.5px solid #1f2333;height:1.1em;vertical-align:bottom}
+.hueco.c{width:44px}.hueco.l{width:130px}
+.linea{border-bottom:1.5px solid #9aa0b4;height:32px}
+.caja{border:2px dashed #b9b2d6;border-radius:12px;padding:10px 12px;font-size:18px;font-weight:700}
+.caja.v{border-color:#2a9d8f}
+table.tb{border-collapse:collapse;width:100%;font-size:17px}
+table.tb th{background:#5b4b9a;color:#fff;padding:6px;border:1.5px solid #5b4b9a}
+table.tb td{border:1.5px solid #b9b2d6;height:var(--h,46px);padding:0 8px;font-weight:800}
+table.tb.v th{background:#2a9d8f;border-color:#2a9d8f}
+table.tb.v td{border-color:#a7d8d1}
+.cuenta{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;text-align:right;line-height:1.25;border:2px dashed #b9b2d6;border-radius:12px;padding:8px 14px}
+.cuenta .r{border-top:2px solid #1f2333;height:34px;margin-top:4px}
+.nota{background:#fff4e0;border-radius:12px;padding:8px 12px;font-size:15px}
+.estrellas{background:#5b4b9a;color:#fff;border-radius:18px;padding:14px 20px;display:flex;gap:20px;align-items:center}
+.estrellas .tt{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #d9d4ee;padding-top:10px;font-size:13px;color:#4a4f63}
+.pie b{color:#5b4b9a}
+.sol .k{color:#2a9d8f}
+.sol .s{border-bottom:1.5px solid #e2e5ee;padding-bottom:9px}
+.sol .s>b:first-child{color:#5b4b9a}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  .hojas{padding:0;overflow:visible}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  body.solo-ficha .sol,body.solo-sol .ficha{display:none}
+}
+</style>
+</head>
+<body>
+<div class="barra">
+  <button type="button" id="imp-ficha">🖨️ Imprimir ficha (2 páginas)</button>
+  <button type="button" class="sec" id="imp-sol">🖨️ Imprimir soluciones</button>
+  <p>Hojas A4. En la ventana de impresión, elige escala 100 % y activa «Gráficos de fondo» para que salgan los colores.</p>
+</div>
+<div class="hojas">
+<div class="page ficha">
+<div class="cab"><div class="u">4</div><div style="flex:1"><div class="k">Matemáticas · 6.º de Primaria · Sesión 3</div><h1>Tipos de ángulos</h1></div></div>
+<div class="nombre"><div style="flex:2">Nombre:<span></span></div><div style="flex:1">Fecha:<span></span></div></div>
+<div class="recuerda">
+<div class="t"><span class="pill">Recuerda</span><span>Fíjate en lo que <b>suman</b> y en cómo están <b>colocados</b>.</span></div>
+<div class="fila" style="gap:10px">
+<div class="blanco" style="text-align:center;padding:6px"><svg width="140" height="82" viewBox="0 0 140 82" aria-hidden="true"><line x1="14" y1="76" x2="104.0" y2="76.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="14" y1="76" x2="87.7" y2="24.4" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="14" y1="76" x2="14.0" y2="-14.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M58.0 76.0 A44 44 0 0 0 50.0 50.8" fill="none" stroke="#f0a030" stroke-width="3.5"/><path d="M38.6 58.8 A30 30 0 0 0 14.0 46.0" fill="none" stroke="#5b4b9a" stroke-width="3.5"/><circle cx="14" cy="76" r="4" fill="#5b4b9a"/></svg><div style="font-weight:800">Complementarios</div><div style="font-size:13px;color:#4a4f63">suman 90°</div></div>
+<div class="blanco" style="text-align:center;padding:6px"><svg width="140" height="82" viewBox="0 0 140 82" aria-hidden="true"><line x1="70" y1="76" x2="136.0" y2="76.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="76" x2="103.0" y2="18.8" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="76" x2="4.0" y2="76.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M100.0 76.0 A30 30 0 0 0 85.0 50.0" fill="none" stroke="#f0a030" stroke-width="3.5"/><path d="M82.0 55.2 A24 24 0 0 0 46.0 76.0" fill="none" stroke="#5b4b9a" stroke-width="3.5"/><circle cx="70" cy="76" r="4" fill="#5b4b9a"/></svg><div style="font-weight:800">Suplementarios</div><div style="font-size:13px;color:#4a4f63">suman 180°</div></div>
+<div class="blanco" style="text-align:center;padding:6px"><svg width="140" height="82" viewBox="0 0 140 82" aria-hidden="true"><line x1="40" y1="76" x2="120.0" y2="76.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="40" y1="76" x2="101.3" y2="24.6" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="40" y1="76" x2="12.6" y2="0.8" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M80.0 76.0 A40 40 0 0 0 70.6 50.3" fill="none" stroke="#f0a030" stroke-width="3.5"/><path d="M61.4 58.0 A28 28 0 0 0 30.4 49.7" fill="none" stroke="#5b4b9a" stroke-width="3.5"/><circle cx="40" cy="76" r="4" fill="#5b4b9a"/></svg><div style="font-weight:800">Consecutivos</div><div style="font-size:13px;color:#4a4f63">vértice y un lado comunes</div></div>
+<div class="blanco" style="text-align:center;padding:6px"><svg width="140" height="82" viewBox="0 0 140 82" aria-hidden="true"><line x1="70" y1="76" x2="136.0" y2="76.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="76" x2="120.6" y2="33.6" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="76" x2="4.0" y2="76.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M100.0 76.0 A30 30 0 0 0 93.0 56.7" fill="none" stroke="#f0a030" stroke-width="3.5"/><path d="M86.9 61.9 A22 22 0 0 0 48.0 76.0" fill="none" stroke="#5b4b9a" stroke-width="3.5"/><circle cx="70" cy="76" r="4" fill="#5b4b9a"/></svg><div style="font-weight:800">Adyacentes</div><div style="font-size:13px;color:#4a4f63">consecutivos y lados no comunes en una recta</div></div>
+</div>
+<div class="blanco"><b>Truco:</b> la <b>C</b> va antes que la <b>S</b> en el abecedario, igual que 90 va antes que 180. Complementario de A = 90° − A · Suplementario de A = 180° − A.</div>
+</div><div class="ej"><div class="ej-t"><div class="b">1</div><h2>Averigua la amplitud</h2></div>
+<div class="fila">
+<table class="tb" style="--h:38px"><thead><tr><th style="text-align:left">Ángulo</th><th>Complementario</th></tr></thead><tbody>
+<tr><td>30°</td><td></td></tr><tr><td>45°</td><td></td></tr><tr><td>70°</td><td></td></tr><tr><td>42° 30'</td><td></td></tr></tbody></table>
+<table class="tb v" style="--h:38px"><thead><tr><th style="text-align:left">Ángulo</th><th>Suplementario</th></tr></thead><tbody>
+<tr><td>30°</td><td></td></tr><tr><td>80°</td><td></td></tr><tr><td>120°</td><td></td></tr><tr><td>125° 15'</td><td></td></tr></tbody></table>
+</div><div class="peq">Pista para los que tienen minutos: 90° = 89° 60' y 180° = 179° 60'.</div></div><div class="ej"><div class="ej-t"><div class="b">2</div><h2>¿Cómo son estas parejas?</h2></div>
+<div class="peq">Escribe todo lo que sean: consecutivos, adyacentes, complementarios, suplementarios…</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"><div class="caja" style="font-size:15px;font-weight:600;text-align:center;padding:6px"><b style="font-size:18px">A</b><div style="display:flex;justify-content:center"><svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true"><line x1="75" y1="78" x2="145.0" y2="78.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="75" y1="78" x2="120.0" y2="24.4" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="75" y1="78" x2="5.0" y2="78.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M109.0 78.0 A34 34 0 0 0 96.9 52.0" fill="none" stroke="#f0a030" stroke-width="3.5"/><path d="M90.4 59.6 A24 24 0 0 0 51.0 78.0" fill="none" stroke="#5b4b9a" stroke-width="3.5"/><text x="120.3" y="61.9" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#f0a030">50°</text><text x="57.3" y="44.9" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#5b4b9a">130°</text><circle cx="75" cy="78" r="4" fill="#5b4b9a"/></svg></div><div class="linea" style="height:30px"></div></div><div class="caja" style="font-size:15px;font-weight:600;text-align:center;padding:6px"><b style="font-size:18px">B</b><div style="display:flex;justify-content:center"><svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true"><line x1="20" y1="78" x2="100.0" y2="78.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="78" x2="89.3" y2="38.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="78" x2="20.0" y2="-2.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M68.0 78.0 A48 48 0 0 0 61.6 54.0" fill="none" stroke="#f0a030" stroke-width="3.5"/><path d="M47.7 62.0 A32 32 0 0 0 20.0 46.0" fill="none" stroke="#5b4b9a" stroke-width="3.5"/><text x="83.8" y="65.9" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#f0a030">30°</text><text x="44.0" y="41.4" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#5b4b9a">60°</text><circle cx="20" cy="78" r="4" fill="#5b4b9a"/></svg></div><div class="linea" style="height:30px"></div></div><div class="caja" style="font-size:15px;font-weight:600;text-align:center;padding:6px"><b style="font-size:18px">C</b><div style="display:flex;justify-content:center"><svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true"><line x1="50" y1="78" x2="130.0" y2="78.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="78" x2="111.3" y2="26.6" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="78" x2="36.1" y2="-0.8" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M96.0 78.0 A46 46 0 0 0 85.2 48.4" fill="none" stroke="#f0a030" stroke-width="3.5"/><path d="M73.0 58.7 A30 30 0 0 0 44.8 48.5" fill="none" stroke="#5b4b9a" stroke-width="3.5"/><text x="110.1" y="61.1" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#f0a030">40°</text><text x="66.4" y="37.9" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#5b4b9a">60°</text><circle cx="50" cy="78" r="4" fill="#5b4b9a"/></svg></div><div class="linea" style="height:30px"></div></div><div class="caja" style="font-size:15px;font-weight:600;text-align:center;padding:6px"><b style="font-size:18px">D</b><div style="display:flex;justify-content:center"><div style="display:flex;gap:4px"><svg width="72" height="84" viewBox="0 0 72 84" aria-hidden="true"><line x1="6" y1="78" x2="70.0" y2="78.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="6" y1="78" x2="58.4" y2="41.3" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M36.0 78.0 A30 30 0 0 0 30.6 60.8" fill="none" stroke="#f0a030" stroke-width="3.5"/><text x="50.0" y="69.6" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#f0a030">35°</text><circle cx="6" cy="78" r="4" fill="#5b4b9a"/></svg><svg width="72" height="84" viewBox="0 0 72 84" aria-hidden="true"><line x1="6" y1="78" x2="70.0" y2="78.0" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><line x1="6" y1="78" x2="42.7" y2="25.6" stroke="#1f2333" stroke-width="3" stroke-linecap="round"/><path d="M32.0 78.0 A26 26 0 0 0 20.9 56.7" fill="none" stroke="#5b4b9a" stroke-width="3.5"/><text x="43.4" y="63.9" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#5b4b9a">55°</text><circle cx="6" cy="78" r="4" fill="#5b4b9a"/></svg></div></div><div class="linea" style="height:30px"></div></div></div></div><div class="pie"><div>Complementarios suman 90° · Suplementarios suman 180°</div><b>1 / 2</b></div>
+</div>
+<div class="page ficha">
+<div class="ej"><div class="ej-t"><div class="b">3</div><h2>¿Tienen complementario? ¿Y suplementario?</h2></div>
+<table class="tb"><thead><tr><th style="text-align:left">Ángulo</th><th>¿Complementario? ¿Cuánto mide?</th><th>¿Suplementario? ¿Cuánto mide?</th></tr></thead><tbody>
+<tr><td>75°</td><td></td><td></td></tr><tr><td>90°</td><td></td><td></td></tr><tr><td>120°</td><td></td><td></td></tr><tr><td>200°</td><td></td><td></td></tr></tbody></table></div><div class="ej"><div class="ej-t"><div class="b">4</div><h2>Dibuja con el transportador</h2></div>
+<div class="fila">
+<div class="caja" style="font-size:15px;font-weight:600;height:150px">Un ángulo de <b>36°</b> y, pegado a él, su <b>complementario</b>.</div>
+<div class="caja" style="font-size:15px;font-weight:600;height:150px">Dos ángulos <b>consecutivos</b> que <b>no</b> sean complementarios.</div>
+<div class="caja" style="font-size:15px;font-weight:600;height:150px">Dos ángulos <b>adyacentes</b>. ¿Cuánto suman?</div>
+</div></div><div class="ej"><div class="ej-t"><div class="b">5</div><h2>Cálculo mental: ¿cuánto falta?</h2></div>
+<div class="fila"><div class="caja v" style="font-size:16px">Para llegar a <b>400</b>: 80 → <span class="hueco c"></span> · 70 → <span class="hueco c"></span> · 20 → <span class="hueco c"></span> · 60 → <span class="hueco c"></span></div>
+<div class="caja v" style="font-size:16px">Para llegar a <b>900</b>: 30 → <span class="hueco c"></span> · 60 → <span class="hueco c"></span> · 50 → <span class="hueco c"></span> · 90 → <span class="hueco c"></span></div></div></div><div class="estrellas"><div style="flex:1"><div class="tt">¿Cómo me ha salido?</div><div style="font-size:15px;margin-top:4px">Colorea las estrellas. Explica a un adulto la diferencia entre consecutivos y adyacentes.</div></div><svg width="190" height="56" viewBox="0 0 190 56" aria-hidden="true" style="flex:none"><g fill="none" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round"><path d="M30 4 L37 20 L54 21 L41 32 L45 49 L30 40 L15 49 L19 32 L6 21 L23 20 Z"/><path d="M95 4 L102 20 L119 21 L106 32 L110 49 L95 40 L80 49 L84 32 L71 21 L88 20 Z"/><path d="M160 4 L167 20 L184 21 L171 32 L175 49 L160 40 L145 49 L149 32 L136 21 L153 20 Z"/></g></svg></div><div class="pie"><div>Tipos de ángulos · Sesión 3</div><b>2 / 2</b></div>
+</div>
+<div class="page sol">
+<div style="margin-top:6px"><div class="k" style="font-size:13px;font-weight:800">Para el adulto · imprimir aparte</div><h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px">Soluciones · Ficha 3</h1></div>
+<div style="display:flex;flex-direction:column;gap:9px"><div class="s"><b>1.</b> Complementarios: 30° → <b>60°</b> · 45° → <b>45°</b> · 70° → <b>20°</b> · 42° 30' → 89° 60' − 42° 30' = <b>47° 30'</b><br>Suplementarios: 30° → <b>150°</b> · 80° → <b>100°</b> · 120° → <b>60°</b> · 125° 15' → 179° 60' − 125° 15' = <b>54° 45'</b></div>
+<div class="s"><b>2.</b> A: <b>adyacentes</b> (y por eso suplementarios: 50° + 130° = 180°) · B: <b>consecutivos y complementarios</b> (30° + 60° = 90°) · C: <b>consecutivos</b> (40° + 60° = 100°, ni 90 ni 180) · D: <b>complementarios</b> (35° + 55° = 90°) pero <b>no consecutivos</b></div>
+<div class="s"><b>3.</b> 75°: complementario <b>15°</b>, suplementario <b>105°</b> · 90°: complementario <b>0° (no tiene)</b>, suplementario <b>90°</b> · 120°: <b>no</b> tiene complementario (es mayor que 90°), suplementario <b>60°</b> · 200°: <b>no</b> tiene ninguno (es mayor que 180°)</div>
+<div class="s"><b>4.</b> Dibujo libre. El complementario de 36° mide <b>54°</b>. Dos ángulos adyacentes siempre suman <b>180°</b>.</div>
+<div class="s"><b>5.</b> A 400: 80 → <b>320</b> · 70 → <b>330</b> · 20 → <b>380</b> · 60 → <b>340</b> · A 900: 30 → <b>870</b> · 60 → <b>840</b> · 50 → <b>850</b> · 90 → <b>810</b></div></div>
+<div class="nota"><b style="font-family:'Baloo 2',sans-serif;font-size:19px">Qué vigilar</b><br>Que no confunda complementario (90°) con suplementario (180°). Que vea que todos los adyacentes son consecutivos, pero no al revés. Con minutos, que «pida prestado» un grado: 90° = 89° 60'.</div>
+<div class="nota" style="background:#f3f0fb"><b style="font-family:'Baloo 2',sans-serif;font-size:19px">Después del papel</b><br>Cuando termine la ficha, puede repasar con la ficha interactiva de la sesión 3 en el ordenador.</div>
+</div>
+</div>
+<script>
+(function () {
+  function imprimir(modo) { document.body.className = modo; window.print(); }
+  document.getElementById("imp-ficha").addEventListener("click", function () { imprimir("solo-ficha"); });
+  document.getElementById("imp-sol").addEventListener("click", function () { imprimir("solo-sol"); });
+  window.addEventListener("afterprint", function () { document.body.className = ""; });
+  /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+  function avisar() {
+    if (window.parent === window) return;
+    window.parent.postMessage({ scbHeight: document.body.offsetHeight }, "*");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener("load", avisar);
+  avisar();
+})();
+</script>
+</body>
+</html>

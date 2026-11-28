@@ -92,7 +92,28 @@ footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160px);background:#1d2340;color:#fff;padding:12px 20px;border-radius:16px;font-size:18px;z-index:70;transition:transform .3s;text-align:center;max-width:92%}
 .toast.show{transform:translateX(-50%) translateY(0)}
-@media (max-width:560px){.sph{width:32px;height:32px}}
+/* ===== Resultados y clasificación saiyan ===== */
+.res{background:#fdf1d2;border-radius:24px;padding:20px 16px 24px;margin:26px 0 10px}
+.res>h2{text-align:center;color:#e8590c;font-size:2rem;margin:0 0 14px;border:0}
+.rbox{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin:0 auto 16px;max-width:620px}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.rstats b{display:block;font-size:2.3rem;line-height:1.1}
+.rstats .a b{color:#2f9e44}.rstats .f b{color:#e03131}
+.rnivel{text-align:center}
+.rnivel h3{margin:4px 0;color:#e8590c;font-size:1.45rem}
+.rnivel img{width:100%;max-width:420px;border-radius:14px;display:block;margin:8px auto}
+.rnivel p{margin:6px 0 12px}
+.sy{display:flex;align-items:center;gap:10px;text-align:left;background:#f4f5f7;color:#868e96;border-radius:12px;padding:8px 12px;margin:8px 0;border:2px solid transparent}
+.sy img{width:56px;height:38px;object-fit:cover;border-radius:8px;opacity:.55;flex:none}
+.sy .emo{width:56px;text-align:center;font-size:24px;flex:none}
+.sy.on{background:#ffe066;color:#1f2333;font-weight:700;border-color:#f08c00}
+.sy.on img{opacity:1}
+.errores h3{text-align:center;margin:0 0 8px;font-size:1.4rem}
+.err{border-bottom:1px solid #eee;padding:8px 2px}
+.err .ok{color:#2f9e44;font-weight:700}.err .tu{color:#c92a2a}
+.rbtn{display:block;width:100%;max-width:620px;margin:12px auto;border:0;border-radius:16px;padding:16px;font-size:1.15rem;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+.rbtn.otra{background:#f08c00}.rbtn.menu{background:#868e96}
+@media (max-width:560px){.sph{width:32px;height:32px}.rstats b{font-size:1.8rem}}
 @media (prefers-reduced-motion:reduce){.sph.pop,.summon .drag,.kifloat,.bolt,.confetti{animation:none}}
 </style>
 </head>
@@ -186,6 +207,18 @@ footer{text-align:center;color:#777;font-size:.9rem;padding:24px}
     </div>
   </div>
   <div class="caja">Pista: divide 360 entre el número de trozos. Si sobra algo, pasa ese resto de grados a minutos (× 60) y vuelve a dividir.</div>
+</section>
+<section class="res" id="resultados" aria-labelledby="res-tit">
+  <h2 id="res-tit">Resultados</h2>
+  <div class="rbox rstats">
+    <div class="a"><b id="r-ac">0</b>Aciertos</div>
+    <div class="f"><b id="r-fa">0</b>Fallos</div>
+    <div><b id="r-pc">0%</b>Éxito</div>
+  </div>
+  <div class="rbox rnivel" id="r-nivel"></div>
+  <div class="rbox errores"><h3>Repasa tus errores</h3><div id="r-err"></div></div>
+  <button type="button" class="rbtn otra" id="r-otra">Jugar otra vez</button>
+  <a class="rbtn menu" id="r-menu" href="#">Menú principal</a>
 </section>
 </main>
 
@@ -314,6 +347,42 @@ function pintaReset(){
   };
 }
 
+const TEMA = 'las unidades de medida de ángulos';
+const MENU_HASH = '#/6/matematicas';
+const plano = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+/* ---------- Resultados y clasificación saiyan ----------
+   Cada pregunta cuenta una sola vez: acierto si sale bien a la primera, fallo si no. */
+const IMG = 'img/saiyan/';
+const NIVELES = [
+  { n: 'Humano normal', de: 0, a: 20, emo: '🧑', msg: '¡Todos empezamos aquí! Repasa y vuelve a intentarlo.' },
+  { n: 'Guerrero Z', de: 20, a: 40, emo: '🥋', msg: 'Ya has empezado a entrenar. ¡Sigue así!' },
+  { n: 'Super Saiyan', de: 40, a: 55, img: '01_super_saiyan.jpg', msg: '¡Has despertado tu poder!' },
+  { n: 'Super Saiyan 2', de: 55, a: 65, img: '02_super_saiyan_2.jpg', msg: 'Tu poder sigue creciendo.' },
+  { n: 'Super Saiyan 3', de: 65, a: 75, img: '03_super_saiyan_3.jpg', msg: '¡Qué nivel! Ya casi lo dominas.' },
+  { n: 'Super Saiyan Full Power', de: 75, a: 85, img: '04_super_saiyan_full_power.jpg', msg: '¡Fuerza total! Muy pocos errores.' },
+  { n: 'Super Saiyan Dios', de: 85, a: 95, img: '05_super_saiyan_dios.jpg', msg: '¡Eres una leyenda! Dominas ' },
+  { n: 'Super Saiyan Blue', de: 95, a: 100, img: '06_super_saiyan_blue.jpg', msg: '¡Nivel máximo! Dominas ' }
+];
+let RES = { ac: 0, fa: 0, err: [] };
+function registrar(ok, pregunta, correcta, respuesta){
+  if (ok) RES.ac++;
+  else { RES.fa++; RES.err.push({ q: plano(pregunta), ok: plano(correcta), tu: plano(respuesta || '(sin responder)') }); }
+  pintaResultados();
+}
+function nivelDe(pc){ let k = 0; NIVELES.forEach((l, i) => { if (pc >= l.de) k = i; }); return k; }
+function icono(l){ return l.img ? `<img src="${IMG + l.img}" alt="">` : `<span class="emo" aria-hidden="true">${l.emo}</span>`; }
+function pintaResultados(){
+  const tot = RES.ac + RES.fa, pc = tot ? Math.round(RES.ac / tot * 100) : 0;
+  $('r-ac').textContent = RES.ac; $('r-fa').textContent = RES.fa; $('r-pc').textContent = pc + '%';
+  const k = nivelDe(pc), l = NIVELES[k];
+  const msg = tot ? (l.msg.endsWith(' ') ? l.msg + TEMA + '.' : l.msg) : 'Responde las preguntas de las pestañas y aquí verás tu nivel.';
+  $('r-nivel').innerHTML = `<h3>${l.img ? '' : l.emo + ' '}${l.n}</h3>${l.img && tot ? `<img src="${IMG + l.img}" alt="${l.n}">` : ''}<p>${msg}</p>` +
+    NIVELES.map((x, i) => `<div class="sy${i === k && tot ? ' on' : ''}">${icono(x)}<span>${x.n} — ${x.de}% a ${x.a}%</span></div>`).join('');
+  $('r-err').innerHTML = RES.err.length
+    ? RES.err.map(e => `<div class="err">${e.q} → <span class="ok">${e.ok}</span> <span class="tu">(respondiste: ${e.tu})</span></div>`).join('')
+    : `<p style="text-align:center;color:#666">${tot ? '¡Ningún error! 🎉' : 'Todavía no hay errores.'}</p>`;
+}
+
 /* ---------- 2 · Máquina ---------- */
 function genMaquina(tipo){
   if (tipo === 'gm'){
@@ -372,6 +441,7 @@ function renderMaquinas(){
         inp.classList.toggle('mal', !ok);
         if (!ok && primerFallo < 0) primerFallo = k;
       });
+      if (intentos === 0 && !hecha) registrar(primerFallo < 0, mq.titulo, mq.final, inputs.map(x => x.value || '?').join(' · '));
       if (primerFallo < 0){
         fb.innerHTML = `✅ ¡Máquina perfecta! <span class="expl">${mq.final}</span>`;
         fb.className = 'fb ok';
@@ -434,6 +504,7 @@ $('btn-corregir').onclick = () => {
     const v = leer(it.inp.value);
     const ok = v === it.r;
     it.inp.classList.toggle('ok', ok); it.inp.classList.toggle('mal', !ok);
+    if (!corregido) registrar(ok, it.q.replace('▢', '?'), fmt(it.r), it.inp.value || '(sin responder)');
     if (ok){ aciertos++; it.fb.className = 'fb ok'; it.fb.textContent = '✅ ¡Bien!'; }
     else {
       it.fb.className = 'fb mal';
@@ -454,7 +525,7 @@ $('btn-corregir').onclick = () => {
 };
 
 /* ---------- 4 · Parejas ---------- */
-let selA = null;
+let selA = null, fallosPareja = new Set();
 function genParejas(){
   const gens = [
     () => { const g = rnd(2, 9); return [ang(g), fmt(g * 60) + "'"]; },
@@ -471,7 +542,7 @@ function genParejas(){
 function renderParejas(){
   const pares = genParejas();
   const ca = $('col-a'), cb = $('col-b');
-  ca.innerHTML = ''; cb.innerHTML = ''; selA = null;
+  ca.innerHTML = ''; cb.innerHTML = ''; selA = null; fallosPareja = new Set();
   $('fb-parejas').textContent = ''; $('fb-parejas').className = 'fb';
   let hechas = 0;
   const mk = (txt, id, lado) => {
@@ -484,6 +555,9 @@ function renderParejas(){
         b.classList.add('sel'); selA = b; return;
       }
       if (!selA){ $('fb-parejas').textContent = 'Primero elige un ángulo de la izquierda.'; $('fb-parejas').className = 'fb mal'; return; }
+      const correcta = pares[selA.dataset.id][1];
+      if (!fallosPareja.has(selA.dataset.id) && selA.dataset.id !== b.dataset.id){ fallosPareja.add(selA.dataset.id); registrar(false, `¿Qué mide lo mismo que ${selA.textContent}?`, correcta, b.textContent); }
+      else if (!fallosPareja.has(selA.dataset.id)) registrar(true, '', '', '');
       if (selA.dataset.id === b.dataset.id){
         selA.classList.remove('sel'); selA.classList.add('hecha'); b.classList.add('hecha');
         selA = null; hechas++; award(5, b);
@@ -505,7 +579,7 @@ function renderParejas(){
 /* ---------- 5 · Pizza ---------- */
 const OPCIONES = [2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 18, 20, 24, 32];
 let nTrozos = 16;
-let pizzasHechas = new Set();
+let pizzasHechas = new Set(), pizzaIntentada = new Set();
 function dibujaPizza(n){
   const svg = $('pizza-svg');
   const R = 100;
@@ -541,6 +615,7 @@ $('pz-comp').onclick = () => {
   const okG = vg === g && vm === m, okT = vt === total;
   [['pz-g', okG], ['pz-m', okG], ['pz-t', okT]].forEach(([id, ok]) => { $(id).classList.toggle('ok', ok); $(id).classList.toggle('mal', !ok); });
   const exacto = m === 0 ? 'Es un número exacto de grados.' : `No es un número exacto de grados: sobran ${360 % nTrozos}°, que son ${(360 % nTrozos) * 60}', y al repartirlos salen ${m}' por trozo.`;
+  if (!pizzaIntentada.has(nTrozos)){ pizzaIntentada.add(nTrozos); registrar(okG && okT, `Pizza en ${nTrozos} trozos: ¿cuánto mide cada trozo?`, `${ang(g, m)} = ${fmt(total)}'`, `${$('pz-g').value || '?'}° ${$('pz-m').value || '0'}' = ${$('pz-t').value || '?'}'`); }
   if (okG && okT){
     if (!pizzasHechas.has(nTrozos)){ pizzasHechas.add(nTrozos); award(10, $('pz-comp')); }
     $('pz-fb').className = 'fb ok';
@@ -563,10 +638,16 @@ function renderAll(){
   ronda++;
   $('ronda').textContent = `Ronda ${ronda}`;
   renderMaquinas(); renderReto(); renderParejas();
-  pizzasHechas = new Set(); nTrozos = pick(OPCIONES); renderPizza();
+  pizzasHechas = new Set(); pizzaIntentada = new Set(); nTrozos = pick(OPCIONES); renderPizza();
 }
 $('btn-nuevas').onclick = () => { renderAll(); toast('🎲 ¡Preguntas nuevas!'); };
-dsLoad(); dsRender(); pintaReset();
+$('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados(); renderAll(); window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} toast('🎲 ¡A por otra ronda!'); };
+$('r-menu').onclick = e => {
+  e.preventDefault();
+  try { if (EMB){ window.parent.location.hash = MENU_HASH; return; } } catch (x) {}
+  location.href = '../index.html' + MENU_HASH;
+};
+dsLoad(); dsRender(); pintaReset(); pintaResultados();
 renderAll();
 
 /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */

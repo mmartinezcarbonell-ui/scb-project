@@ -71,6 +71,20 @@ const UNITS = {
       topics: [
         { type: "s1-papel", label: "Ficha para imprimir", detail: "Sesión 1 · Unidades de medida de ángulos", icon: "🖨️" },
         { type: "s1-web", label: "Ficha interactiva", detail: "Sesión 1 · Unidades de medida de ángulos", icon: "🐉" },
+        { type: "s2-papel", label: "Ficha para imprimir", detail: "Sesión 2 · Unidades de medida de ángulos (II)", icon: "🖨️" },
+        { type: "s2-web", label: "Ficha interactiva", detail: "Sesión 2 · Unidades de medida de ángulos (II)", icon: "🐉" },
+        { type: "s3-papel", label: "Ficha para imprimir", detail: "Sesión 3 · Tipos de ángulos", icon: "🖨️" },
+        { type: "s3-web", label: "Ficha interactiva", detail: "Sesión 3 · Tipos de ángulos", icon: "🐉" },
+        { type: "s4-papel", label: "Ficha para imprimir", detail: "Sesión 4 · Suma de ángulos", icon: "🖨️" },
+        { type: "s4-web", label: "Ficha interactiva", detail: "Sesión 4 · Suma de ángulos", icon: "🐉" },
+        { type: "s5-papel", label: "Ficha para imprimir", detail: "Sesión 5 · Resta de ángulos", icon: "🖨️" },
+        { type: "s5-web", label: "Ficha interactiva", detail: "Sesión 5 · Resta de ángulos", icon: "🐉" },
+        { type: "s6-papel", label: "Ficha para imprimir", detail: "Sesión 6 · Giros", icon: "🖨️" },
+        { type: "s6-web", label: "Ficha interactiva", detail: "Sesión 6 · Giros", icon: "🐉" },
+        { type: "s7-papel", label: "Ficha para imprimir", detail: "Sesión 7 · Simetrías y traslaciones", icon: "🖨️" },
+        { type: "s7-web", label: "Ficha interactiva", detail: "Sesión 7 · Simetrías y traslaciones", icon: "🐉" },
+        { type: "s8-papel", label: "Ficha para imprimir", detail: "Sesión 8 · Semejanzas y repaso final", icon: "🖨️" },
+        { type: "s8-web", label: "Ficha interactiva", detail: "Sesión 8 · Semejanzas y repaso final", icon: "🐉" },
       ],
     },
   ],
@@ -96,6 +110,62 @@ const ACTIVITIES = {
   "6/matematicas/4-s1-web": {
     title: "Unidad 4 · Sesión 1 · Unidades de medida de ángulos",
     page: "actividades/matematicas_6_u4_01_unidades_medida_angulos.html",
+  },
+  "6/matematicas/4-s2-papel": {
+    title: "Unidad 4 · Sesión 2 · Ficha para imprimir",
+    page: "actividades/matematicas_6_u4_02_unidades_medida_angulos_2_imprimible.html",
+  },
+  "6/matematicas/4-s2-web": {
+    title: "Unidad 4 · Sesión 2 · Unidades de medida de ángulos (II)",
+    page: "actividades/matematicas_6_u4_02_unidades_medida_angulos_2.html",
+  },
+  "6/matematicas/4-s3-papel": {
+    title: "Unidad 4 · Sesión 3 · Ficha para imprimir",
+    page: "actividades/matematicas_6_u4_03_tipos_de_angulos_imprimible.html",
+  },
+  "6/matematicas/4-s3-web": {
+    title: "Unidad 4 · Sesión 3 · Tipos de ángulos",
+    page: "actividades/matematicas_6_u4_03_tipos_de_angulos.html",
+  },
+  "6/matematicas/4-s4-papel": {
+    title: "Unidad 4 · Sesión 4 · Ficha para imprimir",
+    page: "actividades/matematicas_6_u4_04_suma_de_angulos_imprimible.html",
+  },
+  "6/matematicas/4-s4-web": {
+    title: "Unidad 4 · Sesión 4 · Suma de ángulos",
+    page: "actividades/matematicas_6_u4_04_suma_de_angulos.html",
+  },
+  "6/matematicas/4-s5-papel": {
+    title: "Unidad 4 · Sesión 5 · Ficha para imprimir",
+    page: "actividades/matematicas_6_u4_05_resta_de_angulos_imprimible.html",
+  },
+  "6/matematicas/4-s5-web": {
+    title: "Unidad 4 · Sesión 5 · Resta de ángulos",
+    page: "actividades/matematicas_6_u4_05_resta_de_angulos.html",
+  },
+  "6/matematicas/4-s6-papel": {
+    title: "Unidad 4 · Sesión 6 · Ficha para imprimir",
+    page: "actividades/matematicas_6_u4_06_giros_imprimible.html",
+  },
+  "6/matematicas/4-s6-web": {
+    title: "Unidad 4 · Sesión 6 · Giros",
+    page: "actividades/matematicas_6_u4_06_giros.html",
+  },
+  "6/matematicas/4-s7-papel": {
+    title: "Unidad 4 · Sesión 7 · Ficha para imprimir",
+    page: "actividades/matematicas_6_u4_07_simetrias_y_traslaciones_imprimible.html",
+  },
+  "6/matematicas/4-s7-web": {
+    title: "Unidad 4 · Sesión 7 · Simetrías y traslaciones",
+    page: "actividades/matematicas_6_u4_07_simetrias_y_traslaciones.html",
+  },
+  "6/matematicas/4-s8-papel": {
+    title: "Unidad 4 · Sesión 8 · Ficha para imprimir",
+    page: "actividades/matematicas_6_u4_08_semejanzas_y_repaso_imprimible.html",
+  },
+  "6/matematicas/4-s8-web": {
+    title: "Unidad 4 · Sesión 8 · Semejanzas y repaso final",
+    page: "actividades/matematicas_6_u4_08_semejanzas_y_repaso.html",
   },
 
   "5/science/1": {
