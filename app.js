@@ -84,6 +84,20 @@ const CATALOG = {
     },
   ],
 
+  "6/science": [
+    {
+      id: "1",
+      title: "Geografía física y política de Europa",
+      store: "scbUnidad_sciences6_u1",
+      items: [
+        { id: "mapa", title: "Mapa físico de Europa", temas: "Mares y océanos · Ríos · Penínsulas · Montañas · Llanuras",
+          web: "sciences_6_u1_01_mapa_fisico_de_europa.html", ds: "dragonSpheres_sciences6_u1_s1" },
+        { id: "capitales", title: "Capitales de Europa", temas: "¿Cuál es la capital de…? · ¿De qué país es capital…?",
+          web: "sciences_6_u1_02_capitales_de_europa.html", ds: "dragonSpheres_sciences6_u1_s2" },
+      ],
+    },
+  ],
+
   "6/lengua": [
     {
       id: "2",
