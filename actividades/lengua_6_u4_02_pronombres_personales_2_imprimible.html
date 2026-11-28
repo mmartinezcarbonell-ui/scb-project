@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 2 para imprimir · Los pronombres personales (II) · 6.º Primaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EAF0E3;font-family:'Nunito',system-ui,sans-serif;color:#23392D}
+.barra{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:16px}
+.barra p{margin:0;width:100%;text-align:center;font-size:15px;color:#3F5546}
+.barra button{font-family:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;color:#fff;background:#1B7F54;box-shadow:0 4px 0 #14603F}
+.barra button.sec{background:#2F5BB7;box-shadow:0 4px 0 #244A93}
+.barra button:active{transform:translateY(3px);box-shadow:none}
+.hojas{overflow-x:auto;padding:0 12px 24px}
+.page{width:794px;height:1123px;box-sizing:border-box;padding:44px 48px;background:#fff;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;margin:0 auto 24px;box-shadow:0 6px 20px rgba(0,0,0,.15);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:16px;line-height:1.45}
+.page::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#1B7F54}
+.page.sol::before{background:#2F5BB7}
+.cab{display:flex;align-items:center;gap:18px;margin-top:6px}
+.cab .u{width:76px;height:76px;border-radius:50%;background:#1B7F54;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:44px;flex:none}
+.cab .k{font-size:13px;font-weight:800;color:#1B7F54}
+.cab h1{margin:0;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:34px;line-height:1.05}
+.nombre{display:flex;gap:24px;font-size:15px;font-weight:600}
+.nombre div{display:flex;align-items:flex-end;gap:8px}
+.nombre span{flex:1;border-bottom:1.5px solid #23392D;height:20px}
+.recuerda{background:#E1F2E8;border:2px solid #1B7F54;border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;gap:10px}
+.recuerda .t{display:flex;align-items:center;gap:10px;font-size:15px}
+.pill{background:#1B7F54;color:#fff;border-radius:999px;padding:2px 14px;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:18px;flex:none}
+.blanco{background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}
+.fila{display:flex;gap:16px}
+.fila>*{flex:1;min-width:0}
+.ej{display:flex;flex-direction:column;gap:8px}
+.ej-t{display:flex;align-items:center;gap:10px}
+.ej-t .b{width:34px;height:34px;border-radius:50%;background:#F4A259;display:flex;align-items:center;justify-content:center;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:20px;flex:none}
+.ej-t h2{margin:0;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:22px}
+.peq{font-size:14px;color:#3F5546}
+.hueco{display:inline-block;width:70px;border-bottom:1.5px solid #23392D;height:1.1em;vertical-align:bottom}
+.hueco.c{width:44px}.hueco.l{width:130px}
+.linea{border-bottom:1.5px solid #9AAA9F;height:32px}
+.caja{border:2px dashed #A9C7B4;border-radius:12px;padding:10px 12px;font-size:18px;font-weight:700}
+.caja.v{border-color:#2F5BB7}
+table.tb{border-collapse:collapse;width:100%;font-size:17px}
+table.tb th{background:#1B7F54;color:#fff;padding:6px;border:1.5px solid #1B7F54}
+table.tb td{border:1.5px solid #A9C7B4;height:var(--h,46px);padding:0 8px;font-weight:800}
+table.tb.v th{background:#2F5BB7;border-color:#2F5BB7}
+table.tb.v td{border-color:#BFD2F7}
+.cuenta{font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:22px;text-align:right;line-height:1.25;border:2px dashed #A9C7B4;border-radius:12px;padding:8px 14px}
+.cuenta .r{border-top:2px solid #23392D;height:34px;margin-top:4px}
+.nota{background:#FDF0E1;border-radius:12px;padding:8px 12px;font-size:15px}
+.estrellas{background:#1B7F54;color:#fff;border-radius:18px;padding:14px 20px;display:flex;gap:20px;align-items:center}
+.estrellas .tt{font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:22px;line-height:1.1}
+.pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #C9DCCF;padding-top:10px;font-size:13px;color:#3F5546}
+.pie b{color:#1B7F54}
+.sol .k{color:#2F5BB7}
+.sol .s{border-bottom:1.5px solid #DCE6D3;padding-bottom:9px}
+.sol .s>b:first-child{color:#1B7F54}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  .hojas{padding:0;overflow:visible}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  body.solo-ficha .sol,body.solo-sol .ficha{display:none}
+}
+.per1{border-left:6px solid #1B7F54}.per2{border-left:6px solid #5B8DEF}.per3{border-left:6px solid #F4A259}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:16px}
+.lista{display:flex;flex-direction:column;gap:7px;font-size:16px}
+.d{background:#FDF0E1;padding:0 4px;border-radius:5px}
+.fila2{display:flex;align-items:flex-end;gap:10px;font-size:16px}.fila2 .linea{flex:1}
+.hueco.l{width:150px}
+.hueco.xl{width:260px}.hl{display:inline-block;width:26px;height:1.25em;border:1.5px dashed #9AAA9F;border-radius:6px;vertical-align:middle;margin:0 1px}
+.banco{display:flex;flex-wrap:wrap;gap:8px}.banco span{border:2px solid #1B7F54;border-radius:999px;padding:2px 12px;font-weight:800}
+.texto{font-size:16.5px;line-height:2.05;background:#F6F9F1;border-radius:12px;padding:8px 14px}
+.an{display:flex;flex-direction:column;gap:2px;font-size:16px}.an .linea{height:26px}
+table.tb td.f{background:#FDF0E1;font-weight:800;color:#23392D}
+table.tb td.dado{font-weight:600;color:#3F5546;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="barra">
+  <button type="button" id="imp-ficha">🖨️ Imprimir ficha (2 páginas)</button>
+  <button type="button" class="sec" id="imp-sol">🖨️ Imprimir soluciones</button>
+  <p>Hojas A4. En la ventana de impresión, elige escala 100 % y activa «Gráficos de fondo» para que salgan los colores.</p>
+</div>
+<div class="hojas">
+<div class="page ficha">
+<div class="cab"><div class="u">4</div><div style="flex:1"><div class="k">Lengua · 6.º de Primaria · Sesión 2</div><h1>Los pronombres personales (II)</h1></div></div>
+<div class="nombre"><div style="flex:2">Nombre:<span></span></div><div style="flex:1">Fecha:<span></span></div></div>
+<div class="recuerda"><div class="t"><span class="pill">Recuerda</span><span>Los pronombres tienen <b>persona</b> y <b>número</b> (singular o plural), y pueden ser <b>tónicos</b> o <b>átonos</b>.</span></div>
+<div class="fila">
+<div class="blanco per1"><b>Tónicos:</b> pueden ir <b>solos</b>.<br><i>—¿Quién ha llamado? —Ella.</i></div>
+<div class="blanco per3"><b>Átonos:</b> siempre van con un <b>verbo</b>: delante, separados (<i>te espero</i>); detrás, unidos (<i>espérate</i>).</div>
+</div>
+<div class="blanco"><b>Usted / ustedes</b> sirven para hablar con <b>respeto</b>. El verbo y los pronombres van en <b>3.ª persona</b>: <i>¿Usted quiere agua? · Ustedes se sientan aquí.</i></div></div><div class="ej"><div class="ej-t"><div class="b">1</div><h2>Completa la tabla de los pronombres</h2></div>
+<table class="tb" style="--h:40px;font-size:15px"><tr><th></th><th></th><th>1.ª persona</th><th>2.ª persona</th><th>3.ª persona</th></tr>
+<tr><td class="f" rowspan="2">Singular</td><td class="f">Tónicos</td><td class="dado">yo, mí, conmigo</td><td class="dado">tú, usted, ti, contigo</td><td></td></tr>
+<tr><td class="f">Átonos</td><td></td><td class="dado">te</td><td></td></tr>
+<tr><td class="f" rowspan="2">Plural</td><td class="f">Tónicos</td><td></td><td></td><td class="dado">ellos, ellas, sí, consigo</td></tr>
+<tr><td class="f">Átonos</td><td class="dado">nos</td><td></td><td class="dado">se, los, las, les</td></tr></table>
+</div><div class="ej"><div class="ej-t"><div class="b">2</div><h2>Escribe un pronombre para cada análisis</h2></div>
+<div class="dos"><div><b>a)</b> 1.ª persona, átono, singular: <span class="hueco"></span></div><div><b>b)</b> 3.ª persona, átono, plural: <span class="hueco"></span></div><div><b>c)</b> 2.ª persona, tónico, plural: <span class="hueco"></span></div><div><b>d)</b> 1.ª persona, tónico, singular: <span class="hueco"></span></div><div><b>e)</b> 3.ª persona, tónico, singular: <span class="hueco"></span></div><div><b>f)</b> 2.ª persona, átono, plural: <span class="hueco"></span></div></div>
+</div><div class="ej"><div class="ej-t"><div class="b">3</div><h2>Subraya los tónicos y rodea los átonos</h2></div>
+<div class="dos"><div><b>a)</b> Te vi ayer con ellos en la piscina.</div><div><b>b)</b> ¿A vosotras os gusta el teatro?</div><div><b>c)</b> Mi abuela me lo explicó despacio.</div><div><b>d)</b> Esto es para ti; guárdalo bien.</div><div><b>e)</b> Nosotros nos sentamos contigo.</div><div><b>f)</b> Llámame y vamos con ella.</div></div>
+</div><div class="pie"><div>Tónicos y átonos · Singular y plural</div><b>1 / 2</b></div>
+</div>
+<div class="page ficha">
+<div class="ej"><div class="ej-t"><div class="b">4</div><h2>Habla con respeto: usted y ustedes</h2></div>
+<div class="peq">Escribe cada oración usando <b>usted</b> o <b>ustedes</b>.</div><div class="lista"><div><b>a)</b> ¿Tú quieres un poco más de sopa? → <div class="linea"></div></div><div><b>b)</b> Vosotros podéis pasar al despacho. → <div class="linea"></div></div><div><b>c)</b> ¿Te ayudo con la maleta? → <div class="linea"></div></div></div><div class="peq">Ahora inventa una oración con <b>usted</b> y otra con <b>ustedes</b>.</div><div class="linea"></div><div class="linea"></div>
+</div><div class="ej"><div class="ej-t"><div class="b">5</div><h2>Pegados al verbo: sepáralos</h2></div>
+<div class="peq">Escribe el verbo y el pronombre o pronombres átonos que lleva unidos. Ejemplo: <i>Cómelo → come + lo</i></div><div class="dos"><div><b>a)</b> Dímelo → <span class="hueco l"></span></div><div><b>b)</b> Escúchanos → <span class="hueco l"></span></div><div><b>c)</b> Cómpralas → <span class="hueco l"></span></div><div><b>d)</b> Siéntate → <span class="hueco l"></span></div><div><b>e)</b> Tráeselo → <span class="hueco l"></span></div><div><b>f)</b> Pídele → <span class="hueco l"></span></div></div>
+</div><div class="ej"><div class="ej-t"><div class="b">6</div><h2>Completa con un pronombre átono</h2></div>
+<div class="lista"><div><b>a)</b> Si venís pronto, <span class="hueco c"></span> enseño mi colección de cromos.</div><div><b>b)</b> Mis abuelos <span class="hueco c"></span> llamaron para felicitarme.</div><div><b>c)</b> Las llaves estaban en la mesa, pero no <span class="hueco c"></span> veo.</div><div><b>d)</b> ¿<span class="hueco c"></span> acompañas tú al médico, mamá?</div><div><b>e)</b> Ana y yo <span class="hueco c"></span> conocimos en el campamento.</div></div>
+</div><div class="estrellas"><div style="flex:1"><div class="tt">¿Cómo me ha salido?</div><div style="font-size:15px;margin-top:4px">Colorea las estrellas. ¿Qué te ha costado más? Díselo a un adulto.</div></div><svg width="190" height="56" viewBox="0 0 190 56" aria-hidden="true" style="flex:none"><g fill="none" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round"><path d="M30 4 L37 20 L54 21 L41 32 L45 49 L30 40 L15 49 L19 32 L6 21 L23 20 Z"/><path d="M95 4 L102 20 L119 21 L106 32 L110 49 L95 40 L80 49 L84 32 L71 21 L88 20 Z"/><path d="M160 4 L167 20 L184 21 L171 32 L175 49 L160 40 L145 49 L149 32 L136 21 L153 20 Z"/></g></svg></div><div class="pie"><div>Los pronombres personales (II) · Sesión 2</div><b>2 / 2</b></div>
+</div>
+<div class="page sol">
+<div style="margin-top:6px"><div class="k" style="font-size:13px;font-weight:800">Para el adulto · imprimir aparte</div><h1 style="margin:0;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:34px">Soluciones · Ficha 2</h1></div>
+<div style="display:flex;flex-direction:column;gap:9px"><div class="s"><b>1.</b> Huecos: 3.ª sing. tónicos: <b>él, ella, sí, consigo</b> · 1.ª sing. átono: <b>me</b> · 3.ª sing. átonos: <b>se, lo, la, le</b> · 1.ª pl. tónicos: <b>nosotros, nosotras</b> · 2.ª pl. tónicos: <b>vosotros, vosotras, ustedes</b> · 2.ª pl. átono: <b>os</b></div><div class="s"><b>2.</b> a) <b>me</b> · b) <b>los, las, les</b> (o se) · c) <b>vosotros, vosotras, ustedes</b> · d) <b>yo, mí, conmigo</b> · e) <b>él, ella</b> (o sí, consigo) · f) <b>os</b>. Basta con una forma correcta.</div><div class="s"><b>3.</b> Tónicos (subrayados): <b>ellos, vosotras, ti, nosotros, contigo, ella</b> · Átonos (rodeados): <b>te, os, me, lo</b> (c), <b>lo</b> (guárdalo), <b>nos</b>, <b>me</b> (llámame)</div><div class="s"><b>4.</b> a) ¿<b>Usted quiere</b> un poco más de sopa? · b) <b>Ustedes pueden</b> pasar al despacho. · c) ¿<b>Le</b> (o <b>La</b>) ayudo con la maleta? · Oraciones libres: comprobar el verbo en 3.ª persona.</div><div class="s"><b>5.</b> di + <b>me + lo</b> · escucha + <b>nos</b> · compra + <b>las</b> · sienta + <b>te</b> · trae + <b>se + lo</b> · pide + <b>le</b></div><div class="s"><b>6.</b> a) <b>os</b> · b) <b>me</b> · c) <b>las</b> · d) <b>Me</b> · e) <b>nos</b></div></div>
+<div class="nota"><b style="font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:19px">Qué vigilar</b><br>Que en el ejercicio 3 no olvide los átonos <b>pegados al verbo</b> (guárdalo, llámame). Que con <i>usted</i> no ponga el verbo en 2.ª persona (<i>usted quieres</i> ✗). En el 5, al separar, el verbo pierde la tilde: <i>Dímelo → di</i>.</div>
+<div class="nota" style="background:#E1F2E8"><b style="font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:19px">Después del papel</b><br>Cuando termine la ficha, puede repasar con la ficha interactiva de la sesión 2 en el ordenador.</div>
+</div>
+</div>
+<script>
+(function () {
+  function imprimir(modo) { document.body.className = modo; window.print(); }
+  document.getElementById("imp-ficha").addEventListener("click", function () { imprimir("solo-ficha"); });
+  document.getElementById("imp-sol").addEventListener("click", function () { imprimir("solo-sol"); });
+  window.addEventListener("afterprint", function () { document.body.className = ""; });
+  /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+  function avisar() {
+    if (window.parent === window) return;
+    window.parent.postMessage({ scbHeight: document.body.offsetHeight }, "*");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener("load", avisar);
+  avisar();
+})();
+</script>
+</body>
+</html>

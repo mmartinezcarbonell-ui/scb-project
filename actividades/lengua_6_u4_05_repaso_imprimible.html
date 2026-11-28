@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 5 para imprimir · Repaso de la unidad 4 · 6.º Primaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EAF0E3;font-family:'Nunito',system-ui,sans-serif;color:#23392D}
+.barra{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:16px}
+.barra p{margin:0;width:100%;text-align:center;font-size:15px;color:#3F5546}
+.barra button{font-family:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;color:#fff;background:#1B7F54;box-shadow:0 4px 0 #14603F}
+.barra button.sec{background:#2F5BB7;box-shadow:0 4px 0 #244A93}
+.barra button:active{transform:translateY(3px);box-shadow:none}
+.hojas{overflow-x:auto;padding:0 12px 24px}
+.page{width:794px;height:1123px;box-sizing:border-box;padding:44px 48px;background:#fff;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;margin:0 auto 24px;box-shadow:0 6px 20px rgba(0,0,0,.15);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:16px;line-height:1.45}
+.page::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#1B7F54}
+.page.sol::before{background:#2F5BB7}
+.cab{display:flex;align-items:center;gap:18px;margin-top:6px}
+.cab .u{width:76px;height:76px;border-radius:50%;background:#1B7F54;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:44px;flex:none}
+.cab .k{font-size:13px;font-weight:800;color:#1B7F54}
+.cab h1{margin:0;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:34px;line-height:1.05}
+.nombre{display:flex;gap:24px;font-size:15px;font-weight:600}
+.nombre div{display:flex;align-items:flex-end;gap:8px}
+.nombre span{flex:1;border-bottom:1.5px solid #23392D;height:20px}
+.recuerda{background:#E1F2E8;border:2px solid #1B7F54;border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;gap:10px}
+.recuerda .t{display:flex;align-items:center;gap:10px;font-size:15px}
+.pill{background:#1B7F54;color:#fff;border-radius:999px;padding:2px 14px;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:18px;flex:none}
+.blanco{background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}
+.fila{display:flex;gap:16px}
+.fila>*{flex:1;min-width:0}
+.ej{display:flex;flex-direction:column;gap:8px}
+.ej-t{display:flex;align-items:center;gap:10px}
+.ej-t .b{width:34px;height:34px;border-radius:50%;background:#F4A259;display:flex;align-items:center;justify-content:center;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:20px;flex:none}
+.ej-t h2{margin:0;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:22px}
+.peq{font-size:14px;color:#3F5546}
+.hueco{display:inline-block;width:70px;border-bottom:1.5px solid #23392D;height:1.1em;vertical-align:bottom}
+.hueco.c{width:44px}.hueco.l{width:130px}
+.linea{border-bottom:1.5px solid #9AAA9F;height:32px}
+.caja{border:2px dashed #A9C7B4;border-radius:12px;padding:10px 12px;font-size:18px;font-weight:700}
+.caja.v{border-color:#2F5BB7}
+table.tb{border-collapse:collapse;width:100%;font-size:17px}
+table.tb th{background:#1B7F54;color:#fff;padding:6px;border:1.5px solid #1B7F54}
+table.tb td{border:1.5px solid #A9C7B4;height:var(--h,46px);padding:0 8px;font-weight:800}
+table.tb.v th{background:#2F5BB7;border-color:#2F5BB7}
+table.tb.v td{border-color:#BFD2F7}
+.cuenta{font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:22px;text-align:right;line-height:1.25;border:2px dashed #A9C7B4;border-radius:12px;padding:8px 14px}
+.cuenta .r{border-top:2px solid #23392D;height:34px;margin-top:4px}
+.nota{background:#FDF0E1;border-radius:12px;padding:8px 12px;font-size:15px}
+.estrellas{background:#1B7F54;color:#fff;border-radius:18px;padding:14px 20px;display:flex;gap:20px;align-items:center}
+.estrellas .tt{font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-weight:800;font-size:22px;line-height:1.1}
+.pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #C9DCCF;padding-top:10px;font-size:13px;color:#3F5546}
+.pie b{color:#1B7F54}
+.sol .k{color:#2F5BB7}
+.sol .s{border-bottom:1.5px solid #DCE6D3;padding-bottom:9px}
+.sol .s>b:first-child{color:#1B7F54}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  .hojas{padding:0;overflow:visible}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  body.solo-ficha .sol,body.solo-sol .ficha{display:none}
+}
+.per1{border-left:6px solid #1B7F54}.per2{border-left:6px solid #5B8DEF}.per3{border-left:6px solid #F4A259}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:16px}
+.lista{display:flex;flex-direction:column;gap:7px;font-size:16px}
+.d{background:#FDF0E1;padding:0 4px;border-radius:5px}
+.fila2{display:flex;align-items:flex-end;gap:10px;font-size:16px}.fila2 .linea{flex:1}
+.hueco.l{width:150px}
+.hueco.xl{width:260px}.hl{display:inline-block;width:26px;height:1.25em;border:1.5px dashed #9AAA9F;border-radius:6px;vertical-align:middle;margin:0 1px}
+.banco{display:flex;flex-wrap:wrap;gap:8px}.banco span{border:2px solid #1B7F54;border-radius:999px;padding:2px 12px;font-weight:800}
+.texto{font-size:16.5px;line-height:2.05;background:#F6F9F1;border-radius:12px;padding:8px 14px}
+.an{display:flex;flex-direction:column;gap:2px;font-size:16px}.an .linea{height:26px}
+table.tb td.f{background:#FDF0E1;font-weight:800;color:#23392D}
+table.tb td.dado{font-weight:600;color:#3F5546;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="barra">
+  <button type="button" id="imp-ficha">🖨️ Imprimir ficha (2 páginas)</button>
+  <button type="button" class="sec" id="imp-sol">🖨️ Imprimir soluciones</button>
+  <p>Hojas A4. En la ventana de impresión, elige escala 100 % y activa «Gráficos de fondo» para que salgan los colores.</p>
+</div>
+<div class="hojas">
+<div class="page ficha">
+<div class="cab"><div class="u">4</div><div style="flex:1"><div class="k">Lengua · 6.º de Primaria · Sesión 5</div><h1>Repaso de la unidad 4</h1></div></div>
+<div class="nombre"><div style="flex:2">Nombre:<span></span></div><div style="flex:1">Fecha:<span></span></div></div>
+<div class="recuerda"><div class="t"><span class="pill">Recuerda</span><span>Repaso de toda la unidad 4: <b>pronombres personales</b> y <b>tildes</b> de <i>tú, mí, él</i> y de <i>qué, cómo, dónde…</i></span></div>
+<div class="fila">
+<div class="blanco per1"><b>Persona:</b> 1.ª habla · 2.ª escucha · 3.ª los demás.<br><b>Número:</b> singular · plural</div>
+<div class="blanco per2"><b>Tónicos:</b> van solos.<br><b>Átonos:</b> con un verbo (<i>te veo, mírame</i>).</div>
+<div class="blanco per3"><b>Análisis:</b> pronombre personal, tónico/átono, persona, número.</div>
+</div></div><div class="ej"><div class="ej-t"><div class="b">1</div><h2>Rodea los pronombres y escribe su persona</h2></div>
+<div class="lista"><div><b>a)</b> Nosotros te esperamos en la entrada. → <span class="hueco l"></span></div><div><b>b)</b> ¿Vosotras venís conmigo? → <span class="hueco l"></span></div><div><b>c)</b> Ellos me regalaron una planta. → <span class="hueco l"></span></div><div><b>d)</b> Mírala bien antes de decidir. → <span class="hueco l"></span></div></div>
+</div><div class="ej"><div class="ej-t"><div class="b">2</div><h2>Completa con tú / tu, mí / mi o él / el</h2></div>
+<div class="lista"><div><b>a)</b> ¿<span class="hueco c"></span> has visto <span class="hueco c"></span> chaqueta azul? Me la regaló <span class="hueco c"></span> hermana.</div><div><b>b)</b> Esta carta es para <span class="hueco c"></span>; me la ha enviado <span class="hueco c"></span> primo.</div><div><b>c)</b> <span class="hueco c"></span> siempre presta <span class="hueco c"></span> balón a todos.</div></div>
+</div><div class="ej"><div class="ej-t"><div class="b">3</div><h2>Sustituye lo destacado por un pronombre</h2></div>
+<div class="lista"><div><b>a)</b> <b class="d">Mi hermana y yo</b> hacemos los deberes juntas. → <span class="hueco l"></span></div><div><b>b)</b> <b class="d">Tus amigos y tú</b> sois muy divertidos. → <span class="hueco l"></span></div><div><b>c)</b> Luis guardó <b class="d">las fotos</b> en una caja. → Luis <span class="hueco c"></span> guardó en una caja.</div></div>
+</div><div class="ej"><div class="ej-t"><div class="b">4</div><h2>Analiza los pronombres destacados</h2></div>
+<div class="lista"><div><b>a)</b> <u>Os</u> lo cuento mañana. → <b>os</b>: <div class="linea"></div></div><div><b>b)</b> <u>Ellas</u> cantan muy bien. → <b>ellas</b>: <div class="linea"></div></div></div>
+</div><div class="pie"><div>Repaso: pronombres personales</div><b>1 / 2</b></div>
+</div>
+<div class="page ficha">
+<div class="ej"><div class="ej-t"><div class="b">5</div><h2>Pon la tilde donde haga falta</h2></div>
+<div class="dos"><div><b>a)</b> ¿Donde has puesto mis gafas?</div><div><b>b)</b> Me dijo que vendría antes de las ocho.</div><div><b>c)</b> ¡Que bien te ha quedado el dibujo!</div><div><b>d)</b> ¿Cuando llega el autobús?</div><div><b>e)</b> Hazlo como te explicó la profesora.</div><div><b>f)</b> ¿Quien quiere más macarrones?</div><div><b>g)</b> ¡Cuanta nieve ha caído esta noche!</div><div><b>h)</b> Iremos cuando deje de llover.</div></div>
+</div><div class="ej"><div class="ej-t"><div class="b">6</div><h2>Detective de errores: hay uno en cada oración</h2></div>
+<div class="lista"><div><b>a)</b> Ven con mí a la biblioteca. → <div class="linea"></div></div><div><b>b)</b> ¿Usted queréis un café? → <div class="linea"></div></div><div><b>c)</b> Esto es para tí. → <div class="linea"></div></div></div>
+</div><div class="ej"><div class="ej-t"><div class="b">7</div><h2>Escribe sobre tus próximas vacaciones</h2></div>
+<div class="peq">Dos preguntas y una exclamación. Usa al menos un pronombre personal y <b>subráyalo</b>.</div><div class="linea"></div><div class="linea"></div><div class="linea"></div>
+</div><div class="estrellas"><div style="flex:1"><div class="tt">¿Cómo me ha salido?</div><div style="font-size:15px;margin-top:4px">Colorea las estrellas. ¿Qué te ha costado más? Díselo a un adulto.</div></div><svg width="190" height="56" viewBox="0 0 190 56" aria-hidden="true" style="flex:none"><g fill="none" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round"><path d="M30 4 L37 20 L54 21 L41 32 L45 49 L30 40 L15 49 L19 32 L6 21 L23 20 Z"/><path d="M95 4 L102 20 L119 21 L106 32 L110 49 L95 40 L80 49 L84 32 L71 21 L88 20 Z"/><path d="M160 4 L167 20 L184 21 L171 32 L175 49 L160 40 L145 49 L149 32 L136 21 L153 20 Z"/></g></svg></div><div class="pie"><div>Repaso de la unidad 4 · Sesión 5</div><b>2 / 2</b></div>
+</div>
+<div class="page sol">
+<div style="margin-top:6px"><div class="k" style="font-size:13px;font-weight:800">Para el adulto · imprimir aparte</div><h1 style="margin:0;font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:34px">Soluciones · Ficha 5</h1></div>
+<div style="display:flex;flex-direction:column;gap:9px"><div class="s"><b>1.</b> a) <b>Nosotros</b> (1.ª), <b>te</b> (2.ª) · b) <b>Vosotras</b> (2.ª), <b>conmigo</b> (1.ª) · c) <b>Ellos</b> (3.ª), <b>me</b> (1.ª) · d) mira<b>la</b> (3.ª)</div><div class="s"><b>2.</b> a) ¿<b>Tú</b> has visto <b>mi</b> chaqueta azul? Me la regaló <b>tu</b> hermana. · b) para <b>mí</b>; … <b>mi</b> primo. · c) <b>Él</b> siempre presta <b>el</b> balón a todos.</div><div class="s"><b>3.</b> a) <b>Nosotras</b> · b) <b>Vosotros</b> · c) Luis <b>las</b> guardó en una caja.</div><div class="s"><b>4.</b> a) <b>os</b>: pronombre personal, átono, 2.ª persona, plural · b) <b>ellas</b>: pronombre personal, tónico, 3.ª persona, plural</div><div class="s"><b>5.</b> a) ¿<b>Dónde</b>…? · b) bien · c) ¡<b>Qué</b>…! · d) ¿<b>Cuándo</b>…? · e) bien · f) ¿<b>Quién</b>…? · g) ¡<b>Cuánta</b>…! · h) bien</div><div class="s"><b>6.</b> a) Ven <b>conmigo</b>… · b) ¿Usted <b>quiere</b> un café? · c) para <b>ti</b></div><div class="s"><b>7.</b> Respuesta libre. Comprobar signos ¿? ¡! y tildes, y que lo subrayado sea un pronombre.</div></div>
+<div class="nota"><b style="font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:19px">Qué vigilar</b><br>Si falla un bloque, repasar su sesión: persona y sustitución (sesión 1), tónicos/átonos y usted (sesión 2), análisis (sesión 3), tildes de interrogativos (sesión 4).</div>
+<div class="nota" style="background:#E1F2E8"><b style="font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:19px">Después del papel</b><br>Cuando termine la ficha, puede repasar con la ficha interactiva de la sesión 5 en el ordenador.</div>
+</div>
+</div>
+<script>
+(function () {
+  function imprimir(modo) { document.body.className = modo; window.print(); }
+  document.getElementById("imp-ficha").addEventListener("click", function () { imprimir("solo-ficha"); });
+  document.getElementById("imp-sol").addEventListener("click", function () { imprimir("solo-sol"); });
+  window.addEventListener("afterprint", function () { document.body.className = ""; });
+  /* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+  function avisar() {
+    if (window.parent === window) return;
+    window.parent.postMessage({ scbHeight: document.body.offsetHeight }, "*");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener("load", avisar);
+  avisar();
+})();
+</script>
+</body>
+</html>
