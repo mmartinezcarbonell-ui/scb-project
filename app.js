@@ -319,7 +319,6 @@ function viewHome() {
 function viewCourse(course) {
   return `
     <h1 class="title">${course}º de Primaria</h1>
-    <p class="lead">Elige una asignatura</p>
     <div class="grid subjects">
       ${subjectsOf(course).map((id) => {
         const s = SUBJECTS[id], n = unitsOf(course, id).length;
