@@ -97,8 +97,9 @@ table.t th{background:#FDF0E1}
 .bolt,.confetti{position:fixed;pointer-events:none;z-index:90;animation:fall 1.5s ease-in forwards}
 .bolt{font-size:40px}.confetti{font-size:30px}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160px);opacity:0;visibility:hidden;background:#23392D;color:#fff;padding:12px 20px;border-radius:16px;font-size:18px;z-index:70;transition:transform .3s,opacity .3s,visibility .3s;text-align:center;max-width:92%}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-12px);opacity:0;visibility:hidden;background:#23392D;color:#fff;padding:10px 18px;border-radius:16px;font-size:17px;font-weight:700;z-index:70;transition:transform .25s,opacity .25s,visibility .25s;text-align:center;max-width:min(92%,420px);box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+@media (max-width:560px){.toast{font-size:15px;padding:8px 14px}}
 
 /* ===== Resultados y clasificación saiyan ===== */
 .res{background:#FDF0E1;border-radius:24px;padding:20px 16px 24px;margin:26px 0 10px}
@@ -107,6 +108,7 @@ table.t th{background:#FDF0E1}
 .rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
 .rstats b{display:block;font-size:2.3rem;line-height:1.1}
 .rstats .a b{color:#1B7F54}.rstats .f b{color:#B4531A}
+.rprog{height:12px;background:#EAF0E3;border-radius:10px;overflow:hidden;margin:10px auto 4px;max-width:420px}.rprog span{display:block;height:100%;background:linear-gradient(90deg,#F4A259,#1B7F54);transition:width .4s}.rprog-t{font-size:.95rem;color:#56685C;margin:0 0 12px}
 .rnivel{text-align:center}
 .rnivel h3{margin:4px 0;color:#B4531A;font-size:1.45rem}
 .rnivel img{width:100%;max-width:420px;border-radius:14px;display:block;margin:8px auto}
@@ -234,11 +236,20 @@ function zonaVisible(){
   } catch (e) { return null; }
 }
 let tt;
-function toast(m){
+function toast(m, ms){
+  /* Aviso breve en la parte de arriba de lo que se ve (debajo de la mini-barra de esferas).
+     Se quita solo, al tocarlo o al tocar cualquier otra cosa: nunca tapa una pregunta. */
   const t = $('toast'); t.innerHTML = m;
-  const z = EMB && zonaVisible(); if (z){ t.style.position = 'absolute'; t.style.bottom = 'auto'; t.style.top = (z.top + z.h - 90) + 'px'; }
-  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+  const z = EMB && zonaVisible();
+  const arriba = z ? z.top : 0;
+  let y = arriba + 10; /* justo debajo de la barra de esferas si está a la vista */
+  document.querySelectorAll('.dbar, .dmini.show').forEach(b => { const r = b.getBoundingClientRect(); if (r.height && r.bottom > arriba && r.top < arriba + 160) y = Math.max(y, r.bottom + 8); });
+  t.style.position = z ? 'absolute' : 'fixed'; t.style.bottom = 'auto'; t.style.top = y + 'px';
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(quitaToast, ms || 2200);
 }
+function quitaToast(){ clearTimeout(tt); $('toast').classList.remove('show'); }
+$('toast').addEventListener('click', quitaToast);
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#toast')) quitaToast(); }, true);
 function confetti(n = 24, em = ['⭐', '🎉', '🌟', '✨', '🔥']){
   const z = EMB && zonaVisible();
   for (let i = 0; i < n; i++){
@@ -261,6 +272,7 @@ function dsLoad(){
 function dsSave(){ try { localStorage.setItem(UNI_KEY, JSON.stringify(UNI)); } catch (e) {} }
 function empiezaFicha(){ DS.ki = 0; DS.spheres = 0; DS.boost = 0; dsRender(); }
 function guardaNivel(){
+  if (!fichaTerminada()) return;
   const tot = RES.ac + RES.fa; if (!tot) return;
   const k = nivelDe(Math.round(RES.ac / tot * 100));
   uniRefresh();
@@ -324,7 +336,7 @@ function award(n, el){
   dsSave(); dsRender(ganada);
   if (ganada){
     if (DS.spheres >= 7) setTimeout(summon, 900);
-    else { toast(`🟠 ¡Has encontrado la esfera de ${ganada} ${ganada === 1 ? 'estrella' : 'estrellas'}! (${DS.spheres}/7)`); confetti(12, ['⭐', '✨']); }
+    else { toast(`🟠 ¡Esfera de ${ganada} ${ganada === 1 ? 'estrella' : 'estrellas'}! (${DS.spheres}/7)`, 1800); confetti(12, ['⭐', '✨']); }
   }
 }
 const WISHES = [
@@ -374,15 +386,31 @@ const NIVELES = [
   { n: 'Super Saiyan Blue', de: 95, a: 100, img: '06_super_saiyan_blue.jpg', msg: '¡Nivel máximo! Dominas ' }
 ];
 let RES = { ac: 0, fa: 0, err: [] };
+/* El nivel saiyan se desvela al responder todas las preguntas de la ronda (PREGS). */
+let PREGS = 0, BASE = 0, DESVELADA = false;
+const respondidasRonda = () => RES.ac + RES.fa - BASE;
+const fichaTerminada = () => PREGS > 0 && respondidasRonda() >= PREGS;
+function empiezaConteo(){ BASE = RES.ac + RES.fa; DESVELADA = false; }
 function registrar(ok, pregunta, correcta, respuesta){
   if (ok) RES.ac++;
   else { RES.fa++; RES.err.push({ q: plano(pregunta), ok: plano(correcta), tu: plano(respuesta || '(sin responder)') }); }
+  if (!DESVELADA && fichaTerminada()){
+    DESVELADA = true; guardaNivel();
+    setTimeout(() => toast('🏁 ¡Ficha terminada! Mira tu nivel saiyan en «Resultados»', 3200), 1200);
+  }
   pintaResultados();
 }
 function nivelDe(pc){ let k = 0; NIVELES.forEach((l, i) => { if (pc >= l.de) k = i; }); return k; }
 function icono(l){ return l.img ? `<img src="${IMG + l.img}" alt="">` : `<span class="emo" aria-hidden="true">${l.emo}</span>`; }
 function pintaResultados(){
   pintaResultadosBase();
+  if (!fichaTerminada()){
+    const n = Math.max(0, Math.min(respondidasRonda(), PREGS));
+    $('r-nivel').innerHTML = `<h3>🔒 Clasificación saiyan</h3><p>Responde <b>todas</b> las preguntas de la ficha y aquí se desvelará tu nivel.</p>` +
+      `<div class="rprog" role="progressbar" aria-valuemin="0" aria-valuemax="${PREGS}" aria-valuenow="${n}"><span style="width:${PREGS ? n / PREGS * 100 : 0}%"></span></div>` +
+      `<p class="rprog-t">${n} de ${PREGS} preguntas respondidas</p>` +
+      NIVELES.map(x => `<div class="sy">${icono(x)}<span>${x.n} — ${x.de}% a ${x.a}%</span></div>`).join('');
+  }
   const m = UNI.mejor[FICHA];
   if (m !== undefined) $('r-nivel').insertAdjacentHTML('afterbegin', `<p style="margin:0 0 8px;font-weight:700;color:#23392D">🏅 Tu mejor nivel en esta ficha: ${NIVELES[m].n}</p>`);
 }
@@ -659,7 +687,7 @@ let ronda = 0;
 /* Reparto de Ki: con el 90 % de las preguntas bien a la primera se consiguen las 7 esferas (7 × 60 Ki) */
 const MARGEN = 0.9;
 function repartoKi(){ KI_Q = Math.ceil(KI_PER_SPHERE * 7 / Math.max(1, Math.ceil(NQ * MARGEN))); const k = document.getElementById('kiq'); if (k) k.textContent = KI_Q; }
-function nuevaRonda(){ empiezaFicha(); ronda++; $('ronda').textContent = `Ronda ${ronda}`; NQ = 0; renderAll(); repartoKi(); }
+function nuevaRonda(){ empiezaFicha(); ronda++; $('ronda').textContent = `Ronda ${ronda}`; NQ = 0; empiezaConteo(); renderAll(); PREGS = NQ; pintaResultados(); repartoKi(); }
 function arrancar(){
   $('btn-nuevas').onclick = () => { nuevaRonda(); toast('🎲 ¡Preguntas nuevas!'); };
   $('r-otra').onclick = () => { RES = { ac: 0, fa: 0, err: [] }; pintaResultados(); nuevaRonda(); window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} toast('🎲 ¡A por otra ronda!'); };
