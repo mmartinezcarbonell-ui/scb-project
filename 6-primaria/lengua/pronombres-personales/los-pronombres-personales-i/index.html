@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ⚠️ Este archivo se genera con «node tools/generar-paginas.mjs» a partir de plantilla.html: edita la plantilla, no las páginas generadas. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Los pronombres personales (I) · Ficha interactiva 6.º Primaria | SCB Project</title>
+  <meta name="description" content="Qué son · 1.ª, 2.ª y 3.ª persona · tú/tu, mí/mi, él/el. Ficha interactiva de Lengua para 6.º de Primaria con retos, premios y niveles. Gratis y sin anuncios." />
+  <link rel="canonical" href="https://scbproject.org/6-primaria/lengua/pronombres-personales/los-pronombres-personales-i/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SCB Project" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Los pronombres personales (I) · Ficha interactiva 6.º Primaria" />
+  <meta property="og:description" content="Qué son · 1.ª, 2.ª y 3.ª persona · tú/tu, mí/mi, él/el. Ficha interactiva de Lengua para 6.º de Primaria con retos, premios y niveles. Gratis y sin anuncios." />
+  <meta property="og:url" content="https://scbproject.org/6-primaria/lengua/pronombres-personales/los-pronombres-personales-i/" />
+  <meta property="og:image" content="https://scbproject.org/img/og-scbproject.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SCB Project: fichas de Primaria gratis sobre una pradera manchega" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://scbproject.org/6-primaria/lengua/pronombres-personales/los-pronombres-personales-i/","inLanguage":"es","educationalLevel":"6.º de Primaria","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Lengua"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"publisher":{"@type":"Organization","name":"SCB Project","url":"https://scbproject.org/","logo":"https://scbproject.org/img/icono-512.png"},"name":"Los pronombres personales (I)","description":"Qué son · 1.ª, 2.ª y 3.ª persona · tú/tu, mí/mi, él/el. Ficha interactiva de Lengua para 6.º de Primaria con retos, premios y niveles. Gratis y sin anuncios.","learningResourceType":"Ficha interactiva","interactivityType":"active","teaches":"Qué son · 1.ª, 2.ª y 3.ª persona · tú/tu, mí/mi, él/el","isPartOf":{"@type":"LearningResource","name":"Pronombres personales y acentuación de interrogativos y exclamativos","url":"https://scbproject.org/6-primaria/lengua/pronombres-personales/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://scbproject.org/"},{"@type":"ListItem","position":2,"name":"Cursos","item":"https://scbproject.org/cursos/"},{"@type":"ListItem","position":3,"name":"6.º de Primaria","item":"https://scbproject.org/6-primaria/"},{"@type":"ListItem","position":4,"name":"Lengua","item":"https://scbproject.org/6-primaria/lengua/"},{"@type":"ListItem","position":5,"name":"Unidad 4: Pronombres personales y acentuación de interrogativos y exclamativos","item":"https://scbproject.org/6-primaria/lengua/pronombres-personales/"},{"@type":"ListItem","position":6,"name":"Los pronombres personales (I)","item":"https://scbproject.org/6-primaria/lengua/pronombres-personales/los-pronombres-personales-i/"}]}</script>
+  <meta name="theme-color" content="#1B7F54" />
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/nunito.css" />
+  <script>
+    // En móviles la pradera es una imagen fija: carga antes, no gasta batería y no parpadea
+    (function () {
+      var mq = '(max-width: 640px), (pointer: coarse) and (max-height: 500px)';
+      if (window.matchMedia && window.matchMedia(mq).matches) document.documentElement.classList.add('pradera-fija');
+    })();
+  </script>
+  <link rel="preload" as="image" type="image/webp" href="/img/pradera-mediodia-movil.webp" media="(max-width: 640px)" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/pradera.css" />
+</head>
+<body class="mode-trabajo">
+  <!-- Pradera Viva: fondo animado de la portada y de los menús -->
+    <canvas id="meadow-canvas" role="img" aria-label="Pradera manchega animada, sincronizada con el sol y las estaciones de Alcázar de San Juan"></canvas>
+  <div id="meadow-static" aria-hidden="true"></div>
+  <div id="meadow-veil" aria-hidden="true"></div>
+
+  <div id="meadow-ui">
+
+
+
+    <!-- Cabecera flotante -->
+    <header class="m-topbar">
+      <div id="title-badge" class="m-badge m-glass">
+        <div class="m-badge-title">
+          <span class="m-badge-name">Pradera Viva</span>
+          <span id="season-pill" class="m-pill">Otoño</span>
+        </div>
+        <p id="solar-telemetry" class="m-telemetry">Alcázar de San Juan · --:-- · Sol --°</p>
+        <p id="fauna-telemetry" class="m-fauna">Fauna: cargando ecosistema…</p>
+      </div>
+
+      <button id="toggle-ui-btn" type="button" class="m-icon-btn m-glass" aria-label="Ocultar interfaz" aria-pressed="false">
+        <svg id="icon-eye-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg id="icon-eye-closed" class="m-hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Bienvenida -->
+    <section class="m-welcome" aria-labelledby="welcome-title">
+      <p class="m-welcome-kicker">Actividades para Primaria</p>
+      <h1 id="welcome-title">SCB Project</h1>
+      <p class="m-welcome-sub">Fichas interactivas e imprimibles, gratis y sin anuncios</p>
+      <a class="m-welcome-btn" href="/cursos/">
+        Entrar
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+      <nav class="m-welcome-links" aria-label="Información">
+        <a href="/quienes-somos/">Quiénes somos</a><span aria-hidden="true">·</span><a href="/aviso-legal/">Aviso legal</a><span aria-hidden="true">·</span><a href="/privacidad/">Privacidad</a>
+      </nav>
+    </section>
+
+    <!-- Panel inferior -->
+    <section id="control-panel" class="m-panel m-glass" aria-label="Controles de estación, sol y viento">
+      <button id="collapse-panel-btn" type="button" class="m-panel-head" aria-expanded="true" aria-controls="panel-body">
+        <span class="m-panel-title"><span class="m-dot" aria-hidden="true"></span>Clima, Sol y Estaciones</span>
+        <span class="m-panel-toggle">
+          <span id="collapse-label">Ocultar</span>
+          <svg id="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </span>
+      </button>
+
+      <div id="panel-body" class="m-panel-body">
+        <div>
+          <div class="m-section-head">
+            <span class="m-label">Estación en La Mancha</span>
+            <span id="season-status-text" class="m-status">Sincronizada</span>
+          </div>
+          <div class="m-segmented m-five" role="group" aria-label="Selector de estación">
+            <button type="button" data-season="auto" class="m-seg-btn m-season-btn m-active" aria-pressed="true">Auto</button>
+            <button type="button" data-season="spring" class="m-seg-btn m-season-btn" aria-pressed="false">🌱 Prim.</button>
+            <button type="button" data-season="summer" class="m-seg-btn m-season-btn" aria-pressed="false">☀️ Ver.</button>
+            <button type="button" data-season="autumn" class="m-seg-btn m-season-btn" aria-pressed="false">🍂 Oto.</button>
+            <button type="button" data-season="winter" class="m-seg-btn m-season-btn" aria-pressed="false">❄️ Inv.</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="m-section-head">
+            <span class="m-label">Ciclo solar (Alcázar de S. J.)</span>
+            <span id="phase-label" class="m-status m-muted">Hora real España</span>
+          </div>
+          <div class="m-segmented m-two" role="group" aria-label="Modo de tiempo solar">
+            <button type="button" data-timemode="realtime" class="m-seg-btn m-timemode-btn m-active" aria-pressed="true">🕒 Tiempo real</button>
+            <button type="button" data-timemode="sim24" class="m-seg-btn m-timemode-btn" aria-pressed="false">⏩ Simular 24 h</button>
+          </div>
+        </div>
+
+        <div class="m-row">
+          <div>
+            <span class="m-row-title">Seguir dedo / ratón</span>
+            <span class="m-row-sub">Un ejemplar de la fauna acude a tu toque</span>
+          </div>
+          <button id="attract-toggle-btn" type="button" role="switch" aria-checked="true" aria-label="Seguir dedo o ratón" class="m-switch">
+            <span class="m-switch-knob"></span>
+          </button>
+        </div>
+
+        <div>
+          <div class="m-slider-head">
+            <label for="wind-slider">Viento (modulado por estación)</label>
+            <span id="wind-value">Estacional</span>
+          </div>
+          <input id="wind-slider" type="range" min="0.15" max="1.8" step="0.05" value="1.0" class="m-nature-slider" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Aplicación: cursos, asignaturas, unidades y actividades -->
+  <div id="app-shell">
+    <header class="topbar">
+      <button class="btn-icon" id="btn-home" type="button" aria-label="Ir al inicio">🏠</button>
+      <button class="btn-icon" id="btn-back" type="button" aria-label="Volver atrás">⬅️</button>
+      <a href="/" class="brand" title="Volver a la pradera">SCB Project</a>
+      <nav class="crumbs" id="crumbs" aria-label="Ruta de navegación"><a href="/cursos/">🏠 Inicio</a><span class="sep" aria-hidden="true">›</span><a href="/6-primaria/">6º</a><span class="sep" aria-hidden="true">›</span><a href="/6-primaria/lengua/">📖 Lengua</a><span class="sep" aria-hidden="true">›</span><a href="/6-primaria/lengua/pronombres-personales/">Unidad 4</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Sesión 1</span></nav>
+    </header>
+
+    <main id="view" tabindex="-1">
+    <div class="activity s-lengua">
+      <div class="item-head">
+        <a class="back-link" href="/6-primaria/lengua/pronombres-personales/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Unidad 4</a>
+        <div class="eyebrow s-lengua">Sesión 1</div>
+        <h1 class="title">Los pronombres personales (I)</h1>
+        <p class="item-lead">Qué son · 1.ª, 2.ª y 3.ª persona · tú/tu, mí/mi, él/el</p>
+      </div>
+      <iframe class="activity-frame" src="/actividades/lengua_6_u4_01_pronombres_personales.html" title="Los pronombres personales (I)" scrolling="no"></iframe>
+      
+    <nav class="item-nav" aria-label="Otras actividades de la unidad">
+      <span></span>
+      <a class="btn-go s-lengua" href="/6-primaria/lengua/pronombres-personales/los-pronombres-personales-ii/"><span>Sesión 2</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+    </nav>
+    </div></main>
+
+    <footer class="footer">
+      <p>SCB Project · Fichas para Primaria hechas en familia · Gratis y sin anuncios</p>
+      <nav class="footer-links" aria-label="Información del sitio">
+        <a href="/quienes-somos/">Quiénes somos</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="/pradera.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
