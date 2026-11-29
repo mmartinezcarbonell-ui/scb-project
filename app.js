@@ -2,16 +2,26 @@
 
 /* ==========================================================
    SCB Project
-   Navegación: Inicio → Curso → Asignatura (unidades) → Unidad (actividades)
-     #/                         cursos
-     #/4                        asignaturas del curso
-     #/4/matematicas            unidades de la asignatura
-     #/4/matematicas/4          unidad: actividades para el alumno
-     #/4/matematicas/4/adultos  unidad: zona de adultos (fichas y soluciones)
-     #/4/matematicas/4/s3       una actividad
-     #/4/matematicas/4/s3/ficha la ficha para imprimir de esa actividad
+   Navegación: Pradera → Cursos → Curso → Asignatura (unidades) → Unidad (actividades)
+   Cada pantalla tiene su propia dirección (URL real, buena para Google y para compartir):
+     /                                              portada: la pradera
+     /cursos/                                       cursos
+     /4-primaria/                                   asignaturas del curso
+     /4-primaria/matematicas/                       unidades de la asignatura
+     /4-primaria/matematicas/angulos-y-poligonos/   unidad: actividades para el alumno
+     /…/angulos-y-poligonos/adultos/                unidad: zona de adultos (fichas y soluciones)
+     /…/angulos-y-poligonos/los-angulos-y-sus-tipos/        una actividad
+     /…/angulos-y-poligonos/los-angulos-y-sus-tipos/ficha/  su ficha para imprimir
+   Por dentro se sigue usando la ruta corta de siempre (["4", "matematicas", "4", "s1"]):
+   con ella se guarda el progreso, así que el progreso antiguo se conserva.
+   Las páginas HTML de cada dirección se generan con «node tools/generar-paginas.mjs»
+   (título, descripción, imagen para WhatsApp y datos para Google de cada una).
+   Las direcciones antiguas con # (#/4/matematicas/4/s1) se convierten solas.
    Solo se muestran los cursos, asignaturas y unidades que tienen actividades.
    ========================================================== */
+
+const SITE = "https://scbproject.org";
+const SITE_NAME = "SCB Project";
 
 const COURSES = ["4", "5", "6"];
 const COURSE_ICONS = { 4: "🌱", 5: "🌿", 6: "🌳" };
@@ -36,6 +46,8 @@ const CATALOG = {
     {
       id: "4",
       title: "Geometría: ángulos, polígonos y cuadriláteros",
+      slug: "angulos-y-poligonos",
+      kw: "ángulos, polígonos y cuadriláteros",
       store: "scbUnidad_mates4_u4",
       items: [
         ses(1, "Los ángulos y sus tipos", "Vértice y lados · Transportador · Agudo, recto, obtuso y llano",
@@ -58,6 +70,8 @@ const CATALOG = {
     {
       id: "1",
       title: "Human nutrition",
+      slug: "human-nutrition",
+      kw: "human nutrition",
       items: [
         {
           id: "quiz",
@@ -74,6 +88,8 @@ const CATALOG = {
     {
       id: "2",
       title: "Human interaction and reproduction",
+      slug: "interaction-and-reproduction",
+      kw: "interaction and reproduction",
       items: [
         { id: "1", title: "How do you interact with the world around you?", web: "sciences_5_u2_01_how_do_you_interact_with_the_world_around_you.html" },
         { id: "2", title: "Which systems make up the locomotor system?", web: "sciences_5_u2_02_which_systems_make_up_the_locomotor_system.html" },
@@ -88,6 +104,8 @@ const CATALOG = {
     {
       id: "1",
       title: "Geografía física y política de Europa",
+      slug: "geografia-de-europa",
+      kw: "geografía de Europa: mapa físico y capitales",
       store: "scbUnidad_sciences6_u1",
       items: [
         { id: "mapa", title: "Mapa físico de Europa", temas: "Mares y océanos · Ríos · Penínsulas · Montañas · Llanuras",
@@ -102,6 +120,8 @@ const CATALOG = {
     {
       id: "2",
       title: "Demostrativos y posesivos",
+      slug: "demostrativos-y-posesivos",
+      kw: "demostrativos y posesivos",
       store: "scbUnidad_lengua6_u2",
       items: [
         { id: "gramatica", title: "Gramática: demostrativos y posesivos", temas: "Cercanía, distancia media y lejanía · Posesivos determinantes y complementos",
@@ -111,6 +131,8 @@ const CATALOG = {
     {
       id: "3",
       title: "Numerales e indefinidos",
+      slug: "numerales-e-indefinidos",
+      kw: "numerales e indefinidos",
       store: "scbUnidad_lengua6_u3",
       items: [
         { id: "gramatica", title: "Gramática: numerales e indefinidos", temas: "Cardinales y ordinales · Indefinidos · Repaso de demostrativos y posesivos",
@@ -120,6 +142,8 @@ const CATALOG = {
     {
       id: "4",
       title: "Pronombres personales y acentuación de interrogativos y exclamativos",
+      slug: "pronombres-personales",
+      kw: "pronombres personales y tildes de interrogativos",
       store: "scbUnidad_lengua6_u4",
       items: [
         ses(1, "Los pronombres personales (I)", "Qué son · 1.ª, 2.ª y 3.ª persona · tú/tu, mí/mi, él/el",
@@ -130,8 +154,9 @@ const CATALOG = {
           "lengua_6_u4_03_pronombres_analisis.html", "lengua_6_u4_03_pronombres_analisis_imprimible.html", "dragonSpheres_lengua6_u4_s3"),
         ses(4, "Acentuación de interrogativos y exclamativos", "Qué, quién, cómo, dónde, cuándo, cuánto…",
           "lengua_6_u4_04_interrogativos_exclamativos.html", "lengua_6_u4_04_interrogativos_exclamativos_imprimible.html", "dragonSpheres_lengua6_u4_s4"),
-        ses(5, "Repaso de la unidad", "Pronombres personales y tildes de interrogativos y exclamativos",
+        Object.assign(ses(5, "Repaso de la unidad", "Pronombres personales y tildes de interrogativos y exclamativos",
           "lengua_6_u4_05_repaso.html", "lengua_6_u4_05_repaso_imprimible.html", "dragonSpheres_lengua6_u4_s5"),
+          { seo: "Repaso de pronombres personales y tildes" }),
       ],
     },
   ],
@@ -140,6 +165,8 @@ const CATALOG = {
     {
       id: "4",
       title: "Ángulos, giros, simetrías y semejanzas",
+      slug: "angulos",
+      kw: "ángulos, giros, simetrías y semejanzas",
       store: "scbUnidad_mates6_u4",
       items: [
         ses(1, "Unidades de medida de ángulos", "De grados a minutos y de minutos a segundos (× 60)",
@@ -182,8 +209,9 @@ function legacyRoute(p) {
 
 /* ---------- Utilidades ---------- */
 
-const view = document.getElementById("view");
-const crumbs = document.getElementById("crumbs");
+const HAS_DOM = typeof document !== "undefined" && !!document.getElementById("view");
+const view = HAS_DOM ? document.getElementById("view") : null;
+const crumbs = HAS_DOM ? document.getElementById("crumbs") : null;
 const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 
 function esc(text) {
@@ -215,9 +243,53 @@ const hasPrint = (unit) => unit.items.some((it) => it.print);
 const isSession = (it) => typeof it.n === "number";
 const itemLabel = (unit, it, i) => (isSession(it) ? `Sesión ${it.n}` : `Actividad ${i + 1}`);
 
-function getParts() {
-  const raw = location.hash.replace(/^#\/?/, "");
-  return raw ? raw.split("/").filter(Boolean) : [];
+/* ---------- Direcciones (URL) ---------- */
+
+const slugify = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/\(([ivx]+)\)/g, " $1").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const unitSlug = (u) => u.slug || `unidad-${u.id}`;
+const itemSlug = (it) => it.slug || slugify(it.title);
+const courseSlug = (c) => `${c}-primaria`;
+
+/* Ruta interna → dirección. [] es la lista de cursos */
+function pathOf(p) {
+  if (!p) return "/";
+  let out = "/" + (p.length ? courseSlug(p[0]) : "cursos") + "/";
+  if (p[1]) out += `${p[1]}/`;
+  if (p[2]) {
+    const unit = findUnit(p[0], p[1], p[2]);
+    out += `${unitSlug(unit)}/`;
+    if (p[3] === "adultos") out += "adultos/";
+    else if (p[3]) out += `${itemSlug(findItem(unit, p[3]))}/`;
+    if (p[4]) out += `${p[4]}/`;
+  }
+  return out;
+}
+const P = (p) => pathOf(typeof p === "string" ? p.split("/").filter(Boolean) : p);
+
+/* Dirección → ruta interna.
+   Devuelve { portada: true }, { parts } (puede no ser válida: se corrige después) o null si no es de la aplicación */
+function routeOfPath(pathname) {
+  let path = decodeURI(pathname).replace(/index\.html$/, "");
+  if (!path.endsWith("/")) path += "/";
+  if (path === "/") return { portada: true };
+  if (path === "/cursos/") return { parts: [] };
+  const seg = path.split("/").filter(Boolean);
+  const m = /^(\d+)-primaria$/.exec(seg[0]);
+  if (!m) return null;
+  const parts = [m[1]];
+  if (seg[1]) parts.push(seg[1]);
+  if (seg[2]) {
+    const unit = unitsOf(m[1], seg[1]).find((u) => unitSlug(u) === seg[2]);
+    parts.push(unit ? unit.id : "?");
+    if (unit && seg[3]) {
+      const it = seg[3] === "adultos" ? null : unit.items.find((x) => itemSlug(x) === seg[3]);
+      parts.push(seg[3] === "adultos" ? "adultos" : it ? it.id : "?");
+      if (seg[4]) parts.push(seg[4]);
+    }
+  }
+  if (seg.length > parts.length) parts.push("?");
+  return { parts };
 }
 
 function isValid(p) {
@@ -293,26 +365,34 @@ const ICON = {
 
 /* ---------- Migas de pan ---------- */
 
-function renderCrumbs(p) {
-  const items = [{ label: "🏠 Inicio", href: "#/" }];
-  if (p[0]) items.push({ label: `${p[0]}º`, href: `#/${p[0]}` });
-  if (p[1]) items.push({ label: `${SUBJECTS[p[1]].icon} ${SUBJECTS[p[1]].name}`, href: `#/${p[0]}/${p[1]}` });
-  if (p[2]) items.push({ label: `${p[1] === "science" ? "Unit" : "Unidad"} ${p[2]}`, href: `#/${p.slice(0, 3).join("/")}` });
+function crumbItems(p) {
+  const items = [{ label: "🏠 Inicio", href: P([]) }];
+  if (p[0]) items.push({ label: `${p[0]}º`, href: P([p[0]]) });
+  if (p[1]) items.push({ label: `${SUBJECTS[p[1]].icon} ${SUBJECTS[p[1]].name}`, href: P(p.slice(0, 2)) });
+  if (p[2]) items.push({ label: `${p[1] === "science" ? "Unit" : "Unidad"} ${p[2]}`, href: P(p.slice(0, 3)) });
   if (p[3]) {
     const unit = findUnit(p[0], p[1], p[2]);
     if (p[3] === "adultos") items.push({ label: "Zona de adultos", href: "" });
     else {
       const i = unit.items.findIndex((it) => it.id === p[3]);
-      items.push({ label: itemLabel(unit, unit.items[i], i), href: p[4] ? `#/${p.slice(0, 4).join("/")}` : "" });
+      items.push({ label: itemLabel(unit, unit.items[i], i), href: p[4] ? P(p.slice(0, 4)) : "" });
     }
   }
   if (p[4]) items.push({ label: "Ficha para imprimir", href: "" });
+  return items;
+}
 
-  crumbs.innerHTML = items
+function crumbsHTML(p) {
+  const items = crumbItems(p);
+  return items
     .map((it, i) => (i === items.length - 1 || !it.href
       ? `<span aria-current="page">${esc(it.label)}</span>`
       : `<a href="${it.href}">${esc(it.label)}</a>`))
     .join('<span class="sep" aria-hidden="true">›</span>');
+}
+
+function renderCrumbs(p) {
+  crumbs.innerHTML = crumbsHTML(p);
 }
 
 /* ---------- Vistas ---------- */
@@ -322,7 +402,7 @@ function viewHome() {
     <h1 class="title">¿En qué curso estás?</h1>
     <div class="grid courses">
       ${visibleCourses().map((c) => `
-        <a class="card course" href="#/${c}">
+        <a class="card course" href="${P([c])}">
           <span class="icon big" aria-hidden="true">${COURSE_ICONS[c]}</span>
           <span class="label">${c}º</span>
           <span class="sub">de Primaria</span>
@@ -337,7 +417,7 @@ function viewCourse(course) {
       ${subjectsOf(course).map((id) => {
         const s = SUBJECTS[id], n = unitsOf(course, id).length;
         return `
-        <a class="card subject s-${id}" href="#/${course}/${id}">
+        <a class="card subject s-${id}" href="${P([course, id])}">
           <span class="icon" aria-hidden="true">${s.icon}</span>
           <span class="label">${s.name}</span>
           <span class="sub">${n} ${n === 1 ? "unidad" : "unidades"}</span>
@@ -355,7 +435,7 @@ function continueCard(course, subject) {
   const i = unit.items.indexOf(it);
   const word = subject === "science" ? "Unit" : "Unidad";
   return `
-    <a class="continue" href="#/${route(course, subject, unit.id, it.id)}">
+    <a class="continue" href="${P(route(course, subject, unit.id, it.id))}">
       <span class="continue-ico">${ICON.play}</span>
       <span class="continue-txt">
         <span class="continue-k">Continuar donde lo dejaste</span>
@@ -387,7 +467,7 @@ function viewSubject(course, subject) {
         const value = tracked ? pr.done : pr.seen;
         const status = value === pr.total ? "Completada" : pr.seen ? "En curso" : "Sin empezar";
         return `
-        <a class="unit-card s-${subject}" href="#/${course}/${subject}/${u.id}">
+        <a class="unit-card s-${subject}" href="${P([course, subject, u.id])}">
           <span class="uc-top"><span class="uc-num">${word.toUpperCase()} ${esc(u.id)}</span><span class="chip chip-${status === "Sin empezar" ? "new" : status === "Completada" ? "done" : "doing"}">${status}</span></span>
           <span class="uc-title">${esc(u.title)}</span>
           <span class="uc-temas">${esc(temas)}</span>
@@ -410,11 +490,11 @@ function unitHeader(course, subject, unit, pr, tab) {
          <div class="stat stat-drag"><b>${pr.store.dragones}</b><span>dragones invocados</span></div>
        </div>`
     : "";
-  const base = `#/${course}/${subject}/${unit.id}`;
+  const base = P([course, subject, unit.id]);
   const tabs = hasPrint(unit)
     ? `<nav class="tabs-seg" aria-label="Vista de la unidad">
          <a href="${base}"${tab === "alumno" ? ' aria-current="page"' : ""}>Para el alumno</a>
-         <a href="${base}/adultos"${tab === "adultos" ? ' aria-current="page"' : ""}>Zona de adultos</a>
+         <a href="${base}adultos/"${tab === "adultos" ? ' aria-current="page"' : ""}>Zona de adultos</a>
        </nav>`
     : "";
   return `
@@ -444,7 +524,7 @@ function viewUnit(course, subject, unitId) {
             ${it.temas ? `<span class="item-temas">${esc(it.temas)}</span>` : ""}
           </span>
           <span class="chip chip-${st.kind}">${esc(st.text)}</span>
-          <a class="btn-go s-${subject}" href="#/${route(course, subject, unit.id, it.id)}">${ICON.play}<span>${st.action}</span><span class="sr-only">: ${esc(it.title)}</span></a>
+          <a class="btn-go s-${subject}" href="${P(route(course, subject, unit.id, it.id))}">${ICON.play}<span>${st.action}</span><span class="sr-only">: ${esc(it.title)}</span></a>
         </li>`;
       }).join("")}
     </ol>
@@ -452,7 +532,7 @@ function viewUnit(course, subject, unitId) {
 }
 
 /* Enlace a la página que imprime varias fichas juntas */
-const printAll = (files, modo) => `imprimir.html?modo=${modo}&f=${files.map(encodeURIComponent).join(",")}`;
+const printAll = (files, modo) => `/imprimir.html?modo=${modo}&f=${files.map(encodeURIComponent).join(",")}`;
 
 function viewAdults(course, subject, unitId) {
   const unit = findUnit(course, subject, unitId);
@@ -475,7 +555,7 @@ function viewAdults(course, subject, unitId) {
         <div class="at-row" role="row">
           <span class="at-n" role="cell">${it.n || i + 1}</span>
           <span class="at-t" role="cell">${esc(it.title)}</span>
-          <span role="cell"><a class="at-link" href="#/${route(course, subject, unit.id, it.id)}/ficha">${ICON.print}Abrir ficha</a></span>
+          <span role="cell"><a class="at-link" href="${P(route(course, subject, unit.id, it.id) + "/ficha")}">${ICON.print}Abrir ficha</a></span>
           <span role="cell"><a class="at-link" href="${printAll([it.print], "sol")}" target="_blank" rel="noopener">${ICON.print}Soluciones</a></span>
           <span role="cell" class="at-lvl lvl-${st.kind}">${esc(st.text)}</span>
         </div>`;
@@ -491,25 +571,26 @@ function viewItem(course, subject, unitId, itemId, ficha) {
   const unit = findUnit(course, subject, unitId);
   const i = unit.items.findIndex((it) => it.id === itemId);
   const it = unit.items[i];
-  const base = `#/${course}/${subject}/${unit.id}`;
+  const base = P([course, subject, unit.id]);
   const label = itemLabel(unit, it, i);
-  const backHref = ficha ? `${base}/adultos` : base;
+  const backHref = ficha ? `${base}adultos/` : base;
   const backTxt = ficha ? "Zona de adultos" : `${subject === "science" ? "Unit" : "Unidad"} ${unit.id}`;
   const prev = unit.items[i - 1], next = unit.items[i + 1];
   const nav = ficha ? "" : `
     <nav class="item-nav" aria-label="Otras actividades de la unidad">
-      ${prev ? `<a class="btn-outline" href="#/${route(course, subject, unit.id, prev.id)}">${ICON.back}${esc(itemLabel(unit, prev, i - 1))}</a>` : "<span></span>"}
-      ${next ? `<a class="btn-go s-${subject}" href="#/${route(course, subject, unit.id, next.id)}"><span>${esc(itemLabel(unit, next, i + 1))}</span>${ICON.next}</a>` : `<a class="btn-outline" href="${base}">Volver a la unidad</a>`}
+      ${prev ? `<a class="btn-outline" href="${P(route(course, subject, unit.id, prev.id))}">${ICON.back}${esc(itemLabel(unit, prev, i - 1))}</a>` : "<span></span>"}
+      ${next ? `<a class="btn-go s-${subject}" href="${P(route(course, subject, unit.id, next.id))}"><span>${esc(itemLabel(unit, next, i + 1))}</span>${ICON.next}</a>` : `<a class="btn-outline" href="${base}">Volver a la unidad</a>`}
     </nav>`;
   const body = it.quiz
     ? '<div id="quiz" class="quiz"></div>'
-    : `<iframe class="activity-frame" src="${encodeURI("actividades/" + (ficha ? it.print : it.web))}" title="${esc(it.title)}" scrolling="no"></iframe>`;
+    : `<iframe class="activity-frame" src="${encodeURI("/actividades/" + (ficha ? it.print : it.web))}" title="${esc(it.title)}" scrolling="no"></iframe>`;
   return `
     <div class="activity s-${subject}">
       <div class="item-head">
         <a class="back-link" href="${backHref}">${ICON.back}${esc(backTxt)}</a>
         <div class="eyebrow s-${subject}">${esc(label)}${ficha ? " · Ficha para imprimir" : ""}</div>
         <h1 class="title">${esc(it.title)}</h1>
+        ${it.temas ? `<p class="item-lead">${esc(it.temas)}</p>` : ""}
       </div>
       ${body}
       ${nav}
@@ -632,68 +713,242 @@ function fitFrame(frame) {
   window.addEventListener("resize", measure);
 }
 
+/* ---------- Títulos, descripciones y datos para buscadores ----------
+   Se usan al generar las páginas (tools/generar-paginas.mjs) y para el título de la pestaña.
+   Los títulos llevan lo que la gente busca: «fichas de ángulos 6.º Primaria». */
+
+const subjName = (s) => SUBJECTS[s].name;
+const curso = (c) => `${c}.º de Primaria`;
+const lista = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`);
+const langOf = (course, subject) => (course === "5" && subject === "science" ? "en" : "es");
+const absUrl = (path) => SITE + path;
+const ORG = { "@type": "Organization", name: SITE_NAME, url: SITE + "/", logo: SITE + "/img/icono-512.png" };
+
+function seoFor(r) {
+  if (!r || r.portada) {
+    const cursos = visibleCourses().map((c) => `${c}.º`);
+    return {
+      title: "Fichas de Primaria gratis: interactivas e imprimibles | SCB Project",
+      description: `Fichas interactivas y para imprimir de ${lista(cursos)} de Primaria: Matemáticas, Lengua y Science. Gratis, sin anuncios y hechas en familia.`,
+      path: "/",
+      crumbs: [],
+      jsonld: [
+        { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE + "/", inLanguage: "es",
+          description: "Fichas interactivas e imprimibles gratis para Primaria, sin anuncios.", publisher: ORG },
+        Object.assign({ "@context": "https://schema.org" }, ORG),
+      ],
+    };
+  }
+  const p = r.parts;
+  const [c, s, u, x, extra] = p;
+  const crumbs = [{ name: "Inicio", path: "/" }, { name: "Cursos", path: P([]) }];
+  if (c) crumbs.push({ name: curso(c), path: P([c]) });
+  if (s) crumbs.push({ name: subjName(s), path: P([c, s]) });
+  const unit = u && findUnit(c, s, u);
+  if (unit) crumbs.push({ name: `${s === "science" ? "Unit" : "Unidad"} ${unit.id}: ${unit.title}`, path: P([c, s, u]) });
+  const it = unit && x && x !== "adultos" ? findItem(unit, x) : null;
+  if (x === "adultos") crumbs.push({ name: "Zona de adultos", path: P(p) });
+  if (it) crumbs.push({ name: it.title, path: P([c, s, u, x]) });
+  if (extra) crumbs.push({ name: "Ficha para imprimir", path: P(p) });
+  const out = { path: P(p), crumbs, jsonld: [] };
+  const lr = (o) => Object.assign({
+    "@context": "https://schema.org", "@type": "LearningResource", url: absUrl(out.path),
+    inLanguage: langOf(c, s), educationalLevel: curso(c), isAccessibleForFree: true,
+    about: { "@type": "Thing", name: subjName(s) },
+    audience: { "@type": "EducationalAudience", educationalRole: "student" },
+    publisher: ORG,
+  }, o);
+
+  if (!c) {
+    out.title = `Fichas de ${lista(visibleCourses().map((k) => `${k}.º`))} de Primaria | SCB Project`;
+    out.description = "Elige curso y encuentra fichas interactivas y para imprimir de Matemáticas, Lengua y Science. Gratis y sin anuncios.";
+  } else if (!s) {
+    const names = subjectsOf(c).map(subjName);
+    out.title = `Fichas ${c}.º Primaria gratis: ${lista(names)} | SCB Project`;
+    out.description = `Fichas de ${curso(c)} de ${lista(names)}: juegos interactivos de repaso y fichas en A4 con soluciones. Gratis y sin anuncios.`;
+  } else if (!unit) {
+    const us = unitsOf(c, s);
+    out.title = `Fichas de ${subjName(s)} ${c}.º Primaria: interactivas e imprimibles | SCB Project`;
+    out.description = `${subjName(s)} de ${curso(c)}: ${lista(us.map((v) => v.kw || v.title))}. Fichas interactivas para practicar y fichas para imprimir. Gratis.`;
+  } else if (x === "adultos") {
+    out.title = `Fichas para imprimir con soluciones: ${unit.kw || unit.title} ${c}.º Primaria`;
+    out.description = `Fichas en A4 de ${subjName(s)} de ${curso(c)} (${unit.title}) con sus soluciones y consejos para corregir en casa. Gratis.`;
+  } else if (!it) {
+    out.title = `Fichas de ${unit.kw || unit.title} ${c}.º Primaria | SCB Project`;
+    out.description = `${subjName(s)} ${curso(c)}, unidad ${unit.id}: ${lista(unit.items.map((v) => v.title))}. ${hasPrint(unit) ? "Fichas interactivas y para imprimir, con soluciones." : "Actividades interactivas gratis."}`;
+    out.jsonld.push(lr({ name: `${unit.title} · ${subjName(s)} ${curso(c)}`, description: out.description,
+      learningResourceType: "Unidad didáctica", teaches: unit.kw || unit.title,
+      hasPart: unit.items.map((v) => ({ "@type": "LearningResource", name: v.title, url: absUrl(P([c, s, u, v.id])) })) }));
+  } else if (extra === "ficha") {
+    out.title = `${it.seo || it.title}: ficha para imprimir ${c}.º Primaria (con soluciones)`;
+    out.description = `Ficha en A4 de ${subjName(s)} para ${curso(c)}: ${it.temas || it.title}. Para imprimir, con soluciones aparte. Gratis.`;
+    out.jsonld.push(lr({ name: `${it.title} (ficha para imprimir)`, description: out.description,
+      learningResourceType: "Ficha imprimible", teaches: it.temas || it.title, isPartOf: { "@type": "LearningResource", name: unit.title, url: absUrl(P([c, s, u])) } }));
+  } else {
+    out.title = `${it.seo || it.title} · Ficha interactiva ${c}.º Primaria | SCB Project`;
+    out.description = `${it.temas ? it.temas + ". " : ""}Ficha interactiva de ${subjName(s)} para ${curso(c)}${it.ds ? " con retos, premios y niveles" : ""}. Gratis y sin anuncios.`;
+    out.jsonld.push(lr({ name: it.title, description: out.description,
+      learningResourceType: "Ficha interactiva", interactivityType: "active", teaches: it.temas || it.title,
+      isPartOf: { "@type": "LearningResource", name: unit.title, url: absUrl(P([c, s, u])) } }));
+  }
+  out.jsonld.push({
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((b, k) => ({ "@type": "ListItem", position: k + 1, name: b.name, item: absUrl(b.path) })),
+  });
+  return out;
+}
+
+/* Todas las rutas que tienen página propia (para generarlas y para el sitemap) */
+function allRoutes() {
+  const out = [{ portada: true }, { parts: [] }];
+  visibleCourses().forEach((c) => {
+    out.push({ parts: [c] });
+    subjectsOf(c).forEach((s) => {
+      out.push({ parts: [c, s] });
+      unitsOf(c, s).forEach((u) => {
+        out.push({ parts: [c, s, u.id] });
+        if (hasPrint(u)) out.push({ parts: [c, s, u.id, "adultos"] });
+        u.items.forEach((it) => {
+          out.push({ parts: [c, s, u.id, it.id] });
+          if (it.print) out.push({ parts: [c, s, u.id, it.id, "ficha"] });
+        });
+      });
+    });
+  });
+  return out;
+}
+
+/* HTML de la vista de una ruta (sin progreso: se usa también al generar las páginas) */
+function viewHTML(r) {
+  if (r.portada) return viewHome();
+  const [course, subject, unitId, itemId, extra] = r.parts;
+  if (r.parts.length === 0) return viewHome();
+  if (r.parts.length === 1) return viewCourse(course);
+  if (r.parts.length === 2) return viewSubject(course, subject);
+  if (r.parts.length === 3) return viewUnit(course, subject, unitId);
+  if (itemId === "adultos") return viewAdults(course, subject, unitId);
+  return viewItem(course, subject, unitId, itemId, extra === "ficha");
+}
+
+/* Modo de la pradera: portada (animada), calma (menús) o trabajo (dentro de una unidad) */
+const modeOf = (r) => (!r ? "calma" : r.portada ? "portada" : r.parts.length >= 3 ? "trabajo" : "calma");
+
 /* ---------- Enrutador ---------- */
 
-function render() {
-  let parts = getParts();
+let lastMode = null;
+function syncMode(m) {
+  const body = document.body;
+  if (m === lastMode) return;
+  const from = lastMode;
+  lastMode = m;
+  body.classList.remove("mode-portada", "mode-calma", "mode-trabajo");
+  body.classList.add("mode-" + m);
+  if (from === "portada") {
+    body.classList.add("shell-enter");
+    setTimeout(() => body.classList.remove("shell-enter"), 600);
+  }
+  if (window.Pradera) window.Pradera.setMode(m === "portada" ? "full" : m === "calma" ? "calm" : "off");
+}
 
-  if (!isValid(parts)) {
-    const legacy = legacyRoute(parts);
-    location.replace("#/" + (legacy && isValid(legacy) ? legacy : safeRoute(parts)).join("/"));
+/* Dirección antigua con # → ruta interna (o null si no hay #/) */
+function hashRoute() {
+  const h = location.hash;
+  if (!h.startsWith("#/")) return null;
+  const p = h.replace(/^#\/?/, "").split("/").filter(Boolean);
+  if (isValid(p)) return p;
+  const legacy = legacyRoute(p);
+  return legacy && isValid(legacy) ? legacy : safeRoute(p);
+}
+
+function go(path, replace) {
+  if (path !== location.pathname || location.hash) history[replace ? "replaceState" : "pushState"](null, "", path);
+  render();
+}
+
+function render() {
+  /* Enlaces antiguos (#/4/matematicas/4/s1) y los que usan las fichas para volver a la unidad */
+  const old = hashRoute();
+  if (old) { history.replaceState(null, "", pathOf(old)); }
+  else if (location.hash === "#" && routeOfPath(location.pathname)?.portada) history.replaceState(null, "", "/");
+
+  const r = routeOfPath(location.pathname);
+  if (!r) {
+    /* Páginas de información (quiénes somos, aviso legal…) o 404: su contenido ya viene en el HTML */
+    syncMode("calma");
     return;
+  }
+  if (!r.portada && !isValid(r.parts)) {
+    history.replaceState(null, "", pathOf(safeRoute(r.parts)));
+    return render();
   }
 
   quiz = null;
-  renderCrumbs(parts);
-
-  const [course, subject, unitId, itemId, extra] = parts;
-  if (parts.length === 0) view.innerHTML = viewHome();
-  else if (parts.length === 1) view.innerHTML = viewCourse(course);
-  else if (parts.length === 2) view.innerHTML = viewSubject(course, subject);
-  else if (parts.length === 3) view.innerHTML = viewUnit(course, subject, unitId);
-  else if (itemId === "adultos") view.innerHTML = viewAdults(course, subject, unitId);
-  else {
-    const unit = findUnit(course, subject, unitId);
-    const it = findItem(unit, itemId);
-    view.innerHTML = viewItem(course, subject, unitId, itemId, extra === "ficha");
-    if (extra !== "ficha") markVisited(course, subject, unit, it);
-    if (it.quiz) startQuiz(parts.join("/"), it.quiz, `#/${course}/${subject}/${unitId}`);
-    else fitFrame(document.querySelector(".activity-frame"));
+  syncMode(modeOf(r));
+  document.title = seoFor(r).title;
+  if (r.portada) {
+    window.scrollTo(0, 0);
+    return;
   }
 
-  const names = parts.length ? [parts[0] + "º", ...(parts[1] ? [SUBJECTS[parts[1]].name] : []), ...parts.slice(2)] : [];
-  document.title = names.length ? `SCB Project · ${names.join(" · ")}` : "SCB Project";
+  const parts = r.parts;
+  renderCrumbs(parts);
+  view.innerHTML = viewHTML(r);
+  const [course, subject, unitId, itemId, extra] = parts;
+  if (parts.length >= 4 && itemId !== "adultos") {
+    const unit = findUnit(course, subject, unitId);
+    const it = findItem(unit, itemId);
+    if (extra !== "ficha") markVisited(course, subject, unit, it);
+    if (it.quiz) startQuiz(parts.join("/"), it.quiz, P([course, subject, unitId]));
+    else fitFrame(document.querySelector(".activity-frame"));
+  }
 
   window.scrollTo(0, 0);
   view.focus({ preventScroll: true });
 }
 
-document.getElementById("btn-home").addEventListener("click", () => {
-  location.hash = "#/";
-});
+function boot() {
+  /* Navegación sin recargar: la pradera sigue viva y el progreso se repinta */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !routeOfPath(url.pathname)) return;
+    if (url.pathname === location.pathname && url.hash && url.hash !== "#") return;
+    e.preventDefault();
+    go(url.pathname);
+  });
 
-document.getElementById("btn-back").addEventListener("click", () => {
-  const p = getParts();
-  /* Desde la lista de cursos se vuelve a la pradera de la portada */
-  if (p.length === 0) {
-    location.hash = "#";
-    return;
-  }
-  /* De una actividad se vuelve a la unidad; de la ficha impresa, a la zona de adultos */
-  const parent = p.length === 5 ? [...p.slice(0, 3), "adultos"] : p.length === 4 ? p.slice(0, 3) : p.slice(0, -1);
-  location.hash = "#/" + parent.join("/");
-});
+  document.getElementById("btn-home").addEventListener("click", () => go(P([])));
 
-/* Altura automática de las actividades: la página avisa de su tamaño real */
-window.addEventListener("message", (e) => {
-  const frame = document.querySelector(".activity-frame");
-  if (!frame || e.source !== frame.contentWindow) return;
-  if (!e.data || typeof e.data.scbHeight !== "number") return;
-  frame.style.height = e.data.scbHeight + "px";
-});
+  document.getElementById("btn-back").addEventListener("click", () => {
+    const r = routeOfPath(location.pathname);
+    const p = r && r.parts;
+    /* Desde la lista de cursos (o una página de información) se vuelve a la pradera de la portada */
+    if (!p || p.length === 0) return go("/");
+    /* De una actividad se vuelve a la unidad; de la ficha impresa, a la zona de adultos */
+    const parent = p.length === 5 ? [...p.slice(0, 3), "adultos"] : p.length === 4 ? p.slice(0, 3) : p.slice(0, -1);
+    go(P(parent));
+  });
 
-/* Al volver a la pestaña, se actualiza el progreso */
-window.addEventListener("pageshow", (e) => { if (e.persisted) render(); });
+  /* Altura automática de las actividades: la página avisa de su tamaño real */
+  window.addEventListener("message", (e) => {
+    const frame = document.querySelector(".activity-frame");
+    if (!frame || e.source !== frame.contentWindow) return;
+    if (!e.data || typeof e.data.scbHeight !== "number") return;
+    frame.style.height = e.data.scbHeight + "px";
+  });
 
-window.addEventListener("hashchange", render);
-render();
+  /* Al volver a la pestaña, se actualiza el progreso */
+  window.addEventListener("pageshow", (e) => { if (e.persisted) render(); });
+
+  window.addEventListener("popstate", render);
+  window.addEventListener("hashchange", render);
+  render();
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { SITE, CATALOG, SUBJECTS, pathOf, routeOfPath, seoFor, allRoutes, viewHTML, crumbsHTML, modeOf, isValid, itemSlug, unitSlug };
+} else if (HAS_DOM) {
+  boot();
+}

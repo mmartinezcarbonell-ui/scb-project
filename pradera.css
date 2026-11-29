@@ -1,0 +1,425 @@
+/* Pradera Viva: fondo de la portada y de los menús, y modos de la aplicación (portada · calma · trabajo) */
+/* ===== Base (sin dependencias externas: funciona sin conexión) ===== */
+
+
+#meadow-ui button { font: inherit; color: inherit; cursor: pointer; }
+
+#meadow-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none; /* solo el lienzo bloquea gestos; la interfaz admite zoom */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.m-hidden { display: none !important; }
+
+.m-glass {
+  background: rgba(12, 10, 9, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+/* ===== Cabecera ===== */
+.m-topbar {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: calc(env(safe-area-inset-left, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.m-badge {
+  pointer-events: auto;
+  border-radius: 18px;
+  padding: 9px 14px 10px;
+  max-width: calc(100% - 56px);
+  transition: opacity 0.3s ease;
+}
+
+.m-badge-title { display: flex; align-items: center; gap: 8px; }
+
+.m-badge-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.m-pill {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(52, 211, 153, 0.22);
+  color: #a7f3d0;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+.m-telemetry {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.86);
+  font-variant-numeric: tabular-nums;
+}
+
+.m-fauna {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: rgba(253, 230, 138, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 17.5rem;
+}
+
+.m-icon-btn {
+  pointer-events: auto;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+.m-icon-btn:active { transform: scale(0.94); }
+.m-icon-btn svg { width: 20px; height: 20px; }
+
+.m-fade-out { opacity: 0; pointer-events: none !important; }
+
+/* ===== Panel inferior ===== */
+.m-panel {
+  position: fixed;
+  z-index: 20;
+  left: calc(env(safe-area-inset-left, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(12, 10, 9, 0.56);
+  touch-action: manipulation;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .m-panel { left: auto; right: 24px; bottom: 24px; width: 25rem; }
+  .m-badge-name { font-size: 16px; }
+  .m-fauna { max-width: 22rem; }
+}
+
+.m-hud-hidden {
+  transform: translateY(calc(100% + 1.5rem));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.m-panel-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+.m-panel-head:hover { background: rgba(255, 255, 255, 0.05); }
+
+.m-panel-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 550; letter-spacing: 0.01em; }
+.m-panel-toggle { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255, 255, 255, 0.75); }
+.m-panel-toggle svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+
+.m-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #fcd34d;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.m-panel-body { display: grid; gap: 12px; padding: 2px 16px 16px; }
+
+.m-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.m-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(255, 255, 255, 0.65); font-weight: 550; }
+.m-status { font-size: 11px; color: rgba(253, 230, 138, 0.92); font-weight: 550; }
+.m-status.m-muted { color: rgba(255, 255, 255, 0.8); font-weight: 450; }
+
+.m-segmented {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.m-segmented.m-five { grid-template-columns: repeat(5, 1fr); }
+.m-segmented.m-two { grid-template-columns: repeat(2, 1fr); }
+
+.m-seg-btn {
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.m-seg-btn:hover { color: #fff; }
+.m-seg-btn.m-active { background: rgba(255, 255, 255, 0.2); color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+
+.m-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.m-row-title { display: block; font-size: 12.5px; font-weight: 550; }
+.m-row-sub { display: block; font-size: 10.5px; color: rgba(255, 255, 255, 0.65); margin-top: 1px; }
+
+.m-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px; height: 26px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 0.2s ease;
+}
+.m-switch[aria-checked="true"] { background: #fbbf24; }
+.m-switch-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+.m-switch[aria-checked="true"] .m-switch-knob { transform: translateX(20px); }
+
+.m-slider-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+.m-slider-head label { font-weight: 550; color: rgba(255, 255, 255, 0.92); }
+.m-slider-head span { color: rgba(255, 255, 255, 0.75); font-variant-numeric: tabular-nums; }
+
+input[type="range"].m-nature-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].m-nature-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #fefce8;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  transition: transform 0.15s ease;
+}
+input[type="range"].m-nature-slider::-webkit-slider-thumb:active { transform: scale(1.18); }
+input[type="range"].m-nature-slider::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #fefce8;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+/* ===== Bienvenida de SCB Project (paleta «Bosque y aventura») ===== */
+.m-welcome {
+  position: fixed;
+  z-index: 15;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 118px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 16px 26px 20px;
+  border-radius: 26px;
+  text-align: center;
+  color: #23392D;
+  background: rgba(246, 249, 241, var(--glass-soft, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 14px 40px rgba(15, 40, 25, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: welcome-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (min-width: 640px) {
+  .m-welcome { top: 15vh; padding: 22px 40px 26px; }
+}
+@keyframes welcome-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.m-welcome-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1B7F54;
+}
+.m-welcome h1 {
+  margin: 4px 0 14px;
+  font-size: clamp(30px, 8vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.m-welcome-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: #1B7F54;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(27, 127, 84, 0.35);
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.m-welcome-btn:hover { background: #166b47; box-shadow: 0 8px 22px rgba(27, 127, 84, 0.42); }
+.m-welcome-btn:active { transform: scale(0.97); }
+.m-welcome-btn:focus-visible { outline: 3px solid #F4A259; outline-offset: 3px; }
+.m-welcome-btn svg { width: 20px; height: 20px; }
+
+#meadow-ui button:focus-visible, #meadow-ui input:focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-dot { animation: none; }
+}
+  
+/* ===== Integración: la pradera vive de fondo y la aplicación va delante ===== */
+html { background: var(--bg); }
+body { background: transparent; }
+#meadow-canvas { z-index: 0; transition: opacity 0.9s ease; }
+#meadow-veil {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 34, 24, 0.10), rgba(14, 34, 24, 0.30));
+  opacity: 0; transition: opacity 0.9s ease;
+}
+#meadow-ui { position: relative; z-index: 5; color: #fff; }
+#app-shell {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100dvh;
+}
+#app-shell main { transition: background-color 0.9s ease, box-shadow 0.9s ease, border-color 0.9s ease; border: 1px solid transparent; }
+
+/* Portada: pradera completa */
+body.mode-portada { overflow: hidden; }
+body.mode-portada #app-shell { display: none; }
+body:not(.mode-portada) #meadow-ui { display: none; }
+
+/* Menús: pradera en calma, contenido sobre cristal esmerilado */
+body.mode-calma #meadow-veil { opacity: 1; }
+/* Opacidad del cristal: algo más alta de noche para que no se vea gris */
+body { --glass-a: 0.86; --glass-soft: 0.80; }
+body.is-night { --glass-a: 0.95; --glass-soft: 0.92; }
+
+/* El panel grande es casi invisible: la pradera se ve como a través de una ventana */
+body.mode-calma #app-shell main {
+  flex: 0 0 auto;
+  width: calc(100% - 1.5rem);
+  margin: 1rem auto;
+  padding: 1.25rem;
+  border-radius: 28px;
+  background: rgba(246, 249, 241, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 16px 44px rgba(10, 30, 20, 0.12);
+}
+/* Un solo nivel de cristal esmerilado: títulos y tarjetas */
+body.mode-calma #view > .title,
+body.mode-calma #view > .lead,
+body.mode-calma .v-head > div:first-child,
+body.mode-calma .card,
+body.mode-calma .unit-card {
+  background: rgba(255, 255, 255, var(--glass-a));
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  transition: background-color 0.6s ease;
+}
+body.mode-calma .continue { box-shadow: 0 10px 26px rgba(10, 30, 20, 0.28); }
+body.mode-calma #view > .title,
+body.mode-calma #view > .lead {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.35rem 1rem;
+  border-radius: 16px;
+}
+body.mode-calma .v-head > div:first-child {
+  flex: 0 1 auto;
+  padding: 0.8rem 1.2rem;
+  border-radius: 20px;
+}
+body.mode-calma .footer {
+  margin-top: auto;
+  border-top: 0;
+  background: rgba(246, 249, 241, var(--glass-soft));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Dentro de una unidad: la pradera se desvanece y queda el fondo de trabajo */
+body.mode-trabajo #meadow-canvas { opacity: 0; pointer-events: none; }
+
+/* Móviles: imagen fija de la pradera a mediodía en lugar de la animación */
+#meadow-static { display: none; }
+html.pradera-fija #meadow-canvas { display: none; }
+html.pradera-fija #meadow-static {
+  display: block;
+  position: fixed; inset: 0; z-index: 0;
+  background: #5ea5e6 url('img/pradera-mediodia-movil.jpg') center bottom / cover no-repeat;
+  background-image: image-set(url('img/pradera-mediodia-movil.webp') type('image/webp'), url('img/pradera-mediodia-movil.jpg') type('image/jpeg'));
+  transition: opacity 0.9s ease;
+}
+html.pradera-fija body.mode-trabajo #meadow-static { opacity: 0; }
+/* Sin animación no tienen sentido el panel de clima ni el botón de ocultar */
+html.pradera-fija .m-topbar,
+html.pradera-fija #control-panel { display: none; }
+html.pradera-fija .m-welcome { top: calc(env(safe-area-inset-top, 0px) + 48px); }
+@media (prefers-reduced-motion: reduce) { html.pradera-fija #meadow-static { transition: none; } }
+
+body.shell-enter #app-shell { animation: shell-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes shell-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #meadow-canvas, #meadow-veil, #app-shell main { transition: none; }
+  body.shell-enter #app-shell { animation: none; }
+}
+
+/* Portada: lema y enlaces de información */
+.m-welcome-sub { margin: -6px 0 16px; font-size: 15px; font-weight: 700; color: #3c5446; }
+.m-welcome-links { margin-top: 14px; font-size: 13px; font-weight: 700; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.m-welcome-links a { color: #3c5446; text-decoration: underline; text-underline-offset: 3px; }
+.m-welcome-links a:hover { color: #1B7F54; }
+.m-welcome-links span { color: #8aa094; }
