@@ -768,15 +768,17 @@ arrancar();
 <script>
 /* ---------- 🔊 Leer en voz alta (prueba en esta ficha) ----------
    Un botón junto a cada enunciado lo lee en castellano, con las opciones si las hay.
-   Usa la voz del propio dispositivo (no envía nada a internet). */
+   Usa preferentemente una voz instalada en el propio dispositivo. */
 (function(){
   if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
   const synth = window.speechSynthesis;
   let voz = null, activo = null;
   function eligeVoz(){
     const vs = synth.getVoices();
-    voz = vs.find(v => /^es[-_]ES/i.test(v.lang) && /Google|Mónica|Monica|Paulina|Lucia|Lucía|Helena|Elvira/i.test(v.name))
-       || vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+    /* Primero voces de España instaladas en el propio dispositivo (no salen a internet) */
+    const es = vs.filter(v => /^es[-_]ES/i.test(v.lang)), local = es.filter(v => v.localService);
+    voz = local.find(v => /Mónica|Monica|Lucia|Lucía|Helena|Elvira|Laura|Pablo|Jorge/i.test(v.name)) || local[0]
+       || es[0] || vs.find(v => /^es/i.test(v.lang)) || null;
   }
   eligeVoz(); if ('onvoiceschanged' in synth) synth.onvoiceschanged = eligeVoz;
 
