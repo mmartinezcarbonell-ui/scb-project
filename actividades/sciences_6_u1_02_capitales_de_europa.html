@@ -36,8 +36,9 @@
 .bolt,.confetti{position:fixed;pointer-events:none;z-index:90;animation:fall 1.5s ease-in forwards}
 .bolt{font-size:40px}.confetti{font-size:30px}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160px);background:#23392D;color:#fff;padding:12px 20px;border-radius:16px;font-size:18px;z-index:70;transition:transform .3s;text-align:center;max-width:92%}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-12px);opacity:0;visibility:hidden;background:#23392D;color:#fff;padding:10px 18px;border-radius:16px;font-size:17px;font-weight:700;z-index:70;transition:transform .25s,opacity .25s,visibility .25s;text-align:center;max-width:min(92%,420px);box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+@media (max-width:560px){.toast{font-size:15px;padding:8px 14px}}
 
 /* ===== Resultados y clasificación saiyan ===== */
 .res{background:#FDF0E1;border-radius:24px;padding:20px 16px 24px;margin:26px 0 10px}
@@ -159,11 +160,20 @@ function zonaVisible(){
   catch (e) { return null; }
 }
 let tt;
-function toast(m){
+function toast(m, ms){
+  /* Aviso breve en la parte de arriba de lo que se ve (debajo de la mini-barra de esferas).
+     Se quita solo, al tocarlo o al tocar cualquier otra cosa: nunca tapa una pregunta. */
   const t = $('toast'); t.innerHTML = m;
-  const z = EMB && zonaVisible(); if (z){ t.style.bottom = 'auto'; t.style.top = (z.top + z.h - 90) + 'px'; }
-  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+  const z = EMB && zonaVisible();
+  const arriba = z ? z.top : 0;
+  let y = arriba + 10; /* justo debajo de la barra de esferas si está a la vista */
+  document.querySelectorAll('.dbar, .dmini.show').forEach(b => { const r = b.getBoundingClientRect(); if (r.height && r.bottom > arriba && r.top < arriba + 160) y = Math.max(y, r.bottom + 8); });
+  t.style.position = z ? 'absolute' : 'fixed'; t.style.bottom = 'auto'; t.style.top = y + 'px';
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(quitaToast, ms || 2200);
 }
+function quitaToast(){ clearTimeout(tt); $('toast').classList.remove('show'); }
+$('toast').addEventListener('click', quitaToast);
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#toast')) quitaToast(); }, true);
 function confetti(n = 24, em = ['⭐', '🎉', '🌟', '✨', '🔥']){
   const z = EMB && zonaVisible();
   for (let i = 0; i < n; i++){
@@ -205,7 +215,7 @@ function award(n, el){
   dsRender(ganada);
   if (ganada){
     if (DS.spheres >= 7) setTimeout(summon, 900);
-    else { toast(`🟠 ¡Has encontrado la esfera de ${ganada} ${ganada === 1 ? 'estrella' : 'estrellas'}! (${DS.spheres}/7)`); confetti(12, ['⭐', '✨']); }
+    else { toast(`🟠 ¡Esfera de ${ganada} ${ganada === 1 ? 'estrella' : 'estrellas'}! (${DS.spheres}/7)`, 1800); confetti(12, ['⭐', '✨']); }
   }
 }
 const WISHES = [
