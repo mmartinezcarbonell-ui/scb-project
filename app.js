@@ -96,6 +96,15 @@ const CATALOG = {
           web: "sciences_6_u1_02_capitales_de_europa.html", ds: "dragonSpheres_sciences6_u1_s2" },
       ],
     },
+    {
+      id: "2",
+      title: "The geology of planet Earth",
+      store: "scbUnidad_sciences6_u2",
+      items: [
+        ses(1, "The Earth's spheres", "Atmosphere · Hydrosphere · Geosphere · Biosphere · Greek words",
+          "science-6-primaria-u2-01-earths-spheres-interactiva.html", "science-6-primaria-u2-01-earths-spheres-imprimible.html", "dragonSpheres_sciences6_u2_s1"),
+      ],
+    },
   ],
 
   "6/lengua": [
