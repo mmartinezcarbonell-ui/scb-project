@@ -183,6 +183,17 @@ const CATALOG = {
           "matematicas_6_u4_08_semejanzas_y_repaso.html", "matematicas_6_u4_08_semejanzas_y_repaso_imprimible.html", "dragonSpheres_angulos8_6p"),
       ],
     },
+    {
+      id: "5",
+      title: "Fracciones. Operaciones",
+      store: "scbUnidad_mates6_u5",
+      items: [
+        ses(1, "Fracciones equivalentes", "Productos cruzados · Amplificación · Simplificación",
+          "matematicas-6-primaria-u5-01-fracciones-equivalentes-interactiva.html", "matematicas-6-primaria-u5-01-fracciones-equivalentes-imprimible.html", "dragonSpheres_mates6_u5_s1"),
+        ses(2, "La fracción irreducible", "Máximo común divisor · Simplificar hasta la irreducible",
+          "matematicas-6-primaria-u5-02-fraccion-irreducible-interactiva.html", "matematicas-6-primaria-u5-02-fraccion-irreducible-imprimible.html", "dragonSpheres_mates6_u5_s2"),
+      ],
+    },
   ],
 };
 
