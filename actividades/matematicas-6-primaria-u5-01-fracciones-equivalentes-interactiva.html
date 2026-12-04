@@ -180,6 +180,9 @@ footer{text-align:center;color:#56685C;font-size:.9rem;padding:24px}
 .fr>span{min-width:1ch;text-align:center}
 .frin{display:inline-flex;flex-direction:column;align-items:center;gap:4px;vertical-align:middle}
 .frin input.txt{width:76px;text-align:center;font-weight:800;padding:4px 6px}
+.frin-w{display:inline-flex;align-items:center;gap:6px}
+input.txt.ent{width:64px;height:62px;font-size:1.3em;text-align:center;font-weight:800}
+.mx{display:inline-flex;align-items:center;font-weight:800;gap:1px}
 .frbar{width:88px;height:3px;background:var(--texto);border-radius:2px}
 input.txt.num{width:96px;text-align:center;font-weight:800}
 .eq{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:1.2em;font-weight:800}
@@ -321,7 +324,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const take = (a, n) => shuffle(a).slice(0, n);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const plano = h => String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, ' $1/$2 ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const plano = h => String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, ' $1/$2 ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
 function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Perfecto!', '¡Bravo!', '¡Excelente!'];
@@ -643,7 +646,7 @@ function matchCard(cont, it, i, bloque){
 }
 function pinta(idCont, bloque, items){
   const c = $(idCont); c.innerHTML = ''; TOTAL[bloque] = items.length;
-  items.forEach((it, i) => (it.pares ? matchCard : it.multi ? multiCard : (it.fr || it.chk) ? fracCard : it.r ? writeCard : mcCard)(c, it, i, bloque));
+  items.forEach((it, i) => (it.pares ? matchCard : it.multi ? multiCard : esFrac(it) ? fracCard : it.r ? writeCard : mcCard)(c, it, i, bloque));
 }
 
 
@@ -661,8 +664,10 @@ function fracTexto(n, d){
 }
 function hablado(t){
   return String(t)
+    .replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g, (m, e, a, b) => ' ' + e + ' y ' + fracTexto(a, b) + ' ')
     .replace(/(\d+|□)\s*\/\s*(\d+|□)/g, (m, a, b) => ' ' + fracTexto(a, b) + ' ')
     .replace(/(\d)\s*×\s*(\d)/g, '$1 por $2').replace(/×/g, ' por ')
+    .replace(/</g, ' menor que ').replace(/>/g, ' mayor que ').replace(/○/g, ', ')
     .replace(/(\d)\s*:\s*(\d)/g, '$1 entre $2')
     .replace(/=/g, ' es igual a ').replace(/□/g, ' hueco ').replace(/_{2,}|…/g, ', hueco, ')
     .replace(/m\.c\.d\./gi, 'eme ce de').replace(/\s+/g, ' ');
@@ -673,59 +678,85 @@ function barra(partes, color, ancho = 320, alto = 34, tono = '#F4A259'){
   for (let k = 0; k < partes; k++) s += `<rect x="${2 + k * w}" y="2" width="${w}" height="${alto}" fill="${k < color ? tono : '#fff'}" stroke="#23392D" stroke-width="2"/>`;
   return s + '</svg>';
 }
-/* Casilla de fracción: numerador arriba y denominador abajo */
-function fracInput(lbl){
-  const w = el('span', 'frin');
-  const mk = t => { const x = el('input', 'txt'); x.type = 'text'; x.inputMode = 'numeric'; x.autocomplete = 'off'; x.setAttribute('aria-label', t + (lbl ? ' ' + lbl : '')); return x; };
-  const n = mk('Numerador'), d = mk('Denominador');
-  w.appendChild(n); w.appendChild(el('span', 'frbar')); w.appendChild(d);
+/* Casilla de fracción: numerador arriba y denominador abajo. Con entero = true, casilla de número mixto. */
+function fracInput(lbl, entero){
+  const w = el('span', 'frin-w');
+  const mk = (t, c) => { const x = el('input', 'txt' + (c ? ' ' + c : '')); x.type = 'text'; x.inputMode = 'numeric'; x.autocomplete = 'off'; x.setAttribute('aria-label', t + (lbl ? ' ' + lbl : '')); return x; };
+  const e = entero ? mk('Parte entera', 'ent') : null;
+  const fr = el('span', 'frin'); const n = mk('Numerador'), d = mk('Denominador');
+  fr.appendChild(n); fr.appendChild(el('span', 'frbar')); fr.appendChild(d);
+  if (e) w.appendChild(e); w.appendChild(fr);
+  const todos = e ? [e, n, d] : [n, d];
   return {
-    el: w, n, d,
-    vacio: () => !n.value.trim() || !d.value.trim(),
-    nums: () => [parseInt(n.value, 10), parseInt(d.value, 10)],
-    texto: () => `${n.value.trim()}/${d.value.trim()}`,
-    marca: ok => [n, d].forEach(x => { x.classList.toggle('ok', ok); x.classList.toggle('mal', !ok); }),
-    bloquea: () => { n.disabled = true; d.disabled = true; },
-    foco: () => n.focus()
+    el: w, todos,
+    vacio: () => todos.some(x => !x.value.trim()),
+    nums: () => todos.map(x => parseInt(x.value, 10)),
+    texto: () => (e ? e.value.trim() + ' ' : '') + `${n.value.trim()}/${d.value.trim()}`,
+    marca: ok => todos.forEach(x => { x.classList.toggle('ok', ok); x.classList.toggle('mal', !ok); }),
+    bloquea: () => todos.forEach(x => x.disabled = true)
   };
 }
-function fracOk(it, a, b){
-  if (!Number.isInteger(a) || !Number.isInteger(b) || b === 0) return false;
+const Mx = (e, n, d) => `<span class="mx">${e}${F(n, d)}</span>`;
+/* Comprueba una casilla según el tipo de pregunta:
+   fr:[n,d] exacta · chk:(n,d)=>bool · mixv:[N,D] número mixto con el mismo valor que N/D (fracción propia) */
+function casillaOk(it, v, k){
+  if (v.some(x => !Number.isInteger(x))) return false;
+  if (it.mixv){ const [e, n, d] = v, [N, D] = it.mixv; return d > 0 && n >= 1 && n < d && e >= 0 && (e * d + n) * D === N * d; }
+  const [a, b] = v; if (b === 0) return false;
+  if (it.frs) return a === it.frs[k][0] && b === it.frs[k][1];
   return it.chk ? it.chk(a, b) : (a === it.fr[0] && b === it.fr[1]);
 }
-const solTexto = it => it.sol ? plano(it.sol) : `${it.fr[0]}/${it.fr[1]}`;
-/* Escribir una fracción. it = { q, fr:[n,d] | chk:(n,d)=>bool, sol?, pre?, post?, expl, pista1? } */
+const esFrac = it => it.fr || it.chk || it.frs || it.mixv;
+const solHTML = it => it.sol || (it.frs ? it.frs.map(f => F(f[0], f[1])).join(' y ') : F(it.fr[0], it.fr[1]));
+/* Crea las casillas de una pregunta (una o varias fracciones, o un número mixto) */
+function respuesta(it, fila, lbl){
+  if (it.pre) fila.appendChild(el('span', 'eq', it.pre));
+  const n = it.frs ? it.frs.length : 1, cas = [];
+  for (let k = 0; k < n; k++){
+    if (k) fila.appendChild(el('span', 'eq', it.sep ? it.sep[k - 1] : 'y'));
+    if (it.etq) fila.appendChild(el('span', 'eq', it.etq[k]));
+    const c = fracInput(lbl, !!it.mixv); cas.push(c); fila.appendChild(c.el);
+  }
+  if (it.post) fila.appendChild(el('span', 'eq', it.post));
+  return {
+    cas, todos: cas.flatMap(c => c.todos),
+    vacio: () => cas.some(c => c.vacio()),
+    ok: () => cas.map((c, k) => casillaOk(it, c.nums(), k)),
+    texto: () => cas.map(c => c.texto()).join(' y '),
+    marca: oks => cas.forEach((c, k) => c.marca(oks[k])),
+    bloquea: () => cas.forEach(c => c.bloquea())
+  };
+}
+/* Escribir fracciones o números mixtos. it = { q, fr | chk | frs | mixv, sol?, pre?, post?, etq?, expl, pista1? } */
 function fracCard(cont, it, i, bloque){
   KI_MAX += 10; const id = nuevaPregunta();
   const card = el('div', 'card-ej'); cabecera(card, i, it);
   const fila = el('div', 'fila');
-  if (it.pre) fila.appendChild(el('span', 'eq', it.pre));
-  const fi = fracInput(); fila.appendChild(fi.el);
-  if (it.post) fila.appendChild(el('span', 'eq', it.post));
+  const ans = respuesta(it, fila);
   const btn = el('button', 'comp', 'Comprobar'); btn.type = 'button'; fila.appendChild(btn);
   card.appendChild(fila);
   const fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite'); card.appendChild(fb);
-  let intentos = 0, hecha = false; const sol = solTexto(it);
+  let intentos = 0, hecha = false; const sol = plano(solHTML(it));
   const comprobar = () => {
     if (hecha) return;
-    if (fi.vacio()){ fb.className = 'fb mal'; fb.textContent = '✏️ Escribe el numerador y el denominador.'; return; }
-    const [a, b] = fi.nums(), ok = fracOk(it, a, b); fi.marca(ok);
+    if (ans.vacio()){ fb.className = 'fb mal'; fb.textContent = it.mixv ? '✏️ Escribe la parte entera, el numerador y el denominador.' : '✏️ Rellena todas las casillas.'; return; }
+    const oks = ans.ok(), ok = oks.every(Boolean); ans.marca(oks);
     if (ok){
-      hecha = true; fi.bloquea(); btn.disabled = true;
-      registrar(id, intentos === 0 ? 'ok1' : 'ok2', it.q, sol, intentos === 0 ? fi.texto() : undefined, bloque);
+      hecha = true; ans.bloquea(); btn.disabled = true;
+      registrar(id, intentos === 0 ? 'ok1' : 'ok2', it.q, sol, intentos === 0 ? ans.texto() : undefined, bloque);
       it.respuesta = sol; premio(fb, intentos, it, btn); return;
     }
     if (intentos === 0){
-      registrar(id, 'pend', it.q, sol, fi.texto(), bloque); intentos = 1;
+      registrar(id, 'pend', it.q, sol, ans.texto(), bloque); intentos = 1;
       fb.className = 'fb mal'; fb.innerHTML = `❌ No es correcto. ¡Inténtalo otra vez!<span class="expl">${it.pista1 || 'Lo que hagas al numerador, hazlo también al denominador.'} Si aciertas ahora, ganas la mitad de Ki.</span>`;
     } else {
-      hecha = true; fi.bloquea(); btn.disabled = true;
+      hecha = true; ans.bloquea(); btn.disabled = true;
       registrar(id, 'mal', it.q, sol, undefined, bloque);
-      fb.className = 'fb mal'; fb.innerHTML = `❌ Una respuesta correcta: <b>${it.sol || F(it.fr[0], it.fr[1])}</b><span class="expl">${it.expl}</span>`;
+      fb.className = 'fb mal'; fb.innerHTML = `❌ ${it.chk ? 'Una respuesta correcta' : 'La respuesta correcta'}: <b>${solHTML(it)}</b><span class="expl">${it.expl}</span>`;
     }
   };
   btn.onclick = comprobar;
-  [fi.n, fi.d].forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') comprobar(); }));
+  ans.todos.forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') comprobar(); }));
   cont.appendChild(card);
 }
 /* Tocar todas las correctas. it = { q, multi:[html], ok:[índices], expl } — cuenta como una pregunta */
@@ -797,12 +828,11 @@ function reto(idCont, items){
       marca = ok => [...box.children].forEach(x => { if (+x.dataset.k === elegido){ x.classList.remove('sel'); x.classList.add(ok ? 'ok' : 'mal'); } });
       bloquea = () => [...box.children].forEach(x => x.disabled = true);
       it.esOk = () => elegido === it.ok; it.solH = it.opts[it.ok];
-    } else if (it.fr || it.chk){
-      const f = el('div', 'fila'); if (it.pre) f.appendChild(el('span', 'eq', it.pre));
-      const fi = fracInput('de la pregunta ' + (i + 1)); f.appendChild(fi.el);
-      if (it.post) f.appendChild(el('span', 'eq', it.post)); row.appendChild(f);
-      get = () => fi.vacio() ? '' : fi.texto(); marca = ok => fi.marca(ok); bloquea = fi.bloquea;
-      it.esOk = () => { const [a, b] = fi.nums(); return fracOk(it, a, b); }; it.solH = it.sol || F(it.fr[0], it.fr[1]);
+    } else if (esFrac(it)){
+      const f = el('div', 'fila'); const ans = respuesta(it, f, 'de la pregunta ' + (i + 1)); row.appendChild(f);
+      let oks = [];
+      get = () => ans.vacio() ? '' : ans.texto(); marca = () => ans.marca(oks); bloquea = ans.bloquea;
+      it.esOk = () => { oks = ans.ok(); return oks.every(Boolean); }; it.solH = solHTML(it);
     } else {
       const f = el('div', 'fila'); if (it.pre) f.appendChild(el('span', 'eq', it.pre));
       const inp = el('input', 'txt'); inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('aria-label', 'Respuesta de la pregunta ' + (i + 1));
