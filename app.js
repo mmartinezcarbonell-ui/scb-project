@@ -89,6 +89,8 @@ const CATALOG = {
       items: [
         ses(1, "Forms of energy", "Kinetic and potential · Electrical · Chemical · Sound · Thermal · Radiant · Nuclear",
           "science-5-primaria-u3-01-forms-of-energy-interactiva.html", "science-5-primaria-u3-01-forms-of-energy-imprimible.html", "dragonSpheres_sciences5_u3_s1"),
+        ses(2, "Energy transformations", "Law of conservation · Chemical energy and calories · Electrical appliances · Radiant energy",
+          "science-5-primaria-u3-02-energy-transformations-interactiva.html", "science-5-primaria-u3-02-energy-transformations-imprimible.html", "dragonSpheres_sciences5_u3_s2"),
       ],
     },
   ],
