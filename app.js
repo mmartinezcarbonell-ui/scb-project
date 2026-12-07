@@ -103,6 +103,8 @@ const CATALOG = {
           "science-5-primaria-u3-07-electric-circuits-interactiva.html", "science-5-primaria-u3-07-electric-circuits-imprimible.html", "dragonSpheres_sciences5_u3_s7"),
         ses(8, "Robots", "What robots do · Parts of a robot · Advantages and disadvantages",
           "science-5-primaria-u3-08-robots-interactiva.html", "science-5-primaria-u3-08-robots-imprimible.html", "dragonSpheres_sciences5_u3_s8"),
+        ses(9, "Unit review", "Forms and transformations · Energy resources · Electricity and circuits · Robots",
+          "science-5-primaria-u3-09-unit-review-interactiva.html", "science-5-primaria-u3-09-unit-review-imprimible.html", "dragonSpheres_sciences5_u3_s9"),
       ],
     },
   ],
