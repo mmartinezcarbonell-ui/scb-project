@@ -91,6 +91,8 @@ const CATALOG = {
           "science-5-primaria-u3-01-forms-of-energy-interactiva.html", "science-5-primaria-u3-01-forms-of-energy-imprimible.html", "dragonSpheres_sciences5_u3_s1"),
         ses(2, "Energy transformations", "Law of conservation · Chemical energy and calories · Electrical appliances · Radiant energy",
           "science-5-primaria-u3-02-energy-transformations-interactiva.html", "science-5-primaria-u3-02-energy-transformations-imprimible.html", "dragonSpheres_sciences5_u3_s2"),
+        ses(3, "Non-renewable resources", "Fossil fuels · Petroleum, natural gas and coal · Uranium and nuclear energy",
+          "science-5-primaria-u3-03-non-renewable-resources-interactiva.html", "science-5-primaria-u3-03-non-renewable-resources-imprimible.html", "dragonSpheres_sciences5_u3_s3"),
       ],
     },
   ],
