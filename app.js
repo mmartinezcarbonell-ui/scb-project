@@ -97,6 +97,8 @@ const CATALOG = {
           "science-5-primaria-u3-04-negative-effects-of-fossil-fuels-interactiva.html", "science-5-primaria-u3-04-negative-effects-of-fossil-fuels-imprimible.html", "dragonSpheres_sciences5_u3_s4"),
         ses(5, "Renewable energy", "Hydroelectric · Solar · Wind · Biofuels · Tidal and geothermal",
           "science-5-primaria-u3-05-renewable-energy-interactiva.html", "science-5-primaria-u3-05-renewable-energy-imprimible.html", "dragonSpheres_sciences5_u3_s5"),
+        ses(6, "Electrical energy", "Sources of electricity in Spain · Conductors and insulators · Transformations",
+          "science-5-primaria-u3-06-electrical-energy-interactiva.html", "science-5-primaria-u3-06-electrical-energy-imprimible.html", "dragonSpheres_sciences5_u3_s6"),
       ],
     },
   ],
