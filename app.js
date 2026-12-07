@@ -99,6 +99,8 @@ const CATALOG = {
           "science-5-primaria-u3-05-renewable-energy-interactiva.html", "science-5-primaria-u3-05-renewable-energy-imprimible.html", "dragonSpheres_sciences5_u3_s5"),
         ses(6, "Electrical energy", "Sources of electricity in Spain · Conductors and insulators · Transformations",
           "science-5-primaria-u3-06-electrical-energy-interactiva.html", "science-5-primaria-u3-06-electrical-energy-imprimible.html", "dragonSpheres_sciences5_u3_s6"),
+        ses(7, "Electric circuits", "Simple, series and parallel circuits · Symbols · Safety rules",
+          "science-5-primaria-u3-07-electric-circuits-interactiva.html", "science-5-primaria-u3-07-electric-circuits-imprimible.html", "dragonSpheres_sciences5_u3_s7"),
       ],
     },
   ],
