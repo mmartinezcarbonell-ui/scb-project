@@ -95,6 +95,8 @@ const CATALOG = {
           "science-5-primaria-u3-03-non-renewable-resources-interactiva.html", "science-5-primaria-u3-03-non-renewable-resources-imprimible.html", "dragonSpheres_sciences5_u3_s3"),
         ses(4, "Negative effects of fossil fuels", "Greenhouse effect · Climate crisis · Acid rain · Ocean acidification",
           "science-5-primaria-u3-04-negative-effects-of-fossil-fuels-interactiva.html", "science-5-primaria-u3-04-negative-effects-of-fossil-fuels-imprimible.html", "dragonSpheres_sciences5_u3_s4"),
+        ses(5, "Renewable energy", "Hydroelectric · Solar · Wind · Biofuels · Tidal and geothermal",
+          "science-5-primaria-u3-05-renewable-energy-interactiva.html", "science-5-primaria-u3-05-renewable-energy-imprimible.html", "dragonSpheres_sciences5_u3_s5"),
       ],
     },
   ],
