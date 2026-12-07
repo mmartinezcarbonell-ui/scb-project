@@ -101,6 +101,8 @@ const CATALOG = {
           "science-5-primaria-u3-06-electrical-energy-interactiva.html", "science-5-primaria-u3-06-electrical-energy-imprimible.html", "dragonSpheres_sciences5_u3_s6"),
         ses(7, "Electric circuits", "Simple, series and parallel circuits · Symbols · Safety rules",
           "science-5-primaria-u3-07-electric-circuits-interactiva.html", "science-5-primaria-u3-07-electric-circuits-imprimible.html", "dragonSpheres_sciences5_u3_s7"),
+        ses(8, "Robots", "What robots do · Parts of a robot · Advantages and disadvantages",
+          "science-5-primaria-u3-08-robots-interactiva.html", "science-5-primaria-u3-08-robots-imprimible.html", "dragonSpheres_sciences5_u3_s8"),
       ],
     },
   ],
