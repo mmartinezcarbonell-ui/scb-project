@@ -82,6 +82,15 @@ const CATALOG = {
         { id: "5", title: "What are healthy habits?", web: "sciences_5_u2_05_what_are_healthy_habits.html" },
       ],
     },
+    {
+      id: "3",
+      title: "Energy",
+      store: "scbUnidad_sciences5_u3",
+      items: [
+        ses(1, "Forms of energy", "Kinetic and potential · Electrical · Chemical · Sound · Thermal · Radiant · Nuclear",
+          "science-5-primaria-u3-01-forms-of-energy-interactiva.html", "science-5-primaria-u3-01-forms-of-energy-imprimible.html", "dragonSpheres_sciences5_u3_s1"),
+      ],
+    },
   ],
 
   "6/science": [
