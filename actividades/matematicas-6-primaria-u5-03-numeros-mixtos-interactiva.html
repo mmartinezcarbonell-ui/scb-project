@@ -306,6 +306,7 @@ const FICHA = 'dragonSpheres_mates6_u5_s3';
 const UNI_KEY = 'scbUnidad_mates6_u5';
 const TEMA = "los números mixtos";
 const MENU_HASH = '#/6/matematicas/5';
+const PRIMERA = 'b0';
 const WISHES = [
   "🧩 ¡Quiero ser el maestro de los números mixtos!",
   '⏰ Cinco minutos más de descanso (pregunta en casa 😉)',
@@ -793,6 +794,17 @@ function multiCard(cont, it, i, bloque){
   };
   cont.appendChild(card);
 }
+/* Resultados: fracción simplificada y, si es impropia, también como número mixto */
+const simp = (n, d) => { const g = mcd(n, d); return [n / g, d / g]; };
+const eqv = (n, d) => (a, b) => b > 0 && a * d === b * n;
+function solF(n, d){
+  const [x, y] = simp(n, d);
+  if (y === 1) return F(n, d) + ' = ' + x;
+  return (x !== n ? F(n, d) + ' = ' : '') + F(x, y) + (x > y ? ' = ' + Mx(Math.floor(x / y), x % y, y) : '');
+}
+const DENS = [2, 3, 4, 5, 6, 8, 9, 10, 12];
+const cop = (d, max) => { let n, t = 0; do { n = R(1, max); } while (mcd(n, d) !== 1 && ++t < 50); return n; };
+function dosDen(max = 36){ let b, d; do { b = pick(DENS); d = pick(DENS); } while (b === d || b / mcd(b, d) * d > max); return [b, d]; }
 /* Verdadero o falso */
 const vf = ([s, v, ex]) => ({ q: `¿Verdadero o falso? ${s}`, opts: ['✔️ Verdadero', '✖️ Falso'], ok: v ? 0 : 1, fijo: true, expl: ex });
 
@@ -1027,7 +1039,7 @@ function abrir(tab){
   if (tab === 'res') guardaNivel();
 }
 document.querySelectorAll('.tab').forEach(b => { b.onclick = () => abrir(b.dataset.tab); });
-$('go-b0').onclick = () => { abrir('b0'); subirArriba(); };
+$('go-b0').onclick = () => { abrir(PRIMERA); subirArriba(); };
 document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => leer(b.dataset.say, 'es-ES', b));
 const textoTeo = c => { const k = c.cloneNode(true); k.querySelectorAll('.es,button,svg').forEach(x => x.remove()); return plano(k.innerHTML.replace(/<\/(p|tr|td|th|div)>/g, '. ')).replace(/(\. ?)+/g, '. '); };
 document.querySelectorAll('[data-teo-say]').forEach(b => b.onclick = () => leer(textoTeo(b.closest('[data-teo]')), 'es-ES', b));

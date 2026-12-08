@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problemas con fracciones y gráficos · Mates 6.º | SCB</title>
+<meta name="description" content="Actividades interactivas gratis de problemas con fracciones para 6.º de Primaria: elegir la operación, fracción de lo que queda y gráficos de sectores.">
+<link rel="canonical" href="https://scbproject.org/actividades/matematicas-6-primaria-u5-10-problemas-fracciones-graficos-sectores-interactiva.html">
+<meta property="og:title" content="Problemas con fracciones y gráficos de sectores · Matemáticas 6.º Primaria">
+<meta property="og:description" content="Practica gratis problemas con las cuatro operaciones con fracciones y la lectura de gráficos de sectores (6.º de Primaria), con esferas del dragón.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scbproject.org/actividades/matematicas-6-primaria-u5-10-problemas-fracciones-graficos-sectores-interactiva.html">
+<meta property="og:locale" content="es_ES">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Problemas con fracciones y gráficos de sectores · Matemáticas 6.º Primaria · Ficha interactiva", "description": "Actividades interactivas gratis de problemas con fracciones y gráficos de sectores para 6.º de Primaria.", "inLanguage": "es", "educationalLevel": "6.º de Educación Primaria", "about": ["fracciones", "problemas", "gráficos de sectores"], "teaches": ["Elegir la operación en problemas con fracciones", "Fracción de lo que queda", "Problemas con las cuatro operaciones", "Interpretar gráficos de sectores"], "learningResourceType": "Ficha interactiva", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "SCB Project", "url": "https://scbproject.org/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{--fondo:#F6F9F1;--verde:#1B7F54;--verde-osc:#14603F;--verde-cl:#E3F1E8;--naranja:#F4A259;--naranja-cl:#FDEBDB;--azul:#5B8DEF;--azul-osc:#3F6FD0;--azul-cl:#E6EEFD;--texto:#23392D;--rojo:#B4531A;--rojo-cl:#FDEBD9;--gris:#56685C}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55;font-size:17px;text-align:left}
+body.aa{font-size:20px;line-height:1.8;letter-spacing:.03em;word-spacing:.12em}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+header.cab{background:linear-gradient(120deg,#14603F,#1B7F54);color:#fff;padding:22px 18px 18px;text-align:center;position:relative}
+header.cab h1{margin:0 0 4px;font-size:1.7rem;font-weight:900}
+header.cab p{margin:0;opacity:.92}
+#btn-aa{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:12px;min-width:48px;min-height:44px;font-weight:900}
+#btn-aa[aria-pressed="true"]{background:#fff;color:var(--verde)}
+main{max-width:860px;margin:0 auto;padding:0 16px 20px}
+.barra{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 8px}
+#btn-nuevas{background:var(--verde);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;box-shadow:0 3px 0 var(--verde-osc);min-height:44px}
+#btn-nuevas:active{transform:translateY(2px);box-shadow:none}
+#ronda{font-weight:700;color:var(--gris)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
+.tab{background:#fff;border:2px solid var(--verde);color:var(--verde-osc);border-radius:12px 12px 0 0;padding:8px 12px;font-weight:800;min-height:44px;font-size:.95em}
+.tab .cnt{display:inline-block;font-size:.78em;background:var(--verde-cl);color:var(--verde-osc);border-radius:999px;padding:0 7px;margin-left:4px}
+.tab.on{background:var(--verde);color:#fff}
+.tab.on .cnt{background:rgba(255,255,255,.25);color:#fff}
+.tab.reto{border-color:var(--rojo);color:var(--rojo)}.tab.reto.on{background:var(--rojo);color:#fff}
+.panel{display:none;background:#fff;border-radius:0 14px 14px 14px;padding:10px 20px 22px;box-shadow:0 2px 8px rgba(0,0,0,.07);border:2px solid var(--verde)}
+.panel.on{display:block}
+.panel h2{font-size:1.35rem;color:var(--verde-osc);border-bottom:3px solid var(--naranja);padding-bottom:6px;margin-top:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.instr{display:flex;align-items:flex-start;gap:8px;background:var(--azul-cl);border-radius:12px;padding:10px 12px;margin:10px 0}
+.es{display:block;font-size:.82em;color:var(--gris);font-weight:600}
+.caja{background:var(--verde-cl);border-left:5px solid var(--verde);padding:12px 16px;border-radius:8px;margin:12px 0}
+.caja.ojo{background:var(--naranja-cl);border-color:var(--naranja)}
+.caja p{margin:4px 0}
+.say{background:#fff;border:2px solid var(--azul);color:var(--azul-osc);border-radius:50%;width:44px;height:44px;min-width:44px;font-size:20px;display:inline-flex;align-items:center;justify-content:center;padding:0;vertical-align:middle;flex:none}
+.say.sm{width:36px;height:36px;min-width:36px;font-size:16px}
+.say.activo{background:var(--azul);color:#fff;box-shadow:0 0 0 4px var(--azul-cl)}
+.no-voz .say,.no-voz .solo-voz{display:none!important}
+.leeme{background:var(--azul);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:44px;margin:6px 0}
+.leeme.activo{background:var(--azul-osc)}
+/* Vocabulary Box */
+.vtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.vbtn{background:var(--naranja);border:0;border-radius:12px;padding:10px 16px;font-weight:800;min-height:44px;color:var(--texto)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.vcard{border:2px solid #DCE6D3;border-radius:16px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.vtop{display:flex;align-items:center;gap:8px}
+.vemo{font-size:34px;line-height:1}
+.vword{font-size:1.3em;font-weight:900;flex:1;color:var(--verde-osc)}
+.vex{display:flex;align-items:center;gap:6px;font-size:.92em;color:#3F5546}
+.vex span{flex:1}
+.ves{display:flex;align-items:center;gap:6px;background:var(--naranja-cl);border-radius:10px;padding:4px 8px;font-weight:700}
+.ves span{flex:1}
+.vcard .esbtn{background:#fff;border:2px solid var(--naranja);border-radius:10px;font-weight:800;font-size:.8em;min-height:36px;min-width:44px}
+/* Estudia */
+.figura{display:flex;justify-content:center;margin:10px 0}
+.figura svg{max-width:100%;height:auto}
+table.t{border-collapse:collapse;margin:8px 0;width:100%}
+table.t td,table.t th{border:1px solid #DCE6D3;padding:6px 10px;text-align:left}
+table.t th{background:var(--naranja-cl)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.fotos figure{margin:0}
+.fotos img,.card-ej img{width:100%;height:auto;border-radius:10px;display:block}
+figcaption{font-size:.85em;color:var(--gris)}
+/* Ejercicios */
+.card-ej{border:1px solid #DCE6D3;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff}
+.qrow{display:flex;align-items:flex-start;gap:8px;margin:0 0 8px}
+.qrow p{margin:0;flex:1}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.opt{background:#fff;border:2px solid #C5D4BC;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.opt.sel{border-color:var(--azul);background:var(--azul-cl)}
+.opt.ok{border-color:var(--verde);background:var(--verde-cl)}
+.opt.mal{border-color:var(--rojo);background:var(--rojo-cl)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.mal:disabled{opacity:.8}
+input.txt,select.sel{font:inherit;padding:6px 10px;border:2px solid #C5D4BC;border-radius:8px;min-height:44px;background:#fff;color:var(--texto)}
+input.txt{width:220px;max-width:100%}
+input.txt.ok,select.sel.ok{border-color:var(--verde);background:var(--verde-cl)}
+input.txt.mal,select.sel.mal{border-color:var(--rojo);background:var(--rojo-cl)}
+.fila{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0}
+.mrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:6px 0;border-bottom:1px dashed #DCE6D3}
+.mrow b{min-width:90px}
+.comp{background:var(--verde);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:800;min-height:44px}
+.comp:disabled{background:#8A9A90}
+.comp.grande{padding:12px 28px;font-size:1.1em}
+.fb{margin:8px 0 0;font-weight:700}
+.fb.ok{color:var(--verde)}
+.fb.mal{color:var(--rojo)}
+.expl{font-weight:400;color:#3F5546;display:block;margin-top:4px}
+.listen{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.listen .say{width:64px;height:64px;font-size:30px}
+/* Reto final */
+.reto-item{padding:10px 6px;border-bottom:1px dashed #DCE6D3}
+.reto-item .qrow{align-items:center}
+.reto-item .fb{margin:4px 0 0;font-size:.95em}
+.nivel{font-size:.72em;font-weight:800;text-transform:uppercase;color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.n1{background:var(--verde)}.n2{background:var(--naranja);color:var(--texto)}.n3{background:var(--rojo)}
+.resultado-reto{text-align:center;margin:18px 0;font-size:1.15em;font-weight:800}
+.resultado-reto .estrellas{font-size:2.4rem;letter-spacing:6px;display:block}
+/* ===== Barra de las esferas del dragón ===== */
+.dbar{z-index:20;background:#23392D;color:#fff;border-radius:20px;padding:10px 14px;margin:16px 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dtitle{font-weight:700;font-size:17px}
+.dstats{font-size:15px;opacity:.9}
+.spheres{display:flex;gap:6px;justify-content:center;margin:8px 0 6px;flex-wrap:wrap}
+.sph{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:9px;letter-spacing:-1px;color:transparent;background:#3A5444;border:2px dashed #5E7766;transition:transform .4s}
+.sph.on{background:radial-gradient(circle at 32% 28%,#fff6c7 0 10%,#ffd34d 30%,#ff9f1a 70%,#d9700a);border:2px solid #ffe08a;color:#c62828;box-shadow:0 0 12px rgba(255,190,40,.8)}
+.sph.pop{animation:sphpop .8s}
+@keyframes sphpop{0%{transform:scale(.3) rotate(-90deg)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.kibar{height:12px;background:#3A5444;border-radius:10px;overflow:hidden}
+.kibar div{height:100%;width:0;background:linear-gradient(90deg,#F4A259,#1B7F54);transition:width .4s}
+.kitxt{text-align:center;font-size:14px;margin-top:4px;opacity:.9}
+.dhelp{font-size:13px;opacity:.8;text-align:center;margin-top:2px;letter-spacing:0;word-spacing:0;line-height:1.4}
+.kifloat{position:fixed;font-weight:800;color:#1B7F54;font-size:22px;pointer-events:none;z-index:60;text-shadow:0 2px 0 #fff;animation:kiup 1s ease-out forwards}
+@keyframes kiup{to{transform:translateY(-60px);opacity:0}}
+.summon{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;color:#fff;background:radial-gradient(circle at 50% 40%,#2b3a2b,#0b0f1d 70%)}
+.summon.show{display:flex;animation:flash 1s}
+@keyframes flash{0%{background:#fffbe0}100%{}}
+.summon .drag{font-size:120px;animation:rise 1.6s ease-out}
+@keyframes rise{from{transform:translateY(200px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+.summon h2{font-size:clamp(24px,5vw,36px);margin:8px 0}
+.wishes{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-width:440px;width:100%}
+.wishes button{font-family:inherit;font-size:18px;padding:12px;border-radius:16px;border:3px solid #ffe08a;background:#2E4638;color:#fff;cursor:pointer}
+.wishes button:hover{background:#41604C}
+.bolt,.confetti{position:fixed;pointer-events:none;z-index:90;animation:fall 1.5s ease-in forwards}
+.bolt{font-size:40px}.confetti{font-size:30px}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160px);background:#23392D;color:#fff;padding:12px 20px;border-radius:16px;font-size:18px;z-index:70;transition:transform .3s;text-align:center;max-width:92%}
+.toast{visibility:hidden}.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+/* ===== Resultados y clasificación saiyan ===== */
+.res{background:#FDF0E1;border-radius:24px;padding:20px 16px 24px;margin:10px 0}
+.res>h2{text-align:center;color:#B4531A;font-size:2rem;margin:0 0 14px;border:0;display:block}
+.rbox{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin:0 auto 16px;max-width:620px}
+.rstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.rstats b{display:block;font-size:2.3rem;line-height:1.1}
+.rstats .a b{color:#1B7F54}.rstats .f b{color:#B4531A}.rstats .c b{color:#C9771F}
+.rnota{text-align:center;color:var(--gris);font-size:.92rem;margin:10px 0 0}
+.rnivel{text-align:center}
+.rnivel h3{margin:4px 0;color:#B4531A;font-size:1.45rem}
+.rnivel img{width:100%;max-width:420px;border-radius:14px;display:block;margin:8px auto}
+.rnivel p{margin:6px 0 12px}
+.sy{display:flex;align-items:center;gap:10px;text-align:left;background:#EAF0E3;color:#56685C;border-radius:12px;padding:8px 12px;margin:8px 0;border:2px solid transparent}
+.sy img{width:56px;height:38px;object-fit:cover;border-radius:8px;opacity:.55;flex:none;margin:0!important;max-width:none}
+.sy .emo{width:56px;text-align:center;font-size:24px;flex:none}
+.sy.on{background:#F4A259;color:#23392D;font-weight:700;border-color:#1B7F54}
+.sy.on img{opacity:1}
+.errores h3{text-align:center;margin:0 0 8px;font-size:1.4rem}
+.err{border-bottom:1px solid #DCE6D3;padding:8px 2px}
+.err .ok{color:#1B7F54;font-weight:700}.err .tu{color:#B4531A}.err .c2{color:#C9771F}
+.rbtn{display:block;width:100%;max-width:620px;margin:12px auto;border:0;border-radius:16px;padding:16px;font-size:1.15rem;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+.rbtn.otra{background:#1B7F54;color:#fff}.rbtn.menu{background:#56685C}
+footer{text-align:center;color:#56685C;font-size:.9rem;padding:24px}
+.dbar-wrap{position:relative;z-index:30}
+.dbar{position:relative;top:auto;will-change:transform;transition:padding .2s}
+.dbar.flota{padding:6px 12px;border-radius:0 0 16px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.dbar.flota .dhelp,.dbar.flota .kitxt,.dbar.flota .dstats{display:none}
+.dbar.flota .spheres{margin:4px 0}
+.dbar.flota .sph{width:30px;height:30px}
+.dbar.flota .dtitle{font-size:14px}
+[hidden]{display:none!important}
+@media (max-width:560px){.sph{width:32px;height:32px}.rstats b{font-size:1.8rem}.panel{padding:8px 12px 18px}.tab{padding:6px 9px}header.cab h1{font-size:1.4rem;padding:0 44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.sph.pop,.summon .drag,.kifloat,.bolt,.confetti,.summon.show{animation:none!important}.bolt,.confetti{display:none}}
+/* Fracciones */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-weight:800;margin:0 3px;font-variant-numeric:tabular-nums}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 4px}
+.fr>span{min-width:1ch;text-align:center}
+.frin{display:inline-flex;flex-direction:column;align-items:center;gap:4px;vertical-align:middle}
+.frin input.txt{width:76px;text-align:center;font-weight:800;padding:4px 6px}
+.frin-w{display:inline-flex;align-items:center;gap:6px}
+input.txt.ent{width:64px;height:62px;font-size:1.3em;text-align:center;font-weight:800}
+.mx{display:inline-flex;align-items:center;font-weight:800;gap:1px}
+.frbar{width:88px;height:3px;background:var(--texto);border-radius:2px}
+input.txt.num{width:96px;text-align:center;font-weight:800}
+.eq{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:1.2em;font-weight:800}
+.qrow p .fr{font-size:1.15em}
+.opt .fr{font-size:1.1em}
+.ejemplo{background:#fff;border:2px dashed #A9C7B4;border-radius:12px;padding:8px 12px;margin:8px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:700}
+.ejemplo .fr{font-size:1.15em}
+.barras{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.barras .b{display:flex;align-items:center;gap:10px;font-weight:800}
+.multi .opt{min-width:64px}
+</style>
+</head>
+<body>
+<header class="cab">
+  <h1>🧩 Problemas con fracciones y gráficos de sectores</h1>
+  <p>Matemáticas · 6.º de Primaria · Unidad 5 · Sesión 10</p>
+  <button type="button" id="btn-aa" aria-pressed="false" aria-label="Texto más grande y espaciado">Aa</button>
+</header>
+<main>
+<div class="dbar">
+  <div class="dtop"><div class="dtitle">🐉 ¡Reúne las 7 esferas!</div><div class="dstats" id="dstats"></div></div>
+  <div class="spheres" id="spheres"></div>
+  <div class="kibar"><div id="kibarIn"></div></div>
+  <div class="kitxt" id="kitxt"></div>
+  <div class="dhelp">Respuestas correctas = Ki ⚡ · <span id="kiPor">60</span> Ki = 1 esfera · ¡Con 9 de cada 10 bien a la primera tienes las 7 esferas y aparece el dragón! · Si fallas, tienes otra oportunidad: ½ Ki. · Las esferas empiezan de cero en cada ronda.</div>
+</div>
+<div class="barra">
+  <button id="btn-nuevas" type="button">🎲 Nuevas preguntas</button>
+  <span id="ronda"></span>
+</div>
+<nav class="tabs" role="tablist" aria-label="Partes de la ficha">
+  <button class="tab on" type="button" role="tab" data-tab="estudia">1 · Estudia</button>
+  <button class="tab" type="button" role="tab" data-tab="b0">2 · 🧠 Calentamiento<span class="cnt" id="cnt-b0"></span></button>
+  <button class="tab" type="button" role="tab" data-tab="b1">3 · ¿Qué operación?<span class="cnt" id="cnt-b1"></span></button>
+  <button class="tab" type="button" role="tab" data-tab="b2">4 · Lo que queda<span class="cnt" id="cnt-b2"></span></button>
+  <button class="tab" type="button" role="tab" data-tab="b3">5 · Gráficos de sectores<span class="cnt" id="cnt-b3"></span></button>
+  <button class="tab" type="button" role="tab" data-tab="b4">6 · Problemas variados<span class="cnt" id="cnt-b4"></span></button>
+  <button class="tab reto" type="button" role="tab" data-tab="reto">⚔️ Reto final<span class="cnt" id="cnt-reto"></span></button>
+  <button class="tab" type="button" role="tab" data-tab="res">🏆 Resultados</button>
+</nav>
+
+<section class="panel on" id="panel-estudia" role="tabpanel">
+  <h2>Problemas con fracciones y gráficos de sectores</h2>
+  <button type="button" class="leeme" id="leeme" aria-label="Léeme toda la explicación">🔊 Léeme la explicación</button>
+  <div class="caja" data-teo><p><button type="button" class="say sm" data-teo-say aria-label="Escuchar este bloque">🔊</button> 🧩 <b>¿Qué operación elijo?</b></p>
+  <p>➕ Juntar, «en total» → <b>suma</b>. ➖ «Cuánto más», «cuánto falta», «cuánto queda» → <b>resta</b>.</p>
+  <p>✖️ «La fracción <b>de</b>» algo → <b>multiplicación</b>: <span class="fr"><span>2</span><span>3</span></span> de 30 = 20.</p>
+  <p>➗ «¿Cuántas veces cabe?», «¿cuántos envases?», repartir en partes iguales → <b>división</b>: 4 : <span class="fr"><span>1</span><span>2</span></span> = 8.</p></div>
+  <div class="caja" data-teo><p><button type="button" class="say sm" data-teo-say aria-label="Escuchar este bloque">🔊</button> 🥾 <b>La fracción de lo que queda.</b> Por la mañana recorres <span class="fr"><span>2</span><span>3</span></span> del camino. Por la tarde, <span class="fr"><span>1</span><span>4</span></span> de lo que <b>quedaba</b>.</p>
+  <div class="ejemplo">Quedaba: 1 − <span class="fr"><span>2</span><span>3</span></span> = <span class="fr"><span>1</span><span>3</span></span> → Tarde: <span class="fr"><span>1</span><span>4</span></span> × <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>1</span><span>12</span></span> → Falta: <span class="fr"><span>1</span><span>3</span></span> − <span class="fr"><span>1</span><span>12</span></span> = <span class="fr"><span>3</span><span>12</span></span> = <span class="fr"><span>1</span><span>4</span></span></div>
+  <p>Truco: si haces <span class="fr"><span>1</span><span>4</span></span> de lo que queda, te faltan <span class="fr"><span>3</span><span>4</span></span> de lo que quedaba: <span class="fr"><span>3</span><span>4</span></span> × <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>1</span><span>4</span></span>.</p></div>
+  <div class="caja" data-teo><p><button type="button" class="say sm" data-teo-say aria-label="Escuchar este bloque">🔊</button> 🥧 <b>Gráficos de sectores.</b> El círculo entero mide <b>360°</b> y representa el total. Cuanto mayor es el sector, más cantidad indica.</p>
+  <div class="ejemplo" style="gap:16px"><svg viewBox="0 0 124 124" width="124" height="124" aria-hidden="true"><path d="M62,62 L62.0,2.0 A60,60 0 0 1 62.0,122.0 Z" fill="#F4C430" stroke="#23392D" stroke-width="2"/><path d="M62,62 L62.0,122.0 A60,60 0 0 1 2.0,62.0 Z" fill="#5BA65B" stroke="#23392D" stroke-width="2"/><path d="M62,62 L2.0,62.0 A60,60 0 0 1 32.0,10.0 Z" fill="#E05A5A" stroke="#23392D" stroke-width="2"/><path d="M62,62 L32.0,10.0 A60,60 0 0 1 62.0,2.0 Z" fill="#4FA3D1" stroke="#23392D" stroke-width="2"/></svg><div style="display:flex;flex-direction:column;gap:4px;font-size:15px"><span><span style="display:inline-block;width:14px;height:14px;background:#F4C430;border:1.5px solid #23392D;vertical-align:middle"></span> Fútbol · <b>180°</b></span><span><span style="display:inline-block;width:14px;height:14px;background:#5BA65B;border:1.5px solid #23392D;vertical-align:middle"></span> Baloncesto · <b>90°</b></span><span><span style="display:inline-block;width:14px;height:14px;background:#E05A5A;border:1.5px solid #23392D;vertical-align:middle"></span> Tenis · <b>60°</b></span><span><span style="display:inline-block;width:14px;height:14px;background:#4FA3D1;border:1.5px solid #23392D;vertical-align:middle"></span> Otros · <b>30°</b></span></div></div>
+  <p>Si 720 alumnos responden: cada grado son 720 : 360 = <b>2</b> alumnos. Fútbol: 180 × 2 = 360 alumnos, que es <span class="fr"><span>180</span><span>360</span></span> = <span class="fr"><span>1</span><span>2</span></span> del total.</p></div>
+  <div class="caja ojo" data-teo><p><button type="button" class="say sm" data-teo-say aria-label="Escuchar este bloque">🔊</button> 💡 <b>Para resolver bien:</b> lee dos veces, subraya la pregunta, pasa los datos a fracción, decide la operación y <b>comprueba</b> si el resultado tiene sentido (¿puede ser mayor que el total?).</p></div>
+  <button type="button" class="comp grande" id="go-b0" style="margin-top:16px">¡A practicar! →</button>
+</section>
+
+<section class="panel" id="panel-b0" role="tabpanel">
+  <h2>🧠 Calentamiento: fracciones del círculo</h2>
+  <div class="instr"><button type="button" class="say sm" data-say="El círculo mide 360°. Escribe la fracción del círculo que ocupa cada sector." aria-label="Escuchar la instrucción">🔊</button><div>El círculo mide <b>360°</b>. Escribe la fracción del círculo que ocupa cada sector.</div></div>
+  <div id="b0"></div>
+</section>
+<section class="panel" id="panel-b1" role="tabpanel">
+  <h2>¿Qué operación necesito?</h2>
+  <div class="instr"><button type="button" class="say sm" data-say="Lee el problema y elige la operación que lo resuelve." aria-label="Escuchar la instrucción">🔊</button><div>Lee el problema y elige la <b>operación</b> que lo resuelve.</div></div>
+  <div id="b1"></div>
+</section>
+<section class="panel" id="panel-b2" role="tabpanel">
+  <h2>La fracción de lo que queda</h2>
+  <div class="instr"><button type="button" class="say sm" data-say="Calcula primero lo que quedaba. Después, la fracción de eso." aria-label="Escuchar la instrucción">🔊</button><div>Calcula primero <b>lo que quedaba</b>. Después, la fracción de eso.</div></div>
+  <div id="b2"></div>
+</section>
+<section class="panel" id="panel-b3" role="tabpanel">
+  <h2>Interpretar gráficos de sectores</h2>
+  <div class="instr"><button type="button" class="say sm" data-say="Calcula cuánto vale cada grado: total : 360." aria-label="Escuchar la instrucción">🔊</button><div>Calcula cuánto vale <b>cada grado</b>: total : 360.</div></div>
+  <div id="b3"></div>
+</section>
+<section class="panel" id="panel-b4" role="tabpanel">
+  <h2>Problemas variados</h2>
+  <div class="instr"><button type="button" class="say sm" data-say="Bocadillos, tortillas y más. Escribe el resultado como fracción o como número." aria-label="Escuchar la instrucción">🔊</button><div>Bocadillos, tortillas y más. Escribe el resultado como fracción o como número.</div></div>
+  <div id="b4"></div>
+</section>
+<section class="panel" id="panel-reto" role="tabpanel">
+  <h2>⚔️ Reto final</h2>
+  <div class="instr"><button type="button" class="say sm" data-say="Reto final. Responde todas las preguntas, como en un examen. Al final pulsa Corregir." aria-label="Escuchar la instrucción">🔊</button><div><b>Reto final.</b> Responde <b>todas</b> las preguntas, como en un examen. Al final pulsa <b>✔️ Corregir</b>.<span class="es">5 Ki por acierto y +20 si las aciertas todas. Después tendrás una segunda oportunidad.</span></div></div>
+  <div id="reto"></div>
+</section>
+
+<section class="panel" id="panel-res" role="tabpanel">
+<div class="res" aria-labelledby="res-tit">
+  <h2 id="res-tit">Resultados</h2>
+  <div class="rbox">
+    <div class="rstats">
+      <div class="a"><b id="r-ac">0</b>Aciertos</div>
+      <div class="c"><b id="r-co">0</b>Corregidas</div>
+      <div class="f"><b id="r-fa">0</b>Fallos</div>
+      <div><b id="r-pc">0%</b>Éxito</div>
+    </div>
+    <p class="rnota">Lo corregido en la segunda oportunidad cuenta como fallo, pero suma medio Ki.</p>
+  </div>
+  <div class="rbox rnivel" id="r-nivel"></div>
+  <div class="rbox errores"><h3>Repasa tus errores</h3><div id="r-err"></div></div>
+  <button type="button" class="rbtn otra" id="r-otra">Jugar otra vez</button>
+  <a class="rbtn menu" id="r-menu" href="../index.html#/6/matematicas/5">Volver a la unidad</a>
+</div>
+</section>
+</main>
+<footer>SCB Project · Matemáticas 6.º de Primaria · Unidad 5: Fracciones. Operaciones · Sesión 10</footer>
+
+<div class="summon" id="summon" role="dialog" aria-label="El dragón">
+  <div class="drag">🐉</div>
+  <h2>¡Tienes las 7 esferas!</h2>
+  <p style="font-size:20px">El gran dragón aparece… «¡Pide un deseo!»</p>
+  <div class="wishes" id="wishes"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const FICHA = 'dragonSpheres_mates6_u5_s10';
+const UNI_KEY = 'scbUnidad_mates6_u5';
+const TEMA = "los problemas con fracciones y los gráficos de sectores";
+const MENU_HASH = '#/6/matematicas/5';
+const PRIMERA = 'b0';
+const WISHES = [
+  "🧩 ¡Quiero ser el maestro de los problemas!",
+  '⏰ Cinco minutos más de descanso (pregunta en casa 😉)',
+  '🍕 Una cena especial esta noche (pregunta en casa 😉)',
+  '🏆 ¡Quiero ser el guerrero más fuerte de la unidad!'
+];
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const take = (a, n) => shuffle(a).slice(0, n);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plano = h => String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, ' $1/$2 ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Perfecto!', '¡Bravo!', '¡Excelente!'];
+
+/* ---------- Audio: leer(texto, idioma) con la Web Speech API ---------- */
+const VOZ = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+if (!VOZ) document.documentElement.classList.add('no-voz');
+function vozPara(lang){
+  const vs = VOZ ? speechSynthesis.getVoices() : [];
+  const L = lang.toLowerCase();
+  return vs.find(v => v.lang.replace('_', '-').toLowerCase() === L) || vs.find(v => v.lang.toLowerCase().startsWith(L.slice(0, 2))) || null;
+}
+let hablando = null;
+function marcar(b){ if (hablando) hablando.classList.remove('activo'); hablando = b; if (b) b.classList.add('activo'); }
+function leer(texto, idioma, btn){
+  if (!VOZ) return;
+  idioma = idioma || 'es-ES';
+  const mismo = btn && hablando === btn && (speechSynthesis.speaking || speechSynthesis.pending);
+  speechSynthesis.cancel(); marcar(null);
+  if (mismo) return;
+  const u = new SpeechSynthesisUtterance(hablado(texto));
+  u.lang = idioma; const v = vozPara(idioma); if (v) u.voice = v;
+  u.rate = idioma.startsWith('es') ? 0.9 : 0.85;
+  if (btn) marcar(btn);
+  u.onend = u.onerror = () => { if (btn && hablando === btn) marcar(null); };
+  speechSynthesis.speak(u);
+}
+if (VOZ && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = () => {};
+function sayBtn(texto, idioma, label, cls){
+  const b = el('button', 'say' + (cls ? ' ' + cls : ''), '🔊'); b.type = 'button';
+  b.setAttribute('aria-label', label || 'Escuchar');
+  b.onclick = e => { e.stopPropagation(); leer(texto, idioma || 'es-ES', b); };
+  return b;
+}
+
+/* ---------- Letra grande (Aa) ---------- */
+function aplicaAa(on){ document.body.classList.toggle('aa', on); $('btn-aa').setAttribute('aria-pressed', on ? 'true' : 'false'); }
+try { aplicaAa(localStorage.getItem('scbLetraGrande') === '1'); } catch (e) {}
+$('btn-aa').onclick = () => { const on = !document.body.classList.contains('aa'); aplicaAa(on); try { localStorage.setItem('scbLetraGrande', on ? '1' : '0'); } catch (e) {} };
+
+/* ================= Esferas del dragón y niveles saiyan (sistema de SCB Project) =================
+   · Acierto a la primera = 10 Ki · Acierto en la segunda oportunidad = 5 Ki (la mitad).
+   · Reto final: 5 Ki por acierto, +20 si están todas; 3 Ki por cada una que arregle en la 2.ª corrección.
+   · Ki por esfera = 90 % del Ki máximo de la ficha / 7: con 9 de cada 10 bien a la primera salen las 7 esferas.
+   · Las esferas y el Ki empiezan de cero en cada ficha y en cada ronda.
+   · Se acumulan por unidad (UNI_KEY): dragones invocados y mejor nivel saiyan de cada ficha (FICHA). */
+let KI_PER_SPHERE = 60, KI_MAX = 0;
+let DS = { ki: 0, spheres: 0 };
+const EMB = window.parent !== window;
+function zonaVisible(){
+  try { const r = window.frameElement.getBoundingClientRect(); return { top: Math.max(0, -r.top), h: window.parent.innerHeight }; }
+  catch (e) { return null; }
+}
+let tt;
+function toast(m){
+  const t = $('toast'); t.innerHTML = m;
+  const z = EMB && zonaVisible(); if (z){ t.style.bottom = 'auto'; t.style.top = (z.top + z.h - 90) + 'px'; }
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+const REDUCIR = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n = 24, em = ['⭐', '🎉', '🌟', '✨', '🔥']){
+  if (REDUCIR) return;
+  const z = EMB && zonaVisible();
+  for (let i = 0; i < n; i++){
+    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(em);
+    c.style.left = Math.random() * 100 + 'vw'; c.style.top = ((z ? z.top : 0) - 40) + 'px'; c.style.animationDelay = (Math.random() * .6) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 2400);
+  }
+}
+let UNI = { dragones: 0, mejor: {} };
+function uniRefresh(){ try { const u = JSON.parse(localStorage.getItem(UNI_KEY)); if (u) UNI = Object.assign({ dragones: 0, mejor: {} }, u); } catch (e) {} }
+function uniSave(){ try { localStorage.setItem(UNI_KEY, JSON.stringify(UNI)); } catch (e) {} }
+function dsRender(nueva){
+  const box = $('spheres'); box.innerHTML = '';
+  for (let i = 1; i <= 7; i++){
+    const e = document.createElement('div');
+    e.className = 'sph' + (i <= DS.spheres ? ' on' : '') + (nueva === i ? ' pop' : '');
+    e.textContent = '★'.repeat(i); e.title = i + (i === 1 ? ' estrella' : ' estrellas');
+    box.appendChild(e);
+  }
+  $('kibarIn').style.width = Math.min(100, DS.ki / KI_PER_SPHERE * 100) + '%';
+  $('kiPor').textContent = KI_PER_SPHERE;
+  $('kitxt').textContent = `⚡ Ki: ${DS.ki} / ${KI_PER_SPHERE} para la siguiente esfera`;
+  $('dstats').textContent = `🐉 Dragones en la unidad: ${UNI.dragones}`;
+}
+function award(n, elx){
+  if (elx && !REDUCIR){
+    const r = elx.getBoundingClientRect(), f = document.createElement('div');
+    f.className = 'kifloat'; f.textContent = '+' + n + ' Ki';
+    f.style.left = (r.left + r.width / 2 - 30) + 'px'; f.style.top = (r.top - 10) + 'px';
+    document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+  }
+  DS.ki += n; let ganada = 0;
+  while (DS.ki >= KI_PER_SPHERE && DS.spheres < 7){ DS.ki -= KI_PER_SPHERE; DS.spheres++; ganada = DS.spheres; }
+  if (DS.spheres >= 7) DS.ki = 0;
+  dsRender(ganada);
+  if (ganada){
+    if (DS.spheres >= 7) setTimeout(summon, 900);
+    else { toast(`🟠 ¡Has encontrado la esfera de ${ganada} ${ganada === 1 ? 'estrella' : 'estrellas'}! (${DS.spheres}/7)`); confetti(12, ['⭐', '✨']); }
+  }
+}
+function summon(){
+  const o = $('summon');
+  const z = EMB && zonaVisible();
+  if (z){ o.style.position = 'absolute'; o.style.bottom = 'auto'; o.style.top = z.top + 'px'; o.style.height = z.h + 'px'; }
+  o.classList.add('show');
+  const w = $('wishes'); w.innerHTML = '';
+  WISHES.forEach(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+    b.onclick = () => {
+      DS.spheres = 0; DS.ki = 0; uniRefresh(); UNI.dragones++;
+      uniSave(); dsRender(); o.classList.remove('show');
+      confetti(40, ['⭐', '🟠', '✨', '🐉']);
+      toast('🐉 «¡Tu deseo se ha cumplido!» Las esferas se dispersan… ¡búscalas otra vez!');
+    };
+    w.appendChild(b);
+  });
+  if (!REDUCIR) for (let i = 0; i < 10; i++){ const b = document.createElement('div'); b.className = 'bolt'; b.textContent = '⚡'; b.style.left = Math.random() * 100 + 'vw'; b.style.top = ((z ? z.top : 0) - 40) + 'px'; b.style.animationDelay = Math.random() * .8 + 's'; document.body.appendChild(b); setTimeout(() => b.remove(), 2400); }
+  setTimeout(() => { const b = w.querySelector('button'); if (b) b.focus(); }, 50);
+}
+
+/* ---------- Niveles saiyan (los mismos de todas las fichas de SCB Project) ---------- */
+const IMG = 'img/saiyan/';
+const NIVELES = [
+  { n: 'Humano normal', de: 0, a: 20, emo: '🧑', msg: '¡Todos empezamos aquí! Repasa y vuelve a intentarlo.' },
+  { n: 'Guerrero Z', de: 20, a: 40, emo: '🥋', msg: 'Ya has empezado a entrenar. ¡Sigue así!' },
+  { n: 'Super Saiyan', de: 40, a: 55, img: '01_super_saiyan.jpg', msg: '¡Has despertado tu poder!' },
+  { n: 'Super Saiyan 2', de: 55, a: 65, img: '02_super_saiyan_2.jpg', msg: 'Tu poder sigue creciendo.' },
+  { n: 'Super Saiyan 3', de: 65, a: 75, img: '03_super_saiyan_3.jpg', msg: '¡Qué nivel! Ya casi lo dominas.' },
+  { n: 'Super Saiyan Full Power', de: 75, a: 85, img: '04_super_saiyan_full_power.jpg', msg: '¡Fuerza total! Muy pocos errores.' },
+  { n: 'Super Saiyan Dios', de: 85, a: 95, img: '05_super_saiyan_dios.jpg', msg: '¡Eres una leyenda! Dominas ' },
+  { n: 'Super Saiyan Blue', de: 95, a: 100, img: '06_super_saiyan_blue.jpg', msg: '¡Nivel máximo! Dominas ' }
+];
+function nivelDe(pc){ let k = 0; NIVELES.forEach((l, i) => { if (pc >= l.de) k = i; }); return k; }
+function icono(l){ return l.img ? `<img src="${IMG + l.img}" alt="">` : `<span class="emo" aria-hidden="true">${l.emo}</span>`; }
+
+/* Registro de respuestas: cada pregunta cuenta una vez.
+   estado: ok1 (bien a la primera) · ok2 (corregida en la 2.ª oportunidad) · mal (fallada) · pend (fallada, aún con oportunidad) */
+let RES = new Map(), RID = 0;
+function nuevaPregunta(){ return 'q' + (++RID); }
+function registrar(id, estado, q, ok, tu, bloque){
+  const prev = RES.get(id) || {};
+  RES.set(id, Object.assign(prev, { estado, q: plano(q), ok: plano(ok), bloque }, tu !== undefined ? { tu: plano(tu || '(sin responder)') } : {}));
+  pintaContadores(); pintaResultados();
+}
+function cuentas(){
+  let ac = 0, co = 0, fa = 0;
+  RES.forEach(r => { if (r.estado === 'ok1') ac++; else if (r.estado === 'ok2') co++; else fa++; });
+  return { ac, co, fa, tot: ac + co + fa };
+}
+let recordMsg = '';
+function guardaNivel(){
+  const c = cuentas(); if (!c.tot) return;
+  const k = nivelDe(Math.round(c.ac / c.tot * 100)); uniRefresh();
+  if (UNI.mejor[FICHA] === undefined || k > UNI.mejor[FICHA]){ UNI.mejor[FICHA] = k; uniSave(); recordMsg = '🏅 ¡Nuevo récord en esta ficha!'; }
+  else recordMsg = `🏅 Tu mejor nivel en esta ficha: ${NIVELES[UNI.mejor[FICHA]].n}`;
+  pintaResultados();
+}
+function pintaResultados(){
+  const c = cuentas(), pc = c.tot ? Math.round(c.ac / c.tot * 100) : 0;
+  $('r-ac').textContent = c.ac; $('r-co').textContent = c.co; $('r-fa').textContent = c.fa; $('r-pc').textContent = pc + '%';
+  const k = nivelDe(pc), l = NIVELES[k];
+  const msg = c.tot ? (l.msg.endsWith(' ') ? l.msg + TEMA + '.' : l.msg) : 'Responde las preguntas de las pestañas y aquí verás tu nivel.';
+  const rec = recordMsg || (UNI.mejor[FICHA] !== undefined ? `🏅 Tu mejor nivel en esta ficha: ${NIVELES[UNI.mejor[FICHA]].n}` : '');
+  $('r-nivel').innerHTML = (rec ? `<p style="margin:0 0 8px;font-weight:700">${rec}</p>` : '') +
+    `<h3>${l.img ? '' : l.emo + ' '}${l.n}</h3>${l.img && c.tot ? `<img src="${IMG + l.img}" alt="${l.n}">` : ''}<p>${msg}</p>` +
+    NIVELES.map((x, i) => `<div class="sy${i === k && c.tot ? ' on' : ''}">${icono(x)}<span>${x.n} — ${x.de}% a ${x.a}%</span></div>`).join('') +
+    `<p style="margin:12px 0 0;font-weight:700">🐉 Dragones invocados en la unidad: ${UNI.dragones}</p>`;
+  const errs = [...RES.values()].filter(r => r.estado !== 'ok1');
+  $('r-err').innerHTML = errs.length
+    ? errs.map(e => `<div class="err">${esc(e.q)} → <span class="ok">${esc(e.ok)}</span> <span class="tu">(respondiste: ${esc(e.tu || '—')})</span>${e.estado === 'ok2' ? ' <span class="c2">· corregido en el 2.º intento</span>' : ''}</div>`).join('')
+    : `<p style="text-align:center;color:#56685C">${c.tot ? '¡Ningún error! 🎉' : 'Todavía no hay errores.'}</p>`;
+}
+const TOTAL = {};
+function pintaContadores(){
+  Object.keys(TOTAL).forEach(b => {
+    let n = 0; RES.forEach(r => { if (r.bloque === b) n++; });
+    const s = $('cnt-' + b); if (s) s.textContent = `${n}/${TOTAL[b]}`;
+  });
+}
+
+/* ---------- Tipos de pregunta ----------
+   Todas: acierto a la primera 10 Ki; si falla, segunda oportunidad (5 Ki); si vuelve a fallar, se muestra la correcta.
+   Tras responder, siempre hay una explicación breve. */
+function cabecera(card, i, it){
+  const row = el('div', 'qrow');
+  row.appendChild(el('p', '', `<b>${i + 1}.</b> ${it.q}${it.es ? `<span class="es">${it.es}</span>` : ''}`));
+  const lectura = plano(it.q) + (it.opts && !it.noLeerOpts ? '. ' + it.opts.map(plano).join(', ') : '');
+  row.appendChild(sayBtn(lectura, 'es-ES', 'Escuchar la pregunta' + (it.opts ? ' y las opciones' : '')));
+  card.appendChild(row);
+  if (it.img) card.appendChild(el('div', 'figura', it.img));
+}
+function premio(fb, intentos, it, btn){
+  fb.className = 'fb ok';
+  fb.innerHTML = (intentos === 0 ? `✅ ${pick(PRAISE)}` : '✅ ¡Muy bien, lo has corregido! Ganas la mitad de Ki.') + `<span class="expl">${it.expl}</span>`;
+  award(intentos === 0 ? 10 : 5, btn);
+}
+/* Elegir una opción. it = { q, opts:[html], ok, expl, say?, img?, fijo?, listen? } */
+function mcCard(cont, it, i, bloque){
+  KI_MAX += 10; const id = nuevaPregunta();
+  const card = el('div', 'card-ej');
+  if (it.listen){
+    const row = el('div', 'qrow'); row.appendChild(el('p', '', `<b>${i + 1}.</b> ${it.q}${it.es ? `<span class="es">${it.es}</span>` : ''}`)); card.appendChild(row);
+    const l = el('div', 'listen'); l.appendChild(sayBtn(it.listen, 'es-ES', 'Escuchar el audio')); l.appendChild(el('span', '', 'Escucha 👂')); card.appendChild(l);
+  } else cabecera(card, i, it);
+  it.respuesta = it.opts[it.ok];
+  const orden = it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k));
+  const box = el('div', 'opts'); const fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite');
+  let hecha = false, intentos = 0;
+  const fin = () => { hecha = true; [...box.children].forEach(x => { x.disabled = true; if (+x.dataset.k === it.ok) x.classList.add('ok'); }); };
+  orden.forEach(k => {
+    const b = el('button', 'opt', it.opts[k]); b.type = 'button'; b.dataset.k = k;
+    b.onclick = () => {
+      if (hecha || b.disabled) return;
+      const ok = k === it.ok;
+      if (ok){
+        fin(); b.classList.add('ok');
+        registrar(id, intentos === 0 ? 'ok1' : 'ok2', it.q, it.opts[it.ok], intentos === 0 ? it.opts[k] : undefined, bloque);
+        premio(fb, intentos, it, b); return;
+      }
+      if (intentos === 0) registrar(id, 'pend', it.q, it.opts[it.ok], it.opts[k], bloque);
+      intentos++; b.classList.add('mal'); b.disabled = true;
+      const quedan = [...box.children].filter(x => !x.disabled).length;
+      if (intentos >= 2 || quedan < 2){
+        fin(); registrar(id, 'mal', it.q, it.opts[it.ok], undefined, bloque);
+        fb.className = 'fb mal'; fb.innerHTML = '❌ La respuesta correcta está en verde.' + `<span class="expl">${it.expl}</span>`;
+      } else {
+        fb.className = 'fb mal'; fb.innerHTML = '❌ Esa no es. ¡Inténtalo otra vez!<span class="expl">Si aciertas ahora, ganas la mitad de Ki.</span>';
+      }
+    };
+    box.appendChild(b);
+  });
+  card.appendChild(box); card.appendChild(fb); cont.appendChild(card);
+}
+/* Escribir. it = { q, r:[respuestas válidas], expl, listen?, pista? } */
+function writeCard(cont, it, i, bloque){
+  KI_MAX += 10; const id = nuevaPregunta();
+  const card = el('div', 'card-ej');
+  it.respuesta = it.r[0];
+  if (it.listen){
+    const row = el('div', 'qrow'); row.appendChild(el('p', '', `<b>${i + 1}.</b> ${it.q}${it.es ? `<span class="es">${it.es}</span>` : ''}`)); card.appendChild(row);
+    const l = el('div', 'listen'); l.appendChild(sayBtn(it.listen, 'es-ES', 'Escuchar el audio')); l.appendChild(el('span', '', 'Escucha 👂')); card.appendChild(l);
+  } else cabecera(card, i, it);
+  const fila = el('div', 'fila');
+  const inp = el('input', 'txt'); inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'off');
+  if (it.num){ inp.inputMode = 'numeric'; inp.classList.add('num'); }
+  inp.setAttribute('aria-label', 'Escribe la respuesta');
+  const btn = el('button', 'comp', 'Comprobar'); btn.type = 'button';
+  if (it.pre) fila.appendChild(el('span', 'eq', it.pre));
+  fila.appendChild(inp); fila.appendChild(btn); card.appendChild(fila);
+  const fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite'); card.appendChild(fb);
+  let intentos = 0, hecha = false;
+  const comprobar = () => {
+    if (hecha) return;
+    if (!inp.value.trim()){ fb.className = 'fb mal'; fb.textContent = '✏️ Escribe primero tu respuesta.'; return; }
+    const ok = it.r.some(r => norm(r) === norm(inp.value));
+    inp.classList.toggle('ok', ok); inp.classList.toggle('mal', !ok);
+    if (ok){
+      hecha = true; inp.disabled = true; btn.disabled = true;
+      registrar(id, intentos === 0 ? 'ok1' : 'ok2', it.q, it.r[0], intentos === 0 ? inp.value : undefined, bloque);
+      premio(fb, intentos, it, btn); return;
+    }
+    if (intentos === 0){
+      registrar(id, 'pend', it.q, it.r[0], inp.value, bloque);
+      intentos = 1; fb.className = 'fb mal';
+      fb.innerHTML = `❌ No es correcto. ¡Inténtalo otra vez!<span class="expl">${it.pista1 || 'Repasa la cuenta.'} Si aciertas ahora, ganas la mitad de Ki.</span>`;
+    } else {
+      hecha = true; inp.disabled = true; btn.disabled = true;
+      registrar(id, 'mal', it.q, it.r[0], undefined, bloque);
+      fb.className = 'fb mal';
+      fb.innerHTML = `❌ La respuesta es: <b>${esc(it.r[0])}</b><span class="expl">${it.expl}</span>`;
+    }
+  };
+  btn.onclick = comprobar;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') comprobar(); });
+  cont.appendChild(card);
+}
+/* Relacionar. it = { q, pares:[[izq, der]], expl } — cuenta como una pregunta */
+function matchCard(cont, it, i, bloque){
+  KI_MAX += 10; const id = nuevaPregunta();
+  const card = el('div', 'card-ej');
+  const row = el('div', 'qrow'); row.appendChild(el('p', '', `<b>${i + 1}.</b> ${it.q}${it.es ? `<span class="es">${it.es}</span>` : ''}`));
+  row.appendChild(sayBtn(plano(it.q) + '. ' + it.pares.map(p => p[0]).join(', ') + '. ' + it.pares.map(p => p[1]).join(', '), 'es-ES', 'Escuchar la pregunta'));
+  card.appendChild(row);
+  const derechas = shuffle(it.pares.map(p => p[1]));
+  const sels = shuffle(it.pares).map(([a, b]) => {
+    const r = el('div', 'mrow'); r.appendChild(el('b', '', a.includes('/') ? F(...a.split('/')) : esc(a)));
+    r.appendChild(el('span', '', '→'));
+    const s = el('select', 'sel'); s.setAttribute('aria-label', 'Pareja de ' + a);
+    s.innerHTML = '<option value="">— elige —</option>' + derechas.map(d => `<option>${esc(d)}</option>`).join('');
+    r.appendChild(s); card.appendChild(r); return { s, a, b };
+  });
+  const btn = el('button', 'comp', 'Comprobar'); btn.type = 'button'; btn.style.marginTop = '8px';
+  const fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite');
+  card.appendChild(btn); card.appendChild(fb);
+  let intentos = 0, hecha = false;
+  const sol = it.pares.map(p => p[0] + ' = ' + p[1]).join(' · ');
+  btn.onclick = () => {
+    if (hecha) return;
+    if (sels.some(x => !x.s.value)){ fb.className = 'fb mal'; fb.textContent = '✏️ Elige primero todas las parejas.'; return; }
+    let ok = true; sels.forEach(x => { const g = x.s.value === x.b; x.s.classList.toggle('ok', g); x.s.classList.toggle('mal', !g); if (!g) ok = false; });
+    const tu = sels.map(x => x.a + ' = ' + x.s.value).join(' · ');
+    if (ok){
+      hecha = true; sels.forEach(x => x.s.disabled = true); btn.disabled = true;
+      registrar(id, intentos === 0 ? 'ok1' : 'ok2', it.q, sol, intentos === 0 ? tu : undefined, bloque);
+      it.respuesta = sol; premio(fb, intentos, it, btn); return;
+    }
+    if (intentos === 0){
+      registrar(id, 'pend', it.q, sol, tu, bloque); intentos = 1;
+      fb.className = 'fb mal'; fb.innerHTML = '❌ Hay alguna mal (en rojo). ¡Inténtalo otra vez!<span class="expl">Si aciertas ahora, ganas la mitad de Ki.</span>';
+    } else {
+      hecha = true; btn.disabled = true;
+      sels.forEach(x => { x.s.value = x.b; x.s.classList.remove('mal'); x.s.classList.add('ok'); x.s.disabled = true; });
+      registrar(id, 'mal', it.q, sol, undefined, bloque);
+      fb.className = 'fb mal'; fb.innerHTML = `❌ Estas son las parejas correctas.<span class="expl">${it.expl}</span>`;
+    }
+  };
+  cont.appendChild(card);
+}
+function pinta(idCont, bloque, items){
+  const c = $(idCont); c.innerHTML = ''; TOTAL[bloque] = items.length;
+  items.forEach((it, i) => (it.pares ? matchCard : it.multi ? multiCard : esFrac(it) ? fracCard : it.r ? writeCard : mcCard)(c, it, i, bloque));
+}
+
+
+/* ---------- Fracciones: dibujo, lectura en voz alta y utilidades ---------- */
+const F = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const mcd = (a, b) => b ? mcd(b, a % b) : a;
+const divisores = n => { const r = []; for (let k = 1; k <= n; k++) if (n % k === 0) r.push(k); return r; };
+const NOMBRE = { 2: ['medio', 'medios'], 3: ['tercio', 'tercios'], 4: ['cuarto', 'cuartos'], 5: ['quinto', 'quintos'], 6: ['sexto', 'sextos'], 7: ['séptimo', 'séptimos'], 8: ['octavo', 'octavos'], 9: ['noveno', 'novenos'], 10: ['décimo', 'décimos'] };
+function fracTexto(n, d){
+  if (n === '□' || d === '□') return `${n === '□' ? 'hueco' : n} partido por ${d === '□' ? 'hueco' : d}`;
+  const N = +n, D = +d;
+  if (NOMBRE[D]) return (N === 1 ? 'un ' + NOMBRE[D][0] : N + ' ' + NOMBRE[D][1]);
+  return `${N} partido por ${D}`;
+}
+function hablado(t){
+  return String(t)
+    .replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g, (m, e, a, b) => ' ' + e + ' y ' + fracTexto(a, b) + ' ')
+    .replace(/(\d+|□)\s*\/\s*(\d+|□)/g, (m, a, b) => ' ' + fracTexto(a, b) + ' ')
+    .replace(/(\d)\s*×\s*(\d)/g, '$1 por $2').replace(/×/g, ' por ')
+    .replace(/</g, ' menor que ').replace(/>/g, ' mayor que ').replace(/○/g, ', ')
+    .replace(/(\d)\s*:\s*(\d)/g, '$1 entre $2')
+    .replace(/=/g, ' es igual a ').replace(/□/g, ' hueco ').replace(/_{2,}|…/g, ', hueco, ')
+    .replace(/m\.c\.d\./gi, 'eme ce de').replace(/\s+/g, ' ');
+}
+/* Barra dividida en partes iguales con algunas coloreadas */
+function barra(partes, color, ancho = 320, alto = 34, tono = '#F4A259'){
+  const w = ancho / partes; let s = `<svg viewBox="0 0 ${ancho + 4} ${alto + 4}" width="${ancho + 4}" height="${alto + 4}" role="img" aria-label="Barra dividida en ${partes} partes con ${color} coloreadas">`;
+  for (let k = 0; k < partes; k++) s += `<rect x="${2 + k * w}" y="2" width="${w}" height="${alto}" fill="${k < color ? tono : '#fff'}" stroke="#23392D" stroke-width="2"/>`;
+  return s + '</svg>';
+}
+/* Casilla de fracción: numerador arriba y denominador abajo. Con entero = true, casilla de número mixto. */
+function fracInput(lbl, entero){
+  const w = el('span', 'frin-w');
+  const mk = (t, c) => { const x = el('input', 'txt' + (c ? ' ' + c : '')); x.type = 'text'; x.inputMode = 'numeric'; x.autocomplete = 'off'; x.setAttribute('aria-label', t + (lbl ? ' ' + lbl : '')); return x; };
+  const e = entero ? mk('Parte entera', 'ent') : null;
+  const fr = el('span', 'frin'); const n = mk('Numerador'), d = mk('Denominador');
+  fr.appendChild(n); fr.appendChild(el('span', 'frbar')); fr.appendChild(d);
+  if (e) w.appendChild(e); w.appendChild(fr);
+  const todos = e ? [e, n, d] : [n, d];
+  return {
+    el: w, todos,
+    vacio: () => todos.some(x => !x.value.trim()),
+    nums: () => todos.map(x => parseInt(x.value, 10)),
+    texto: () => (e ? e.value.trim() + ' ' : '') + `${n.value.trim()}/${d.value.trim()}`,
+    marca: ok => todos.forEach(x => { x.classList.toggle('ok', ok); x.classList.toggle('mal', !ok); }),
+    bloquea: () => todos.forEach(x => x.disabled = true)
+  };
+}
+const Mx = (e, n, d) => `<span class="mx">${e}${F(n, d)}</span>`;
+/* Comprueba una casilla según el tipo de pregunta:
+   fr:[n,d] exacta · chk:(n,d)=>bool · mixv:[N,D] número mixto con el mismo valor que N/D (fracción propia) */
+function casillaOk(it, v, k){
+  if (v.some(x => !Number.isInteger(x))) return false;
+  if (it.mixv){ const [e, n, d] = v, [N, D] = it.mixv; return d > 0 && n >= 1 && n < d && e >= 0 && (e * d + n) * D === N * d; }
+  const [a, b] = v; if (b === 0) return false;
+  if (it.frs) return a === it.frs[k][0] && b === it.frs[k][1];
+  return it.chk ? it.chk(a, b) : (a === it.fr[0] && b === it.fr[1]);
+}
+const esFrac = it => it.fr || it.chk || it.frs || it.mixv;
+const solHTML = it => it.sol || (it.frs ? it.frs.map(f => F(f[0], f[1])).join(' y ') : F(it.fr[0], it.fr[1]));
+/* Crea las casillas de una pregunta (una o varias fracciones, o un número mixto) */
+function respuesta(it, fila, lbl){
+  if (it.pre) fila.appendChild(el('span', 'eq', it.pre));
+  const n = it.frs ? it.frs.length : 1, cas = [];
+  for (let k = 0; k < n; k++){
+    if (k) fila.appendChild(el('span', 'eq', it.sep ? it.sep[k - 1] : 'y'));
+    if (it.etq) fila.appendChild(el('span', 'eq', it.etq[k]));
+    const c = fracInput(lbl, !!it.mixv); cas.push(c); fila.appendChild(c.el);
+  }
+  if (it.post) fila.appendChild(el('span', 'eq', it.post));
+  return {
+    cas, todos: cas.flatMap(c => c.todos),
+    vacio: () => cas.some(c => c.vacio()),
+    ok: () => cas.map((c, k) => casillaOk(it, c.nums(), k)),
+    texto: () => cas.map(c => c.texto()).join(' y '),
+    marca: oks => cas.forEach((c, k) => c.marca(oks[k])),
+    bloquea: () => cas.forEach(c => c.bloquea())
+  };
+}
+/* Escribir fracciones o números mixtos. it = { q, fr | chk | frs | mixv, sol?, pre?, post?, etq?, expl, pista1? } */
+function fracCard(cont, it, i, bloque){
+  KI_MAX += 10; const id = nuevaPregunta();
+  const card = el('div', 'card-ej'); cabecera(card, i, it);
+  const fila = el('div', 'fila');
+  const ans = respuesta(it, fila);
+  const btn = el('button', 'comp', 'Comprobar'); btn.type = 'button'; fila.appendChild(btn);
+  card.appendChild(fila);
+  const fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite'); card.appendChild(fb);
+  let intentos = 0, hecha = false; const sol = plano(solHTML(it));
+  const comprobar = () => {
+    if (hecha) return;
+    if (ans.vacio()){ fb.className = 'fb mal'; fb.textContent = it.mixv ? '✏️ Escribe la parte entera, el numerador y el denominador.' : '✏️ Rellena todas las casillas.'; return; }
+    const oks = ans.ok(), ok = oks.every(Boolean); ans.marca(oks);
+    if (ok){
+      hecha = true; ans.bloquea(); btn.disabled = true;
+      registrar(id, intentos === 0 ? 'ok1' : 'ok2', it.q, sol, intentos === 0 ? ans.texto() : undefined, bloque);
+      it.respuesta = sol; premio(fb, intentos, it, btn); return;
+    }
+    if (intentos === 0){
+      registrar(id, 'pend', it.q, sol, ans.texto(), bloque); intentos = 1;
+      fb.className = 'fb mal'; fb.innerHTML = `❌ No es correcto. ¡Inténtalo otra vez!<span class="expl">${it.pista1 || 'Lo que hagas al numerador, hazlo también al denominador.'} Si aciertas ahora, ganas la mitad de Ki.</span>`;
+    } else {
+      hecha = true; ans.bloquea(); btn.disabled = true;
+      registrar(id, 'mal', it.q, sol, undefined, bloque);
+      fb.className = 'fb mal'; fb.innerHTML = `❌ ${it.chk ? 'Una respuesta correcta' : 'La respuesta correcta'}: <b>${solHTML(it)}</b><span class="expl">${it.expl}</span>`;
+    }
+  };
+  btn.onclick = comprobar;
+  ans.todos.forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') comprobar(); }));
+  cont.appendChild(card);
+}
+/* Tocar todas las correctas. it = { q, multi:[html], ok:[índices], expl } — cuenta como una pregunta */
+function multiCard(cont, it, i, bloque){
+  KI_MAX += 10; const id = nuevaPregunta();
+  const card = el('div', 'card-ej'); cabecera(card, i, Object.assign({}, it, { opts: it.multi }));
+  const box = el('div', 'opts multi'); const marcadas = new Set();
+  it.multi.forEach((h, k) => {
+    const b = el('button', 'opt', h); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.dataset.k = k;
+    b.onclick = () => { if (b.disabled) return; b.classList.remove('mal'); if (marcadas.has(k)){ marcadas.delete(k); b.classList.remove('sel'); } else { marcadas.add(k); b.classList.add('sel'); } b.setAttribute('aria-pressed', marcadas.has(k) ? 'true' : 'false'); };
+    box.appendChild(b);
+  });
+  card.appendChild(box);
+  const btn = el('button', 'comp', 'Comprobar'); btn.type = 'button';
+  const fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite');
+  card.appendChild(btn); card.appendChild(fb);
+  const sol = it.ok.map(k => plano(it.multi[k])).join(', ');
+  const tu = () => [...marcadas].map(k => plano(it.multi[k])).join(', ') || '(ninguna)';
+  let intentos = 0, hecha = false;
+  btn.onclick = () => {
+    if (hecha) return;
+    if (!marcadas.size){ fb.className = 'fb mal'; fb.textContent = '✏️ Toca primero las que creas correctas.'; return; }
+    const ok = marcadas.size === it.ok.length && it.ok.every(k => marcadas.has(k));
+    const todas = () => [...box.children].forEach(x => { x.disabled = true; x.classList.remove('sel', 'mal'); if (it.ok.includes(+x.dataset.k)) x.classList.add('ok'); });
+    if (ok){
+      hecha = true; todas(); btn.disabled = true;
+      registrar(id, intentos === 0 ? 'ok1' : 'ok2', it.q, sol, intentos === 0 ? tu() : undefined, bloque);
+      it.respuesta = sol; premio(fb, intentos, it, btn); return;
+    }
+    if (intentos === 0){
+      registrar(id, 'pend', it.q, sol, tu(), bloque); intentos = 1;
+      [...box.children].forEach(x => { if (marcadas.has(+x.dataset.k) && !it.ok.includes(+x.dataset.k)) x.classList.add('mal'); });
+      fb.className = 'fb mal'; fb.innerHTML = '❌ Hay alguna mal (en rojo) o te falta alguna. ¡Revísalo!<span class="expl">Si aciertas ahora, ganas la mitad de Ki.</span>';
+    } else {
+      hecha = true; todas(); btn.disabled = true;
+      registrar(id, 'mal', it.q, sol, undefined, bloque);
+      fb.className = 'fb mal'; fb.innerHTML = `❌ Las correctas están en verde.<span class="expl">${it.expl}</span>`;
+    }
+  };
+  cont.appendChild(card);
+}
+/* Resultados: fracción simplificada y, si es impropia, también como número mixto */
+const simp = (n, d) => { const g = mcd(n, d); return [n / g, d / g]; };
+const eqv = (n, d) => (a, b) => b > 0 && a * d === b * n;
+function solF(n, d){
+  const [x, y] = simp(n, d);
+  if (y === 1) return F(n, d) + ' = ' + x;
+  return (x !== n ? F(n, d) + ' = ' : '') + F(x, y) + (x > y ? ' = ' + Mx(Math.floor(x / y), x % y, y) : '');
+}
+const DENS = [2, 3, 4, 5, 6, 8, 9, 10, 12];
+const cop = (d, max) => { let n, t = 0; do { n = R(1, max); } while (mcd(n, d) !== 1 && ++t < 50); return n; };
+function dosDen(max = 36){ let b, d; do { b = pick(DENS); d = pick(DENS); } while (b === d || b / mcd(b, d) * d > max); return [b, d]; }
+/* Verdadero o falso */
+const vf = ([s, v, ex]) => ({ q: `¿Verdadero o falso? ${s}`, opts: ['✔️ Verdadero', '✖️ Falso'], ok: v ? 0 : 1, fijo: true, expl: ex });
+
+/* ---------- Reto final (plantilla: reto() de matematicas_6_u4_08) ----------
+   Responde todas y corrige al final. 1.ª corrección: 5 Ki por acierto (+20 si están todas).
+   2.ª corrección (½ Ki): 3 Ki por cada una que arregle; las que sigan mal muestran la explicación. */
+function reto(idCont, items){
+  KI_MAX += items.length * 5 + 20; TOTAL.reto = items.length;
+  const c = $(idCont); c.innerHTML = '';
+  const filas = items.map((it, i) => {
+    const id = nuevaPregunta();
+    const row = el('div', 'reto-item');
+    const q = el('div', 'qrow');
+    q.appendChild(el('span', 'nivel n' + it.nivel, ['', 'fácil', 'medio', 'difícil'][it.nivel]));
+    q.appendChild(el('p', '', `<b>${i + 1}.</b> ${it.q}`));
+    q.appendChild(sayBtn(plano(it.q) + (it.opts ? '. ' + it.opts.map(plano).join(', ') : ''), 'es-ES', 'Escuchar la pregunta'));
+    row.appendChild(q);
+    let get, marca, bloquea;
+    if (it.opts){
+      const box = el('div', 'opts'); let elegido = null;
+      (it.fijo ? it.opts.map((_, k) => k) : shuffle(it.opts.map((_, k) => k))).forEach(k => {
+        const b = el('button', 'opt', it.opts[k]); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        b.onclick = () => { if (b.disabled) return; [...box.children].forEach(x => { x.classList.remove('sel', 'ok', 'mal'); x.setAttribute('aria-pressed', 'false'); }); b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); elegido = k; };
+        b.dataset.k = k; box.appendChild(b);
+      });
+      row.appendChild(box);
+      get = () => elegido === null ? '' : plano(it.opts[elegido]);
+      marca = ok => [...box.children].forEach(x => { if (+x.dataset.k === elegido){ x.classList.remove('sel'); x.classList.add(ok ? 'ok' : 'mal'); } });
+      bloquea = () => [...box.children].forEach(x => x.disabled = true);
+      it.esOk = () => elegido === it.ok; it.solH = it.opts[it.ok];
+    } else if (esFrac(it)){
+      const f = el('div', 'fila'); const ans = respuesta(it, f, 'de la pregunta ' + (i + 1)); row.appendChild(f);
+      let oks = [];
+      get = () => ans.vacio() ? '' : ans.texto(); marca = () => ans.marca(oks); bloquea = ans.bloquea;
+      it.esOk = () => { oks = ans.ok(); return oks.every(Boolean); }; it.solH = solHTML(it);
+    } else {
+      const f = el('div', 'fila'); if (it.pre) f.appendChild(el('span', 'eq', it.pre));
+      const inp = el('input', 'txt'); inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('aria-label', 'Respuesta de la pregunta ' + (i + 1));
+      if (it.num){ inp.inputMode = 'numeric'; inp.classList.add('num'); }
+      f.appendChild(inp); if (it.post) f.appendChild(el('span', 'eq', it.post)); row.appendChild(f);
+      get = () => inp.value; marca = ok => { inp.classList.toggle('ok', ok); inp.classList.toggle('mal', !ok); }; bloquea = () => inp.disabled = true;
+      it.esOk = () => it.r.some(r => norm(r) === norm(inp.value)); it.solH = esc(it.r[0]);
+    }
+    const fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite'); row.appendChild(fb); c.appendChild(row);
+    return { it, id, get, marca, bloquea, fb, bien: false };
+  });
+  const btn = el('button', 'comp grande', '✔️ Corregir'); btn.type = 'button';
+  const wrap = el('p'); wrap.style.textAlign = 'center'; wrap.appendChild(btn); c.appendChild(wrap);
+  const res = el('div', 'resultado-reto'); res.setAttribute('aria-live', 'polite'); c.appendChild(res);
+  let fase = 0, ac = 0;
+  btn.onclick = () => {
+    if (fase >= 2) return;
+    let arregladas = 0;
+    filas.forEach(f => {
+      if (f.bien) return;
+      const ok = f.it.esOk(); f.marca(ok); const sol = plano(f.it.solH);
+      if (ok){
+        f.bien = true; f.bloquea();
+        if (fase === 0){ ac++; registrar(f.id, 'ok1', f.it.q, sol, f.get(), 'reto'); }
+        else { arregladas++; registrar(f.id, 'ok2', f.it.q, sol, undefined, 'reto'); }
+        f.fb.className = 'fb ok'; f.fb.textContent = fase === 0 ? '✅ ¡Bien!' : '✅ ¡Arreglada!';
+      } else {
+        if (fase === 0){ registrar(f.id, 'pend', f.it.q, sol, f.get(), 'reto'); f.fb.className = 'fb mal'; f.fb.textContent = '❌ Revísala y corrígela.'; }
+        else { f.bloquea(); registrar(f.id, 'mal', f.it.q, sol, undefined, 'reto'); f.fb.className = 'fb mal'; f.fb.innerHTML = `❌ Respuesta: <b>${f.it.solH}</b> <span class="expl">${f.it.expl}</span>`; }
+      }
+    });
+    if (fase === 0){
+      let ki = ac * 5;
+      if (ac === items.length){ ki += 20; confetti(); toast(`🏆 ¡${ac} de ${ac}! +20 Ki extra`); }
+      if (ki) award(ki, btn);
+      const est = ac >= 9 ? 3 : ac >= 7 ? 2 : ac >= 5 ? 1 : 0;
+      res.innerHTML = `<span class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</span>${ac} de ${items.length} aciertos<br><span style="font-weight:400">${['¡Ánimo! Repasa la pestaña Estudia y vuelve a intentarlo.', 'Vas por buen camino. Pulsa Nuevas preguntas y prueba otra vez.', '¡Muy bien! Casi lo dominas.', '¡Fantástico! Dominas esta sesión.'][est]}</span>`;
+      if (ac < items.length){ fase = 1; btn.textContent = '🔁 Corregir otra vez (½ Ki)'; res.insertAdjacentHTML('beforeend', '<br><span style="font-weight:400">Arregla las que están en rojo y vuelve a corregir: ¡ganarás 3 Ki por cada una!</span>'); }
+      else { fase = 2; btn.disabled = true; }
+    } else {
+      fase = 2; btn.disabled = true;
+      if (arregladas){ award(arregladas * 3, btn); toast(`🔁 ¡Has arreglado ${arregladas}! +${arregladas * 3} Ki`); }
+    }
+    guardaNivel();
+  };
+}
+const nivelar = (arr, n, k) => take(arr, k).map(x => Object.assign({}, x, { nivel: n }));
+/* Calentamiento de cálculo mental: ¿cuánto le falta a un número para llegar a M? */
+function calentamiento(meta, n){
+  return Array.from({ length: n }, () => { const x = R(3, meta - 3); return { q: `¿Cuánto le falta a <b>${x}</b> para llegar a <b>${meta}</b>?`, r: [String(meta - x)], num: true, expl: `${x} + ${meta - x} = ${meta}.`, pista1: 'Cuenta hasta la siguiente decena y luego hasta ' + meta + '.' }; });
+}
+
+/* ================= CONTENIDO DE LA SESIÓN ================= */
+
+const COLS = ['#F4C430', '#5BA65B', '#E05A5A', '#4FA3D1'];
+function pie(degs, r = 80){
+  let s = `<svg viewBox="0 0 ${2 * r + 4} ${2 * r + 4}" width="${2 * r + 4}" height="${2 * r + 4}" role="img" aria-label="Gráfico de sectores">`, a0 = -90;
+  degs.forEach((d, k) => { const a1 = a0 + d, rad = x => x * Math.PI / 180;
+    const x0 = r + 2 + r * Math.cos(rad(a0)), y0 = r + 2 + r * Math.sin(rad(a0)), x1 = r + 2 + r * Math.cos(rad(a1)), y1 = r + 2 + r * Math.sin(rad(a1));
+    s += `<path d="M${r + 2},${r + 2} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${d > 180 ? 1 : 0} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${COLS[k]}" stroke="#23392D" stroke-width="2"/>`; a0 = a1; });
+  return s + '</svg>';
+}
+const leyenda = (nom, degs) => '<div style="display:flex;flex-direction:column;gap:4px">' + nom.map((n, k) => `<span><span style="display:inline-block;width:14px;height:14px;background:${COLS[k]};border:1.5px solid #23392D;vertical-align:middle"></span> ${n} · <b>${degs[k]}°</b></span>`).join('') + '</div>';
+const grafico = (nom, degs, txt) => `<div class="ejemplo" style="gap:16px">${pie(degs)}<div>${txt}<br>${leyenda(nom, degs)}</div></div>`;
+const res = (n, d, expl, q, extra = {}) => Object.assign({ q, chk: eqv(n, d), sol: solF(n, d), expl: expl + (mcd(n, d) > 1 && d !== 1 ? ` Simplificada: ${F(...simp(n, d))}.` : ''), pista1: 'Escribe los datos como fracción y piensa qué operación necesitas.' }, extra);
+/* ----- Bloque 0: fracción del círculo ----- */
+const b0 = () => take([30, 45, 60, 90, 120, 135, 150, 180, 210, 240, 270, 300], 4).map(g => res(g, 360, `${F(g, 360)} del círculo.`, `¿Qué fracción del círculo es un sector de <b>${g}°</b>?`, { pista1: 'El círculo entero mide 360°.' }));
+/* ----- Bloque 1: ¿qué operación? ----- */
+const OPS = ['➕ Suma', '➖ Resta', '✖️ Multiplicación', '➗ División'];
+const op = (q, k, e) => ({ q: `¿Qué operación resuelve el problema? ${q}`, opts: OPS, ok: k, fijo: true, expl: e });
+const OPERA = [
+  op(`Tienes 6 kg de arroz y lo repartes en bolsas de ${F(3, 4)} kg. ¿Cuántas bolsas llenas?`, 3, `«¿Cuántas bolsas?» → cuántas veces cabe: 6 : ${F(3, 4)} = 8.`),
+  op(`Has leído ${F(2, 5)} de un libro de 200 páginas. ¿Cuántas páginas has leído?`, 2, `«${F(2, 5)} de 200» → ${F(2, 5)} × 200 = 80.`),
+  op(`Ayer bebiste ${F(3, 4)} l de agua y hoy ${Mx(1, 1, 2)} l. ¿Cuánta agua has bebido en total?`, 0, `«En total» → ${F(3, 4)} + ${F(3, 2)} = ${F(9, 4)} l.`),
+  op(`Una cuerda mide ${F(7, 8)} m y cortas ${F(1, 4)} m. ¿Cuánto queda?`, 1, `«¿Cuánto queda?» → ${F(7, 8)} − ${F(2, 8)} = ${F(5, 8)} m.`),
+  op(`Cada vaso lleva ${F(1, 4)} l de zumo. ¿Cuánto zumo necesitas para 10 vasos?`, 2, `10 × ${F(1, 4)} = ${F(10, 4)} l.`),
+  op(`Un bizcocho pesa ${F(9, 10)} kg y lo partes en 3 trozos iguales. ¿Cuánto pesa cada trozo?`, 3, `${F(9, 10)} : 3 = ${F(3, 10)} kg.`),
+  op(`Julia tiene ${F(5, 8)} de batería y Santi ${F(2, 3)}. ¿Cuánta batería más tiene Santi?`, 1, `${F(16, 24)} − ${F(15, 24)} = ${F(1, 24)}.`),
+  op(`Un postre usa ${F(1, 3)} de tableta de chocolate y otro ${F(1, 4)}. ¿Cuánto chocolate usan los dos?`, 0, `${F(1, 3)} + ${F(1, 4)} = ${F(7, 12)}.`)
+];
+/* ----- Bloque 2: fracción de lo que queda ----- */
+function queda(){
+  const b = pick([3, 4, 5]), a = R(1, b - 1), d = pick([2, 3, 4, 5]), c = R(1, d - 1);
+  const rn = b - a, rd = b; const fn = rn * (d - c), fd = rd * d;
+  return res(fn, fd, `Quedaba 1 − ${F(a, b)} = ${F(rn, rd)}. Por la tarde: ${F(c, d)} × ${F(rn, rd)} = ${F(c * rn, d * rd)}. Falta: ${F(rn, rd)} − ${F(c * rn, d * rd)} = ${F(fn, fd)}.`,
+    `En una marcha, por la mañana hacéis ${F(a, b)} del camino. Por la tarde, ${F(c, d)} de lo que quedaba. ¿Qué fracción del camino os falta?`, { pista1: 'Calcula primero lo que quedaba después de la mañana.' });
+}
+const QUEDA = [
+  res(1, 4, `Quedaba ${F(1, 3)}; tarde ${F(1, 4)} × ${F(1, 3)} = ${F(1, 12)}; falta ${F(1, 3)} − ${F(1, 12)} = ${F(3, 12)}.`, `En una marcha recorréis por la mañana ${F(2, 3)} del trayecto y por la tarde ${F(1, 4)} de lo que quedaba. ¿Qué fracción os falta?`),
+  res(9, 50, `Ropa o calzado: ${F(1, 4)} + ${F(1, 5)} = ${F(9, 20)} de las tiendas. Del total: ${F(9, 20)} × ${F(2, 5)} = ${F(18, 100)}. Es menos de ${F(1, 4)}.`, `En un centro comercial, ${F(2, 5)} de los locales son tiendas. De ellas, ${F(1, 4)} son de ropa y ${F(1, 5)} de calzado. ¿Qué fracción de todos los locales son de ropa o calzado?`),
+  { q: `El jueves cogí ${F(1, 5)} de las monedas de mi monedero. El viernes, ${F(3, 4)} de las que quedaban. El sábado tenía 4 monedas. ¿Cuántas había al principio?`, r: ['20'], num: true, expl: `Tras el jueves quedan ${F(4, 5)}. El viernes queda ${F(1, 4)} de eso: ${F(1, 4)} × ${F(4, 5)} = ${F(1, 5)}. Si ${F(1, 5)} son 4 monedas, el total es 4 × 5 = 20.`, pista1: '¿Qué fracción del total quedaba el sábado?' },
+  { q: `Gasto ${F(1, 3)} de mi paga en un libro y ${F(1, 2)} de lo que me queda en el cine. Me quedan 10 €. ¿Cuánto era mi paga?`, r: ['30'], num: true, expl: `Tras el libro queda ${F(2, 3)}. Tras el cine, ${F(1, 2)} × ${F(2, 3)} = ${F(1, 3)}. Si ${F(1, 3)} son 10 €, la paga es 30 €.` }
+];
+/* ----- Bloque 3: gráficos de sectores ----- */
+function sectores(){
+  const temas = [
+    ['Emojis más usados', ['Caras', 'Manos', 'Animales', 'Otros'], 'emojis'],
+    ['Espectadores en un cine', ['Sala 1', 'Sala 2', 'Sala 3', 'Sala 4'], 'espectadores'],
+    ['Deporte favorito', ['Fútbol', 'Baloncesto', 'Natación', 'Otros'], 'alumnos'],
+    ['Fruta favorita', ['Fresa', 'Plátano', 'Manzana', 'Otras'], 'personas']];
+  const [tit, nom, uds] = pick(temas), v = pick([2, 3, 4, 5]), T = 360 * v;
+  let degs; do { const a = R(3, 7) * 30, b = R(2, 4) * 30, c = R(1, 3) * 15; degs = [a, b, c, 360 - a - b - c]; } while (degs[3] < 15 || degs[3] >= degs[0] || new Set(degs).size < 4);
+  const img = grafico(nom, degs, `<b>${tit}</b>: ${T.toLocaleString('es-ES')} ${uds} en total.`);
+  const k = R(0, 3), mx = degs.indexOf(Math.max(...degs));
+  return [
+    { q: `¿Cuántos ${uds} representa cada grado del gráfico?`, img, r: [String(v)], num: true, expl: `${T.toLocaleString('es-ES')} : 360 = ${v}.`, pista1: 'Divide el total entre los 360 grados del círculo.' },
+    { q: `¿Cuántos ${uds} corresponden a «${nom[k]}»?`, img, r: [String(degs[k] * v)], num: true, expl: `${degs[k]}° × ${v} = ${degs[k] * v}.`, pista1: 'Primero calcula cuántos representa cada grado.' },
+    res(degs[(k + 1) % 4], 360, `${degs[(k + 1) % 4]}° de 360° → ${F(degs[(k + 1) % 4], 360)}.`, `¿Qué fracción del total es «${nom[(k + 1) % 4]}»?`, { img }),
+    { q: '¿Qué opción fue la más elegida?', img, opts: nom, ok: mx, fijo: true, expl: `Es el sector más grande: ${degs[mx]}°.` }
+  ];
+}
+/* ----- Bloque 4: problemas variados ----- */
+const BOCA = `<div class="ejemplo">🥖 Bocadillo <b>grande</b>: ${F(1, 3)} de barra · <b>pequeño</b>: ${F(1, 4)} de barra · <b>montadito</b>: ${F(1, 6)} de barra</div>`;
+const TORT = `<div class="ejemplo">🍳 Tortilla de calabacín en <b>12</b> trozos y otra igual de pimientos en <b>8</b> trozos. En un plato pones 5 trozos de calabacín y 3 de pimientos.</div>`;
+const VAR = [
+  { q: 'Con el pan de un bocadillo grande, ¿cuántos montaditos se pueden hacer?', img: BOCA, r: ['2'], num: true, expl: `${F(1, 3)} : ${F(1, 6)} = ${F(6, 3)} = 2.` },
+  { q: 'Con el pan de 8 montaditos, ¿cuántos bocadillos grandes se pueden hacer?', img: BOCA, r: ['4'], num: true, expl: `8 × ${F(1, 6)} = ${F(8, 6)} = ${F(4, 3)}; ${F(4, 3)} : ${F(1, 3)} = 4.` },
+  res(13, 12, `${F(1, 3)} + ${F(1, 4)} + 3 × ${F(1, 6)} = ${F(4, 12)} + ${F(3, 12)} + ${F(6, 12)} = ${F(13, 12)}: ${F(1, 12)} más que una barra.`, '¿Cuánto pan hace falta para 1 bocadillo grande, 1 pequeño y 3 montaditos? (fracción de barra)', { img: BOCA }),
+  { q: 'Partes por la mitad el pan de un bocadillo pequeño. ¿Los trozos son mayores que los de un montadito?', img: BOCA, opts: ['No, son menores', 'Sí, son mayores', 'Son iguales'], ok: 0, fijo: true, expl: `${F(1, 2)} × ${F(1, 4)} = ${F(1, 8)}, y ${F(1, 8)} < ${F(1, 6)}.` },
+  res(1, 24, `${F(5, 12)} = ${F(10, 24)} y ${F(3, 8)} = ${F(9, 24)}: hay ${F(1, 24)} más de calabacín.`, '¿Cuánta tortilla de calabacín más que de pimientos has puesto?', { img: TORT }),
+  res(5, 24, `En total ${F(19, 24)}: falta ${F(5, 24)} para una tortilla entera.`, '¿Cuánto falta para que en el plato haya una tortilla entera?', { img: TORT }),
+  { q: `Un problema dice: «Reparto ${F(3, 4)} kg de cerezas en bolsas iguales. ¿Cuánto pesa cada bolsa?». ¿Qué dato falta para resolverlo?`, opts: ['El número de bolsas', 'El precio de las cerezas', 'Nada, se puede resolver'], ok: 0, expl: 'Para repartir, hay que saber entre cuántas bolsas.' },
+  { q: `A Julia le quedan ${F(5, 8)} de batería y a Santi ${F(2, 3)}. ¿Quién ha gastado más?`, opts: ['Julia', 'Santi', 'Igual'], ok: 0, fijo: true, expl: `Julia gastó ${F(3, 8)} = ${F(9, 24)}; Santi, ${F(1, 3)} = ${F(8, 24)}.` }
+];
+/* ----- Reto final ----- */
+const RETO = {
+  1: [
+    res(1, 4, '90 de 360.', '¿Qué fracción del círculo es un sector de 90°?'),
+    { q: `¿Qué operación resuelve: «${F(2, 3)} de 30 alumnos llevan gafas, ¿cuántos son?»?`, opts: OPS, ok: 2, fijo: true, expl: `${F(2, 3)} × 30 = 20.` },
+    { q: '1.800 emojis en un gráfico de sectores. ¿Cuántos representa cada grado?', r: ['5'], num: true, expl: '1.800 : 360 = 5.' },
+    { q: 'Con el pan de un bocadillo grande (1/3 de barra), ¿cuántos montaditos (1/6) salen?', r: ['2'], num: true, expl: `${F(1, 3)} : ${F(1, 6)} = 2.` },
+    { q: `4 kg de fresas en bandejas de ${F(1, 2)} kg: ¿qué operación?`, opts: OPS, ok: 3, fijo: true, expl: `4 : ${F(1, 2)} = 8.` }
+  ],
+  2: [
+    { q: '720 espectadores. Un sector mide 135°. ¿Cuántos espectadores son?', r: ['270'], num: true, expl: '720 : 360 = 2; 135 × 2 = 270.' },
+    res(1, 4, `${F(1, 3)} − ${F(1, 12)}.`, `Por la mañana ${F(2, 3)} del camino; por la tarde ${F(1, 4)} de lo que quedaba. ¿Qué fracción falta?`),
+    res(1, 24, `${F(10, 24)} − ${F(9, 24)}.`, `${F(5, 12)} de tortilla de calabacín y ${F(3, 8)} de pimientos. ¿Cuánto más de calabacín?`),
+    res(13, 12, `${F(4, 12)} + ${F(3, 12)} + ${F(6, 12)}.`, `Pan para 1 grande (${F(1, 3)}), 1 pequeño (${F(1, 4)}) y 3 montaditos (${F(1, 6)} cada uno):`),
+    res(5, 12, '150 de 360.', '¿Qué fracción del círculo es un sector de 150°?'),
+    { q: `A Julia le quedan ${F(5, 8)} de batería. ¿Le queda más de la mitad?`, opts: ['Sí', 'No'], ok: 0, fijo: true, expl: `${F(5, 8)} > ${F(4, 8)}.` }
+  ],
+  3: [
+    { q: `Cogí ${F(1, 5)} de mis monedas; luego, ${F(3, 4)} de las que quedaban. Me quedan 4. ¿Cuántas tenía?`, r: ['20'], num: true, expl: `Queda ${F(1, 4)} × ${F(4, 5)} = ${F(1, 5)} → 4 × 5 = 20.` },
+    res(9, 50, `${F(9, 20)} × ${F(2, 5)}.`, `${F(2, 5)} de los locales son tiendas; de ellas, ${F(1, 4)} de ropa y ${F(1, 5)} de calzado. ¿Qué fracción de los locales son de ropa o calzado?`),
+    { q: 'Con el pan de 3 bocadillos pequeños (¼ de barra cada uno), ¿cuántos montaditos (⅙) enteros salen?', r: ['4'], num: true, expl: `${F(3, 4)} : ${F(1, 6)} = ${F(18, 4)} = 4 y medio: 4 montaditos y sobra pan.` },
+    { q: '¿Qué necesita más pan: 2 grandes, 1 pequeño y 3 montaditos, o 1 grande, 5 pequeños y 4 montaditos?', opts: ['1 grande, 5 pequeños y 4 montaditos', '2 grandes, 1 pequeño y 3 montaditos', 'Igual'], ok: 0, fijo: true, expl: `${F(17, 12)} frente a ${F(27, 12)} = ${F(9, 4)}.` },
+    { q: `Gasto ${F(1, 3)} de mi paga y luego ${F(1, 2)} de lo que queda. Me quedan 10 €. ¿Cuánto era la paga?`, r: ['30'], num: true, expl: `Queda ${F(1, 3)} de la paga = 10 € → 30 €.` }
+  ]
+};
+function renderAll(){
+  pinta('b0', 'b0', b0());
+  pinta('b1', 'b1', take(OPERA, 4));
+  pinta('b2', 'b2', [queda(), queda()].concat(take(QUEDA, 2)));
+  pinta('b3', 'b3', sectores());
+  pinta('b4', 'b4', take(VAR.slice(0, 4), 2).concat(take(VAR.slice(4, 6), 1), take(VAR.slice(6), 2)));
+  reto('reto', [].concat(nivelar(RETO[1], 1, 3), nivelar(RETO[2], 2, 4), nivelar(RETO[3], 3, 3)));
+  pintaContadores();
+}
+
+
+/* ---------- Barra de esferas siempre visible al bajar (también dentro del marco de SCB Project) ---------- */
+function barraFlotante(){
+  const bar = document.querySelector('.dbar'); if (!bar) return;
+  const wrap = document.createElement('div'); wrap.className = 'dbar-wrap';
+  bar.parentNode.insertBefore(wrap, bar); wrap.appendChild(bar);
+  const fijaAlto = () => { if (!bar.classList.contains('flota')) wrap.style.height = bar.offsetHeight + 'px'; };
+  function colocar(){
+    let tope;
+    if (EMB){
+      try {
+        const fr = window.frameElement.getBoundingClientRect();
+        const tb = window.parent.document.querySelector('.topbar');
+        tope = (tb ? tb.getBoundingClientRect().bottom : 0) - fr.top;
+      } catch (e){ return; }
+    } else tope = window.scrollY;
+    const base = wrap.getBoundingClientRect().top + window.scrollY;
+    const fin = (document.querySelector('main') || document.body).getBoundingClientRect().bottom + window.scrollY;
+    const flota = tope > base;
+    bar.classList.toggle('flota', flota);
+    const d = flota ? Math.min(tope - base, fin - base - bar.offsetHeight) : 0;
+    bar.style.transform = d > 0 ? `translateY(${d}px)` : '';
+  }
+  fijaAlto();
+  window.addEventListener('scroll', colocar, { passive: true });
+  window.addEventListener('resize', () => { fijaAlto(); colocar(); });
+  if (EMB){ try { window.parent.addEventListener('scroll', colocar, { passive: true }); window.parent.addEventListener('resize', colocar); } catch (e){} }
+  colocar();
+}
+/* SCB Project: avisa a la página principal de la altura real para ajustar el marco */
+function arrancarMarco(){
+  uniRefresh(); barraFlotante();
+  function avisar(){ if (!EMB) return; window.parent.postMessage({ scbHeight: document.body.offsetHeight }, '*'); }
+  if ('ResizeObserver' in window) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener('load', avisar); avisar();
+}
+function volverUnidad(e){
+  if (e) e.preventDefault();
+  try { if (EMB){ window.parent.location.hash = MENU_HASH; return; } } catch (x) {}
+  location.href = '../index.html' + MENU_HASH;
+}
+function subirArriba(){ window.scrollTo(0, 0); try { if (EMB) window.frameElement.scrollIntoView(); } catch (e) {} }
+
+/* ---------- Pestañas, rondas y arranque ---------- */
+function abrir(tab){
+  if (VOZ) { speechSynthesis.cancel(); marcar(null); }
+  document.querySelectorAll('.tab').forEach(x => { const on = x.dataset.tab === tab; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + tab));
+  if (tab === 'res') guardaNivel();
+}
+document.querySelectorAll('.tab').forEach(b => { b.onclick = () => abrir(b.dataset.tab); });
+$('go-b0').onclick = () => { abrir(PRIMERA); subirArriba(); };
+document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => leer(b.dataset.say, 'es-ES', b));
+const textoTeo = c => { const k = c.cloneNode(true); k.querySelectorAll('.es,button,svg').forEach(x => x.remove()); return plano(k.innerHTML.replace(/<\/(p|tr|td|th|div)>/g, '. ')).replace(/(\. ?)+/g, '. '); };
+document.querySelectorAll('[data-teo-say]').forEach(b => b.onclick = () => leer(textoTeo(b.closest('[data-teo]')), 'es-ES', b));
+$('leeme').onclick = () => leer([...document.querySelectorAll('#panel-estudia [data-teo]')].map(textoTeo).join(' '), 'es-ES', $('leeme'));
+let ronda = 0;
+function nuevaRonda(){
+  ronda++; $('ronda').textContent = `Ronda ${ronda}`;
+  RES = new Map(); recordMsg = ''; KI_MAX = 0; renderAll();
+  KI_PER_SPHERE = Math.max(5, Math.floor(KI_MAX * 0.9 / 7));
+  DS = { ki: 0, spheres: 0 }; dsRender(); pintaResultados();
+}
+$('btn-nuevas').onclick = () => { nuevaRonda(); toast('🎲 ¡Preguntas nuevas!'); };
+$('r-otra').onclick = () => { nuevaRonda(); abrir('estudia'); subirArriba(); toast('🎲 ¡A por otra ronda!'); };
+$('r-menu').onclick = volverUnidad;
+arrancarMarco();
+nuevaRonda();
+
+</script>
+</body>
+</html>

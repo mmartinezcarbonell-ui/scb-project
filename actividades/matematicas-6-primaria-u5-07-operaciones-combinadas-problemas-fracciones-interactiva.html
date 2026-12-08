@@ -309,6 +309,7 @@ const FICHA = 'dragonSpheres_mates6_u5_s7';
 const UNI_KEY = 'scbUnidad_mates6_u5';
 const TEMA = "las operaciones combinadas y los problemas con fracciones";
 const MENU_HASH = '#/6/matematicas/5';
+const PRIMERA = 'b0';
 const WISHES = [
   "🧭 ¡Quiero ser el maestro de los problemas con fracciones!",
   '⏰ Cinco minutos más de descanso (pregunta en casa 😉)',
@@ -1044,7 +1045,7 @@ function abrir(tab){
   if (tab === 'res') guardaNivel();
 }
 document.querySelectorAll('.tab').forEach(b => { b.onclick = () => abrir(b.dataset.tab); });
-$('go-b0').onclick = () => { abrir('b0'); subirArriba(); };
+$('go-b0').onclick = () => { abrir(PRIMERA); subirArriba(); };
 document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => leer(b.dataset.say, 'es-ES', b));
 const textoTeo = c => { const k = c.cloneNode(true); k.querySelectorAll('.es,button,svg').forEach(x => x.remove()); return plano(k.innerHTML.replace(/<\/(p|tr|td|th|div)>/g, '. ')).replace(/(\. ?)+/g, '. '); };
 document.querySelectorAll('[data-teo-say]').forEach(b => b.onclick = () => leer(textoTeo(b.closest('[data-teo]')), 'es-ES', b));
