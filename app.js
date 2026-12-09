@@ -52,6 +52,15 @@ const CATALOG = {
           "matematicas_4_u4_06_cuadrilateros_paralelogramos.html", "matematicas_4_u4_06_cuadrilateros_paralelogramos_imprimible.html", "dragonSpheres_mates4_u4_s6"),
       ],
     },
+    {
+      id: "5",
+      title: "La división",
+      store: "scbUnidad_mates4_u5",
+      items: [
+        ses(1, "División exacta y división entera", "Dividendo, divisor, cociente y resto · Exacta y entera · Problemas de reparto",
+          "matematicas-4-primaria-u5-01-division-exacta-y-entera-interactiva.html", "matematicas-4-primaria-u5-01-division-exacta-y-entera-imprimible.html", "dragonSpheres_mates4_u5_s1"),
+      ],
+    },
   ],
 
   "5/science": [
